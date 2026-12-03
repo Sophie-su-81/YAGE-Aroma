@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>雅歌 · 身体说明书 | 中医体质 × 精油芳疗测评</title>
+<meta name="description" content="36 道题，读懂最近的自己。中医体质测评 × 精油芳疗定制，一份写给自己的使用手册。">
+<meta name="theme-color" content="#1a130c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%231a130c'/%3E%3Ctext x='32' y='45' font-family='KaiTi,STKaiti,serif' font-size='38' fill='%23f5f3ee' text-anchor='middle'%3E雅%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aroma.dailylight.space/">
+<meta property="og:site_name" content="雅歌芳疗">
+<meta property="og:title" content="雅歌 · 身体说明书">
+<meta property="og:description" content="中医体质 × 精油芳疗，一份写给自己的使用手册。36 道题，读懂最近的自己。">
+<meta property="og:image" content="https://aroma.dailylight.space/og-card.jpg">
+<style>
+/* ============================================================
+   雅歌 · 身体说明书 —— 线上版（aroma.dailylight.space · Daily Light 视觉定稿 · 一键组方版）
+   设计系统：主站同源暖棕 × 暖米白 × 朱砂印章（警示语义专用）
+   注：末段「Ode / Daily Light 视觉补丁」为现行风格层
+   ============================================================ */
+:root{
+  --ink:#423529;          /* 主棕（品牌主色） */
+  --ink-deep:#1a130c;     /* 夜棕 */
+  --ink-soft:#71685e;     /* 暖灰棕文字 */
+  --paper:#f5f3ee;        /* 暖米白 */
+  --paper-2:#e9e5de;      /* 深一度暖米 */
+  --card:#f5f3ee;         /* 同底色（去卡片化） */
+  --amber:#8f7b64;        /* 暖陶 */
+  --amber-deep:#67574a;   /* 暖陶深 */
+  --amber-light:#e7ddd2;  /* 暖陶浅 */
+  --seal:#b23a2a;         /* 朱砂（警示/待确认语义专用，勿改） */
+  --sage:#8c8277;         /* 灰棕 */
+  --sage-light:#eae7e1;   /* 灰棕浅底 */
+  --text:#39342f;         /* 暖墨正文 */
+  --line:#d9d2c9;         /* 暖米线 */
+  --shadow:0 10px 30px rgba(26,19,12,.10);
+  --f-display:"Kaiti SC","STKaiti","KaiTi","楷体","FangSong",serif;
+  --f-body:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",sans-serif;
+  --f-num:Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:var(--f-body);
+  color:var(--text);
+  background:var(--paper-2);
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.stage{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--paper);position:relative;overflow:hidden;}
+.screen{display:none;min-height:100dvh;flex-direction:column;}
+.screen.active{display:flex;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit;}
+button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:4px;}
+
+/* ---------- 通用元件 ---------- */
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--sage);text-transform:uppercase;}
+.btn{
+  display:block;width:100%;padding:14px 20px;border-radius:999px;
+  font-size:15px;font-weight:600;letter-spacing:1px;text-align:center;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.btn:active{transform:scale(.98);}
+.btn-amber{background:var(--amber);color:#fff;box-shadow:0 6px 18px rgba(143,123,100,.35);}
+.btn-ink{background:var(--ink);color:var(--paper);}
+.btn-ghost{border:1.5px solid var(--ink);color:var(--ink);background:transparent;}
+.btn-paper{border:1.5px solid rgba(245,243,238,.45);color:var(--paper);}
+.seal{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:6px;
+  background:var(--seal);color:#fdf6ec;
+  font-family:var(--f-display);font-size:19px;font-weight:700;
+  transform:rotate(-6deg);
+  box-shadow:0 2px 6px rgba(178,58,42,.3);
+  user-select:none;
+}
+.chip{
+  display:inline-block;padding:3px 12px;border-radius:999px;
+  font-size:12px;letter-spacing:1px;background:var(--sage-light);color:var(--ink-soft);
+}
+.chip-seal{border:1px solid rgba(178,58,42,.4);color:var(--seal);background:#fdf1ee;}
+
+/* ---------- 封面（墨绿夜） ---------- */
+#scr-cover{
+  background:
+    radial-gradient(120% 60% at 50% -10%, #24523c 0%, transparent 60%),
+    linear-gradient(168deg,#423529 0%,#1a130c 70%,#2a2019 100%);
+  color:var(--paper);
+  align-items:center;justify-content:center;text-align:center;
+  padding:48px 32px calc(48px + env(safe-area-inset-bottom));
+}
+.cover-brand{display:flex;flex-direction:column;align-items:center;gap:18px;margin-bottom:14px;}
+.cover-seal{width:52px;height:52px;font-size:28px;border-radius:8px;}
+#scr-cover{position:relative;}
+#scr-cover::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(rgba(245,243,238,.05) 1px, transparent 1px),
+    radial-gradient(rgba(245,243,238,.032) 1px, transparent 1px);
+  background-size:24px 24px, 38px 38px;background-position:0 0, 13px 19px;
+}
+.cover-eyebrow{font-size:11.5px;letter-spacing:6px;color:var(--amber-light);opacity:.9;}
+#scr-cover h1{
+  font-family:var(--f-display);font-size:56px;font-weight:700;
+  letter-spacing:10px;text-indent:10px;line-height:1.25;margin:6px 0 4px;
+}
+.cover-sub{font-size:13.5px;letter-spacing:2px;color:rgba(245,243,238,.72);margin-bottom:30px;line-height:2;}
+.cover-meta{display:flex;gap:10px;justify-content:center;margin-bottom:34px;flex-wrap:wrap;}
+.cover-meta .m{
+  padding:5px 14px;border:1px solid rgba(245,243,238,.45);border-radius:999px;
+  font-size:12px;letter-spacing:1px;color:rgba(245,243,238,.95);
+}
+#cover-start{width:78%;margin:0 auto;}
+#cover-last{
+  display:none;margin:22px auto 0;font-size:13px;letter-spacing:1px;
+  color:var(--amber-light);border-bottom:1px solid rgba(194,177,160,.4);padding-bottom:2px;
+}
+#cover-last.show{display:inline-block;}
+.cover-foot{
+  margin-top:auto;padding-top:56px;font-size:11px;letter-spacing:2px;
+  color:rgba(245,243,238,.6);line-height:2;
+}
+
+/* ---------- 理念介绍（宣纸） ---------- */
+#scr-intro{padding:0;background:var(--paper);}
+.intro-top{
+  display:flex;align-items:center;gap:12px;
+  padding:calc(18px + env(safe-area-inset-top)) 26px 12px;
+}
+.intro-dots{display:flex;gap:7px;flex:1;}
+.intro-dots i{
+  width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .3s ease;
+}
+.intro-dots i.on{background:var(--amber);width:20px;border-radius:4px;}
+.intro-skip{font-size:12.5px;letter-spacing:2px;color:var(--sage);padding:4px 2px;}
+.intro-body{
+  flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:24px 34px 20px;
+}
+.intro-eyebrow{font-family:var(--f-num);font-size:12px;letter-spacing:3px;color:var(--amber);margin-bottom:16px;}
+.intro-title{
+  font-family:var(--f-display);font-size:30px;font-weight:700;color:var(--ink);
+  line-height:1.5;margin-bottom:22px;letter-spacing:1px;
+}
+.intro-para{font-size:14.5px;color:var(--text);line-height:2;margin-bottom:14px;text-align:justify;}
+.intro-para b{color:var(--ink);}
+.intro-art{display:flex;justify-content:center;padding:16px 0 26px;}
+.intro-next{padding:0 34px calc(34px + env(safe-area-inset-bottom));}
+
+/* ---------- 模块过场（宣纸） ---------- */
+#scr-module{padding:0;background:var(--paper);}
+.mod-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 38px;}
+.mod-no{font-family:var(--f-num);font-size:15px;letter-spacing:5px;color:var(--amber);margin-bottom:18px;}
+.mod-name{font-family:var(--f-display);font-size:38px;font-weight:700;color:var(--ink);letter-spacing:3px;margin-bottom:14px;}
+.mod-hint{font-size:14px;color:var(--ink-soft);line-height:2;margin-bottom:20px;}
+.mod-badge{
+  display:none;font-size:12px;color:var(--ink-soft);background:var(--sage-light);
+  border-radius:10px;padding:10px 14px;line-height:1.8;margin-bottom:8px;
+}
+.mod-badge.show{display:block;}
+.mod-badge b{color:var(--sage);letter-spacing:1px;}
+.mod-count{font-family:var(--f-num);font-size:12px;color:var(--sage);letter-spacing:2px;margin-bottom:26px;}
+.mod-go{padding:0 38px calc(44px + env(safe-area-inset-bottom));}
+
+/* ---------- 问卷（宣纸） ---------- */
+#scr-quiz{padding:0;background:var(--paper);}
+.quiz-top{
+  position:sticky;top:0;z-index:20;background:linear-gradient(var(--paper) 82%,rgba(245,243,238,0));
+  display:flex;align-items:center;gap:14px;
+  padding:calc(16px + env(safe-area-inset-top)) 22px 14px;
+}
+.quiz-back{
+  font-size:22px;color:var(--ink-soft);padding:2px 10px 2px 0;line-height:1;
+  transition:opacity .2s;user-select:none;
+}
+.quiz-back[disabled]{opacity:.25;cursor:default;}
+.vial-wrap{flex:1;display:flex;align-items:center;gap:10px;}
+.vial{position:relative;width:22px;height:40px;flex-shrink:0;}
+.vial::before{ /* 瓶口 */
+  content:"";position:absolute;top:-7px;left:5px;right:5px;height:8px;
+  background:rgba(26,19,12,.5);border-radius:2px 2px 0 0;
+}
+.vial-body{
+  position:absolute;inset:0;
+  border:1.5px solid rgba(26,19,12,.5);border-radius:3px 3px 8px 8px;
+  overflow:hidden;background:rgba(255,255,255,.5);
+}
+.vial-fill{
+  position:absolute;left:0;right:0;bottom:0;height:0%;
+  background:linear-gradient(180deg,#c2b1a0,#8f7b64);
+  transition:height .45s cubic-bezier(.4,0,.2,1);
+}
+.quiz-count{font-family:var(--f-num);font-size:13px;letter-spacing:1px;color:var(--ink-soft);white-space:nowrap;}
+.quiz-count b{color:var(--amber);font-size:16px;}
+.quiz-mod{font-size:11.5px;letter-spacing:2.5px;color:var(--sage);}
+.quiz-main{flex:1;display:flex;flex-direction:column;padding:12px 30px calc(30px + env(safe-area-inset-bottom));}
+.q-card{flex:1;display:flex;flex-direction:column;justify-content:center;animation:qIn .3s ease;}
+@keyframes qIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.q-text{
+  font-family:var(--f-display);font-size:25px;font-weight:700;color:var(--ink);
+  line-height:1.7;letter-spacing:.5px;margin-bottom:30px;
+}
+.opts{display:flex;flex-direction:column;gap:11px;}
+.opt{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:14px 18px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--card);font-size:15px;color:var(--text);
+  transition:all .18s ease;
+}
+.opt:hover{border-color:var(--amber);transform:translateY(-1px);}
+.opt.sel{
+  border-color:var(--amber);background:#eae7e1;color:var(--ink);font-weight:600;
+  box-shadow:0 4px 14px rgba(143,123,100,.18);
+}
+.opt .dotmark{
+  width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;
+  transition:all .18s;
+}
+.opt.sel .dotmark{border-color:var(--amber);background:var(--amber);box-shadow:0 0 0 3px rgba(143,123,100,.2);}
+.opt .lv{font-family:var(--f-num);font-size:11px;color:var(--sage);margin-left:auto;letter-spacing:1px;}
+
+/* ---------- 过渡页（夜墨） ---------- */
+#scr-mix{
+  background:
+    radial-gradient(100% 50% at 50% 0%, #225039 0%, transparent 55%),
+    linear-gradient(170deg,#332921 0%,#2a2019 100%);
+  color:var(--paper);align-items:center;justify-content:center;text-align:center;
+  padding:40px 32px;
+}
+.mix-vial{position:relative;width:84px;height:140px;margin-bottom:40px;}
+.mix-vial .bottle{
+  position:absolute;left:14px;right:14px;bottom:0;top:26px;
+  border:2px solid rgba(245,243,238,.55);border-radius:8px 8px 20px 20px;
+  overflow:hidden;
+}
+.mix-vial .oil{
+  position:absolute;left:0;right:0;bottom:0;height:8%;
+  background:linear-gradient(180deg,#c2b1a0,#8f7b64);
+  animation:oilRise 2.4s ease forwards;
+}
+.mix-vial .neck{
+  position:absolute;left:32px;right:32px;top:0;height:28px;
+  background:rgba(245,243,238,.35);border-radius:4px 4px 0 0;
+}
+.mix-vial .drop{
+  position:absolute;left:50%;top:6px;width:10px;height:14px;margin-left:-5px;
+  background:var(--amber-light);border-radius:50% 50% 60% 60%;
+  animation:dropFall 1s ease-in infinite;
+}
+@keyframes oilRise{to{height:72%;}}
+@keyframes dropFall{
+  0%{transform:translateY(0);opacity:0;}
+  15%{opacity:1;}
+  80%{transform:translateY(96px);opacity:1;}
+  100%{transform:translateY(96px);opacity:0;}
+}
+.mix-title{font-family:var(--f-display);font-size:26px;letter-spacing:6px;margin-bottom:12px;}
+.mix-sub{font-size:12.5px;letter-spacing:3px;color:rgba(245,243,238,.6);}
+
+/* ---------- 报告（宣纸长页） ---------- */
+#scr-report{background:var(--paper);padding:0 0 10px;}
+.rp-hero{
+  position:relative;padding:calc(52px + env(safe-area-inset-top)) 34px 40px;
+  background:
+    radial-gradient(130% 90% at 85% -20%, rgba(143,123,100,.14) 0%, transparent 50%),
+    linear-gradient(175deg,#423529 0%,#332921 60%,#1a130c 100%);
+  color:var(--paper);
+  border-radius:0 0 30px 30px;
+}
+.rp-hero .eyebrow{color:var(--amber-light);letter-spacing:5px;margin-bottom:18px;}
+.rp-hero h2{
+  font-family:var(--f-display);font-size:42px;font-weight:700;letter-spacing:5px;line-height:1.35;
+}
+.rp-hero .rp-date{
+  margin-top:18px;font-size:11.5px;letter-spacing:2px;color:rgba(245,243,238,.55);
+  font-family:var(--f-num);line-height:2;
+}
+.rp-teaser{
+  display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+  padding:7px 16px;border-radius:999px;
+  border:1px solid rgba(194,177,160,.45);
+  color:var(--amber-light);font-size:12.5px;letter-spacing:1.5px;
+}
+.rp-teaser b{font-family:var(--f-display);font-size:15px;letter-spacing:2px;color:#f0dfb8;font-weight:700;}
+.rp-hero .seal{position:absolute;right:30px;top:calc(48px + env(safe-area-inset-top));width:46px;height:46px;font-size:25px;}
+.rp-scroll{padding:26px 22px 0;display:flex;flex-direction:column;gap:26px;}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;}
+.rv.in{opacity:1;transform:none;}
+.sec-head{padding:0 6px 4px;}
+.sec-head .sec-eyebrow{font-size:10.5px;letter-spacing:4px;color:var(--sage);margin-bottom:6px;}
+.sec-head .sec-title{font-family:var(--f-display);font-size:24px;font-weight:700;color:var(--ink);letter-spacing:2px;}
+.sec-head .sec-sub{font-size:12.5px;color:var(--ink-soft);margin-top:4px;letter-spacing:1px;}
+
+/* 体质主卡 */
+.const-card{
+  background:var(--card);border-radius:22px;padding:26px 24px 22px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.const-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--amber),#c2b1a0 55%,rgba(194,177,160,0));
+}
+.const-name-row{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:8px 0 6px;}
+.const-name{font-family:var(--f-display);font-size:46px;font-weight:700;color:var(--ink);line-height:1.15;letter-spacing:2px;}
+.const-tag{font-size:12px;letter-spacing:2px;color:#fff;background:var(--amber);border-radius:999px;padding:3px 12px;margin-bottom:9px;}
+.const-poem{font-family:var(--f-display);font-size:18.5px;color:var(--amber-deep,#67574a);line-height:1.75;margin:8px 0 12px;letter-spacing:.5px;}
+.const-desc{font-size:14px;color:var(--text);line-height:1.95;margin-bottom:16px;text-align:justify;}
+.const-second{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.bars{display:flex;flex-direction:column;gap:11px;}
+.bar-row{display:flex;align-items:center;gap:10px;}
+.bar-name{font-family:var(--f-display);font-size:14px;color:var(--ink-soft);width:52px;flex-shrink:0;letter-spacing:1px;}
+.bar-track{flex:1;height:7px;background:var(--paper-2);border-radius:99px;overflow:hidden;}
+.bar-fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#b0a397,var(--amber));border-radius:99px;transition:width 1s cubic-bezier(.3,0,.2,1);}
+.bar-row.top .bar-name{color:var(--ink);font-weight:700;}
+.bar-row.top .bar-fill{background:linear-gradient(90deg,#48392c,var(--ink));}
+.bar-pct{font-family:var(--f-num);font-size:11px;color:var(--sage);width:36px;text-align:right;flex-shrink:0;}
+
+/* 生活切片 */
+.slices{display:flex;flex-direction:column;gap:13px;}
+.slice{
+  background:var(--card);border-radius:16px;padding:16px 18px 15px;
+  border-left:3px solid var(--amber);box-shadow:0 3px 12px rgba(26,19,12,.06);
+}
+.slice .s-from{font-family:var(--f-num);font-size:10.5px;letter-spacing:2px;color:var(--sage);margin-bottom:6px;}
+.slice .s-line{font-size:14px;color:var(--text);line-height:1.9;}
+.slice .s-line b{color:var(--ink);}
+.slice-word{align-items:center;text-align:center;border-left:none;border-top:3px solid var(--amber);}
+.slice-word .w-big{font-family:var(--f-display);font-size:44px;color:var(--ink);letter-spacing:8px;line-height:1.3;}
+.slice-word .w-note{font-size:12.5px;color:var(--ink-soft);letter-spacing:1px;}
+
+/* 处方笺 */
+.rx-intro{padding:0 6px 2px;font-size:13.5px;color:var(--ink-soft);line-height:1.9;}
+.rx{
+  background:var(--card);border-radius:18px;padding:20px 20px 18px;
+  box-shadow:var(--shadow);position:relative;
+  border-left:4px double var(--seal);
+}
+.rx-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.rx-head .rx-tag{font-size:11px;letter-spacing:2px;color:var(--paper);background:var(--ink);padding:3px 10px;border-radius:99px;flex-shrink:0;}
+.rx-head .rx-name{font-family:var(--f-display);font-size:19px;font-weight:700;color:var(--ink);letter-spacing:1px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rx-head .rx-seal{width:26px;height:26px;font-size:14px;border-radius:5px;flex-shrink:0;margin-left:auto;transform:rotate(-6deg);}
+.rx-mode{font-size:11px;letter-spacing:1.5px;color:var(--sage);margin-bottom:12px;}
+.rx-oils{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.rx-oil{
+  display:flex;align-items:baseline;gap:10px;padding:7px 2px;
+  border-bottom:1px dashed var(--line);
+}
+.rx-oil .o-name{font-family:var(--f-display);font-size:17px;color:var(--ink);font-weight:700;letter-spacing:1px;}
+.rx-oil .o-role{font-size:11.5px;color:var(--sage);flex:1;}
+.rx-oil .o-drops{font-family:var(--f-num);font-size:17px;color:var(--amber);font-weight:700;white-space:nowrap;}
+.rx-base{
+  display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--ink-soft);
+  padding:9px 2px 2px;
+}
+.rx-base b{font-family:var(--f-display);font-size:14.5px;color:var(--ink);letter-spacing:1px;}
+.rx-how{font-size:13.5px;color:var(--text);line-height:1.95;background:var(--paper);border-radius:12px;padding:12px 14px;margin-top:6px;}
+.rx-how b{color:var(--ink);}
+.rx-caution{
+  margin-top:10px;font-size:12px;color:var(--seal);line-height:1.8;
+  display:flex;gap:7px;
+}
+.rx-confirm{
+  display:flex;align-items:center;gap:8px;margin-top:12px;padding:9px 12px;
+  background:#fdf1ee;border:1px solid rgba(178,58,42,.35);border-radius:10px;
+  font-size:12px;color:var(--seal);letter-spacing:.5px;
+}
+.rx-confirm .rc-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--seal);flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(178,58,42,.15);
+}
+.rx-caution::before{content:"※";flex-shrink:0;}
+.rx-note{position:absolute;right:18px;top:16px;transform:rotate(-6deg);}
+
+/* T1 卡 */
+.t1-card{
+  background:linear-gradient(150deg,#fdf4ee,#fbefe8);border:1.5px solid rgba(178,58,42,.35);
+  border-radius:18px;padding:22px 22px 20px;
+}
+.t1-card .t1-title{font-family:var(--f-display);font-size:21px;color:var(--seal);font-weight:700;margin:8px 0 10px;letter-spacing:1px;}
+.t1-card p{font-size:13.5px;color:var(--text);line-height:1.95;margin-bottom:10px;text-align:justify;}
+.t1-card .btn{margin-top:8px;background:var(--seal);color:#fff;box-shadow:0 6px 18px rgba(178,58,42,.3);}
+
+/* 安全与建议 */
+.safe-box{
+  background:var(--sage-light);border-radius:16px;padding:16px 18px;
+  font-size:12.5px;color:var(--ink-soft);line-height:1.95;
+}
+.safe-box b{color:var(--sage);letter-spacing:2px;display:block;margin-bottom:6px;font-size:12px;}
+.tips{display:flex;flex-direction:column;gap:12px;}
+.tip{
+  display:flex;gap:14px;background:var(--card);border-radius:14px;padding:14px 16px;
+  box-shadow:0 3px 10px rgba(26,19,12,.05);
+}
+.tip .t-no{font-family:var(--f-num);font-size:20px;color:var(--amber);font-weight:700;line-height:1.3;flex-shrink:0;}
+.tip .t-text{font-size:13.5px;color:var(--text);line-height:1.85;}
+.tip .t-text b{color:var(--ink);}
+
+/* 报告页脚 */
+.rp-foot{padding:34px 26px calc(40px + env(safe-area-inset-bottom));text-align:center;}
+.rp-share{font-size:12.5px;color:var(--sage);letter-spacing:1px;margin:16px 0 22px;line-height:2;}
+.rp-disclaim{font-size:11px;color:rgba(57,52,47,.45);line-height:2;text-align:justify;margin-top:22px;}
+.rp-brand{font-size:11px;letter-spacing:3px;color:rgba(57,52,47,.35);margin-top:14px;}
+
+/* ---------- 气味偏好与备注（V0.2） ---------- */
+#scr-scent,#scr-note{background:var(--paper);padding:0;}
+.pref-top{padding:calc(26px + env(safe-area-inset-top)) 30px 4px;}
+.pref-eyebrow{font-size:10.5px;letter-spacing:4px;color:var(--amber);margin-bottom:10px;}
+.pref-title{font-family:var(--f-display);font-size:27px;font-weight:700;color:var(--ink);letter-spacing:2px;line-height:1.5;margin-bottom:8px;}
+.pref-sub{font-size:13px;color:var(--ink-soft);line-height:1.9;margin-bottom:22px;}
+.pref-sub b{color:var(--ink);}
+.pref-body{flex:1;padding:0 28px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;}
+.pref-label{font-size:12px;letter-spacing:2.5px;color:var(--sage);margin:10px 0 4px;font-weight:700;}
+.scent-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.scent-card{
+  display:flex;flex-direction:column;gap:6px;padding:15px 15px 13px;text-align:left;
+  border:1.5px solid var(--line);border-radius:15px;background:var(--card);
+  transition:all .18s ease;
+}
+.scent-card:active{transform:scale(.97);}
+.scent-card .sc-ico{width:30px;height:30px;}
+.scent-card .sc-name{font-family:var(--f-display);font-size:16.5px;font-weight:700;color:var(--ink);letter-spacing:1px;}
+.scent-card .sc-desc{font-size:11px;color:var(--ink-soft);line-height:1.6;}
+.scent-card.sel{border-color:var(--amber);background:#eae7e1;box-shadow:0 4px 14px rgba(143,123,100,.18);}
+.scent-card.sel .sc-name{color:var(--amber);}
+.pref-next{padding:22px 28px calc(30px + env(safe-area-inset-bottom));display:flex;gap:11px;}
+.btn-sm{padding:14px 16px;width:auto;}
+.skip-link{
+  text-align:center;font-size:12.5px;color:var(--sage);letter-spacing:2px;
+  padding:10px 0 0;text-decoration:underline dotted;text-underline-offset:4px;
+}
+.note-chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px;}
+.nchip{
+  padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);
+  font-size:12.5px;color:var(--ink-soft);background:var(--card);transition:all .15s;
+}
+.nchip.sel{border-color:var(--seal);color:#fff;background:var(--seal);}
+.nchip.on{border-color:var(--amber);background:#eae7e1;color:var(--ink);}
+.note-area{
+  width:100%;min-height:150px;padding:14px 16px;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--card);
+  font-family:inherit;font-size:14px;color:var(--text);line-height:1.9;resize:none;outline:none;
+}
+.note-area:focus{border-color:var(--amber);}
+
+/* ---------- AI定制处方区块 ---------- */
+.custom-head{padding:0 6px 2px;}
+.custom-card{background:var(--card);border-radius:20px;padding:20px 20px 18px;box-shadow:var(--shadow);border-top:3px solid var(--amber);}
+.custom-card .cu-title{font-family:var(--f-display);font-size:20px;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:1px;}
+.custom-card .cu-sub{font-size:12.5px;color:var(--ink-soft);line-height:1.9;margin-bottom:14px;}
+.bundle-box{
+  background:#1a130c;color:#d8e8df;border-radius:13px;padding:13px 14px;
+  font-size:11.5px;line-height:1.7;max-height:190px;overflow-y:auto;
+  font-family:Consolas,Menlo,monospace;white-space:pre-wrap;word-break:break-all;
+  margin-bottom:12px;
+}
+.cu-actions{display:flex;flex-direction:column;gap:9px;}
+.paste-area{
+  width:100%;min-height:96px;padding:12px 14px;border-radius:12px;
+  border:1.5px dashed var(--amber);background:#f0ede7;
+  font-family:Consolas,Menlo,monospace;font-size:11.5px;color:var(--text);resize:vertical;outline:none;
+}
+.cu-err{font-size:12px;color:var(--seal);line-height:1.8;display:none;margin-top:8px;}
+.cu-err.show{display:block;}
+.agent-poem{
+  font-family:var(--f-display);font-size:17.5px;color:var(--amber-deep);line-height:1.8;
+  padding:12px 4px 2px;letter-spacing:.5px;
+}
+.audit-box{background:var(--sage-light);border-radius:10px;padding:10px 13px;font-size:11.5px;color:var(--ink-soft);line-height:1.85;margin-top:12px;}
+.audit-box b{color:var(--sage);letter-spacing:1px;}
+
+/* 响应式与动效偏好 */
+@media (min-width:640px){ .stage{box-shadow:0 0 0 1px var(--line),0 30px 80px rgba(26,19,12,.12);} }
+@media (max-width:360px){
+  #scr-cover h1{font-size:46px;}
+  .q-text{font-size:22px;}
+  .const-name{font-size:38px;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01s !important;transition-duration:.01s !important;}
+  .mix-vial .drop{display:none;}
+}
+   /* Ode / Daily Light 视觉补丁：放在原样式表末尾 */
+:root {
+  --ink: #423529;
+  --ink-deep: #1a130c;
+  --ink-soft: #71685e;
+  --paper: #f5f3ee;
+  --paper-2: #e9e5de;
+  --card: #f5f3ee;
+  --amber: #8f7b64;
+  --amber-deep: #67574a;
+  --amber-light: #e7ddd2;
+  --sage: #8c8277;
+  --sage-light: #eae7e1;
+  --text: #39342f;
+  --line: #d9d2c9;
+  --shadow: none;
+  --f-display: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "DFKai-SB", "BiauKai", serif;
+  --f-body: "Kaiti SC", "STKaiti", "KaiTi", "楷体", "DFKai-SB", "BiauKai", serif;
+  --f-num: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+}
+body { background: #1a130c; }
+.stage { max-width: 540px; box-shadow: none; }
+.eyebrow, .cover-eyebrow, .intro-eyebrow, .mod-no, .mod-count,
+.quiz-count, .quiz-mod, .pref-eyebrow, .rp-date, .rp-brand {
+  font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+}
+.btn { border-radius: 2px; box-shadow: none; font-weight: 400; min-height: 48px; }
+.btn-amber, .btn-ink { background: #423529; color: #fff; }
+.btn-ghost { border: 1px solid #827365; color: #423529; }
+#scr-cover, #scr-mix {
+  background: radial-gradient(ellipse at center, #423529 0%, #2a2019 48%, #1a130c 100%);
+  color: #fff;
+}
+#scr-cover::before { background: none; }
+#scr-cover h1 { font-size: 32px; letter-spacing: .08em; text-indent: 0; font-weight: 600; }
+.cover-sub, .cover-foot { color: rgba(255,255,255,.78); }
+.cover-meta .m { border-color: rgba(255,255,255,.38); color: #fff; }
+#cover-start { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.7); }
+#cover-last { color: #fff; }
+.cover-seal, .intro-art { display: none; }
+#scr-intro, #scr-module, #scr-scent, #scr-note, #scr-report { background: #f5f3ee; }
+.intro-title, .mod-name, .pref-title, .sec-head .sec-title, .const-name { color: #423529; }
+#scr-quiz { background: #2a2019; color: #fff; }
+.quiz-top { background: linear-gradient(#2a2019 82%, rgba(42,32,25,0)); }
+.quiz-back, .quiz-count, .quiz-mod { color: rgba(255,255,255,.8); }
+.quiz-count b { color: #fff; }
+.vial::before { background: rgba(255,255,255,.55); }
+.vial-body { border-color: rgba(255,255,255,.6); background: transparent; }
+.vial-fill, .mix-vial .oil { background: #c2b1a0; }
+.q-text { color: #fff; font-weight: 600; line-height: 1.65; }
+.opt { border: 0; border-bottom: 1px solid rgba(255,255,255,.28); border-radius: 0; background: transparent; color: #fff; padding: 15px 2px; }
+.opt:hover, .opt.sel { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.65); color: #fff; box-shadow: none; transform: none; }
+.opt .dotmark { border-color: rgba(255,255,255,.65); }
+.opt.sel .dotmark { border-color: #fff; background: #fff; box-shadow: none; }
+.opt .lv { color: rgba(255,255,255,.75); }
+.rp-hero { background: radial-gradient(ellipse at center, #423529, #1a130c); border-radius: 0; color: #fff; }
+.rp-hero .seal { display: none; }
+.const-card, .slice, .tip, .custom-card, .rx, .scent-card {
+  border-radius: 0; box-shadow: none; background: transparent;
+}
+.const-card { padding: 22px 4px; }
+.const-card::before { display: none; }
+.slice, .tip { border: 0; border-bottom: 1px solid var(--line); padding: 16px 4px; }
+.rx { border-left: 2px solid var(--seal); padding: 20px 16px; }
+.custom-card { border-top: 1px solid var(--line); padding: 20px 4px; }
+.scent-card { border: 1px solid var(--line); }
+.bar-fill { background: #b0a397; }
+.bar-row.top .bar-fill { background: #48392c; }
+/* 风险提示与待确认状态需保留红色对比，不作弱化 */
+.rx-confirm, .t1-card, .chip-seal { color: #803c33; }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; animation-duration: .01s !important; } }
+/* 说明页与报告：柔和暖米色 */
+#scr-intro,
+#scr-module,
+#scr-scent,
+#scr-note,
+#scr-report {
+  background: #eeeae3;
+  color: #3d3731;
+}
+
+/* 封面：减轻原版标签和按钮的存在感 */
+#scr-cover h1 {
+  font-size: 32px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+}
+
+.cover-meta {
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+.cover-meta .m {
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  color: rgba(255,255,255,.75);
+}
+
+#cover-start {
+  width: auto;
+  min-width: 180px;
+  padding: 13px 28px;
+  margin: 0 auto;
+}
+
+.cover-foot {
+  color: rgba(255,255,255,.65);
+}
+
+/* T1 特殊照顾：柔和暖棕，仍保留明确的警示区 */
+.t1-card {
+  background: #e8dfd4;
+  border: 1px solid #a18b78;
+  border-left: 4px solid #765b49;
+  border-radius: 4px;
+}
+
+.t1-card .t1-title,
+.t1-card p,
+.t1-card p b,
+.t1-card .rx-name {
+  color: #4e382a !important;
+}
+
+.t1-card .rx-tag,
+.t1-card .btn {
+  background: #765b49 !important;
+  color: #fff !important;
+  box-shadow: none;
+}
+
+.t1-card .seal {
+  background: #765b49;
+  color: #fff;
+  box-shadow: none;
+}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- ========== 第一幕 · 封面 ========== -->
+  <section id="scr-cover" class="screen active">
+    <div class="cover-brand">
+      <span class="seal cover-seal">雅</span>
+       <div class="cover-eyebrow">雅歌芳疗 · 客户测评 V0.2</div>
+    </div>
+    <h1>身体<br>说明书</h1>
+    <div class="cover-sub">中医体质 × 精油芳疗<br>一份写给自己的使用手册</div>
+    <div class="cover-meta">
+      <span class="m">约 8 分钟</span><span class="m">36 道题</span><span class="m">结果仅供生活方式参考</span>
+    </div>
+    <button class="btn btn-amber" id="cover-start">开始了解我的身体</button>
+    <button id="cover-last">查看上次说明书 →</button>
+    <div class="cover-foot">雅歌芳疗工作室 · aroma.dailylight.space<br>底本《中医芳疗百科》· IFA 英系安全基准 · 结果仅供生活方式参考</div>
+  </section>
+
+  <!-- ========== 第二幕 · 理念介绍 ========== -->
+  <section id="scr-intro" class="screen">
+    <div class="intro-top">
+      <div class="intro-dots" id="intro-dots"></div>
+      <button class="intro-skip" id="intro-skip">跳过</button>
+    </div>
+    <div class="intro-body" id="intro-body"></div>
+    <div class="intro-next"><button class="btn btn-ink" id="intro-next">继续</button></div>
+  </section>
+
+  <!-- ========== 幕间 · 模块过场 ========== -->
+  <section id="scr-module" class="screen">
+    <div class="mod-body">
+      <div class="mod-no" id="mod-no"></div>
+      <div class="mod-name" id="mod-name"></div>
+      <div class="mod-hint" id="mod-hint"></div>
+      <div class="mod-badge" id="mod-badge"><b>◆ 联动预留</b><br>未来版本：手环 / 舌诊仪自动读取睡眠、心率与舌象，免填写。<br>当前测试版：先由自己作答。</div>
+      <div class="mod-count" id="mod-count"></div>
+    </div>
+    <div class="mod-go"><button class="btn btn-amber" id="mod-go">开始作答</button></div>
+  </section>
+
+  <!-- ========== 第三幕 · 问卷 ========== -->
+  <section id="scr-quiz" class="screen">
+    <div class="quiz-top">
+      <button class="quiz-back" id="quiz-back">‹</button>
+      <div class="vial-wrap">
+        <div class="vial"><div class="vial-body"><div class="vial-fill" id="vial-fill"></div></div></div>
+        <div class="quiz-mod" id="quiz-mod"></div>
+      </div>
+      <div class="quiz-count"><b id="qc-now">1</b> / 36</div>
+    </div>
+    <div class="quiz-main"><div class="q-card" id="q-card"></div></div>
+  </section>
+
+  <!-- ========== 幕间 · 气味偏好（V0.2） ========== -->
+  <section id="scr-scent" class="screen">
+    <div class="pref-top">
+      <div class="pref-eyebrow">JUST FOR YOUR NOSE</div>
+      <div class="pref-title">鼻子也有偏好</div>
+      <div class="pref-sub">同样一支油，有人觉得治愈，有人觉得头疼。挑选你<b>喜欢的</b>与<b>想避开的</b>香调——都会写进你的定制处方。</div>
+    </div>
+    <div class="pref-body" id="scent-body"></div>
+    <div class="pref-next">
+      <button class="btn btn-amber btn-sm" id="scent-next" style="flex:1">下一步</button>
+    </div>
+  </section>
+
+  <!-- ========== 幕间 · 备注（V0.2） ========== -->
+  <section id="scr-note" class="screen">
+    <div class="pref-top">
+      <div class="pref-eyebrow">ANYTHING ELSE</div>
+      <div class="pref-title">还有想对我说的吗</div>
+      <div class="pref-sub">随口一句也行——最近最想改善什么、讨厌什么味道、家里有没有毛孩子……这些会让后面的方子更像<b>你的</b>。</div>
+    </div>
+    <div class="pref-body" style="overflow-y:auto;">
+      <div class="pref-label">也许你想提到的</div>
+      <div class="note-chips" id="note-chips"></div>
+      <div class="pref-label">自由写下（可不填）</div>
+      <textarea class="note-area" id="note-area" placeholder="例如：最近夜里总醒，白天没精神；受不了太甜的味道；家里有一只猫……"></textarea>
+    </div>
+    <div class="pref-next">
+      <button class="btn btn-ink" id="note-next" style="flex:1">交给雅歌 →</button>
+    </div>
+  </section>
+
+  <!-- ========== 第四幕 · 过渡 ========== -->
+  <section id="scr-mix" class="screen">
+    <div class="mix-vial">
+      <div class="neck"></div>
+      <div class="bottle"><div class="oil"></div></div>
+      <div class="drop"></div>
+    </div>
+    <div class="mix-title">正在听身体说话……</div>
+    <div class="mix-sub">把 36 个回答，揉成一页说明书</div>
+  </section>
+
+  <!-- ========== 第五幕 · 报告 ========== -->
+  <section id="scr-report" class="screen">
+    <div class="rp-hero">
+      <span class="seal">雅</span>
+      <div class="eyebrow">亲启 · 只属于你</div>
+    <h2>你的身体<br>说明书</h2>
+    <div class="rp-teaser" id="rp-teaser"></div>
+    <div class="rp-date" id="rp-date"></div>
+    </div>
+    <div class="rp-scroll" id="rp-scroll">
+      <div class="rv" id="rv-const">
+        <div class="sec-head">
+          <div class="sec-eyebrow">BODY TYPE · 体质倾向</div>
+          <div class="sec-title">最近的你，是哪种体质</div>
+          <div class="sec-sub">体质没有好坏，只是身体多年形成的「性格」</div>
+        </div>
+        <div class="const-card" id="const-card"></div>
+      </div>
+      <div class="rv" id="rv-slices">
+        <div class="sec-head">
+          <div class="sec-eyebrow">LIFE · 最近的你</div>
+          <div class="sec-title">这几周的你</div>
+          <div class="sec-sub">来自你刚才写下的回答</div>
+        </div>
+        <div class="slices" id="slices"></div>
+      </div>
+      <div class="rv" id="rv-rx">
+        <div class="sec-head">
+          <div class="sec-eyebrow">BLEND · 两支方子</div>
+          <div class="sec-title">给你的两支方子</div>
+          <div class="sec-sub">基础版 · 按体质给出 —— 下方定制版会再算一次属于你的</div>
+        </div>
+        <div id="rx-area"></div>
+      </div>
+      <div class="rv" id="rv-custom">
+        <div class="sec-head custom-head">
+          <div class="sec-eyebrow">CUSTOM · 定制处方</div>
+          <div class="sec-title">一份当场计算的方子</div>
+          <div class="sec-sub">把你的量表结果 · 香调偏好 · 备注，交给雅歌的处方引擎现场计算</div>
+        </div>
+        <div class="custom-card" id="custom-card">
+          <div class="cu-title">如何获得这份定制处方</div>
+          <div class="cu-sub">在雅歌，你是<b>直接和 AI 芳疗师对话</b>的——没有人工中转。把下面的「诉求包」发给它（粘贴进对话），它会当场为你算出下面这支独一无二的方子，再把返回的处方 JSON 粘贴回来即可。</div>
+          <div class="bundle-box" id="bundle-box"></div>
+          <div class="cu-actions">
+            <button class="btn btn-ink" id="cu-auto" style="display:none;">一键生成定制处方</button>
+            <button class="btn btn-amber" id="cu-copy">复制发给 AI 芳疗师</button>
+            <button class="btn btn-ink" id="cu-ai-entry" style="display:none;"></button>
+            <textarea class="paste-area" id="paste-area" placeholder="把 AI 芳疗师返回的定制处方 JSON 粘贴到这里，然后点下方渲染……"></textarea>
+            <button class="btn btn-ghost" id="cu-render">渲染定制处方</button>
+            <div class="cu-err" id="cu-err"></div>
+          </div>
+        </div>
+        <div id="agent-rx" style="display:none;"></div>
+      </div>
+      <div class="rv" id="rv-tips">
+        <div class="sec-head">
+          <div class="sec-eyebrow">DAILY · 小事</div>
+          <div class="sec-title">身体喜欢的小事</div>
+          <div class="sec-sub">从明天早上的第一件开始就好</div>
+        </div>
+        <div class="tips" id="tips"></div>
+      </div>
+      <div class="rv" id="rv-foot">
+        <div class="rp-foot">
+          <button class="btn btn-ghost" id="rp-retest">重新测一次</button>
+          <div class="rp-share">长按屏幕截图，把这份说明书留给今天的自己<br>想聊得更细？欢迎与雅歌芳疗师交流，获取更详细的芳疗方案</div>
+          <button class="btn btn-ink" id="rp-consult" style="width:78%;margin:0 auto 6px;">找芳疗师聊一聊</button>
+          <div class="safe-box"><b>安全须知</b>
+            本报告由《中医芳疗百科》体质框架与雅歌知识库（V5.0·测试版）生成，仅作生活方式参考，<u>不构成医疗诊断或治疗建议</u>。孕期、哺乳期、正在服药或有严重过敏史者，使用精油前请先咨询芳疗师。初次使用任何配方，请在手臂内侧做 24 小时敏感测试；涂抹后 12 小时内注意避晒（柑橘类与当归类精油尤其如此）。出现不适立即停用。
+          </div>
+          <div class="rp-disclaim">* 本测试为雅歌芳疗工作室内测版本（V0.2）：题库、评分与配方均为示例候选，正式发布前须经主理人（IFA）审定；配方剂量按温和档示意，浓度以芳疗师当面核定为准。</div>
+          <div class="rp-brand">雅歌芳疗工作室 · YAGE AROMATHERAPY · aroma.dailylight.space</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script>
+/* ============================================================
+   数据层 V0.1（示例候选内容，便于后续独立完善）
+   ============================================================ */
+var INTRO = [
+  { art:'drop', eyebrow:'PAGE 01 · 换个角度看身体',
+    title:'身体不是机器，<br>是一封会呼吸的信',
+    paras:[
+      '体检常问「哪里坏了」，中医更关心「你是怎样的人」——同样熬夜，有人上火、有人怕冷、有人长痘。因为<b>每个人身体的「性格」不同</b>，中医把它叫作：体质。',
+      '体质没有好坏，只有了解与不了解。了解它，就像拿到自己身体的使用说明书——知道它怕什么、缺什么、喜欢怎样的照顾。'] },
+  { art:'leaf', eyebrow:'PAGE 02 · 气味是信使',
+    title:'气味，是绕过<br>语言的信使',
+    paras:[
+      '一滴植物精油，可以经皮肤走进身体，也可以随呼吸直达大脑里管情绪与记忆的地方——这就是为什么<b>闻到某种气味，你会突然安心，或突然想家</b>。',
+      '芳疗不是玄学：它是植物的化学，加上严格的安全剂量。雅歌采用 IFA 英系标准做安全基准——稀释、敏感测试、特殊人群档位，一步都不省。'] },
+  { art:'vial', eyebrow:'PAGE 03 · 雅歌的做法',
+    title:'中医给方向，<br>IFA 守安全',
+    paras:[
+      '中医的回答负责「方向」：你最近偏气虚、偏湿热，还是有点堵？<b>方向对了，照顾才不白费。</b>',
+      'IFA 的规则负责「安全」：多少滴、什么浓度、哪些人要先咨询。方向 × 安全线，是雅歌给每份建议的双保险。',
+      '先说清楚：这份测试<b>不做医疗诊断</b>。它只是一次温柔的自我照看——一本写给自己的使用手册。'] },
+  { art:'moon', eyebrow:'PAGE 04 · 怎么答才准',
+    title:'凭最近三个月，<br>凭直觉',
+    paras:[
+      '不用回想「平时的我」，只凭<b>最近三个月</b>的真实感受；不用纠结，第一感觉往往最准；答错了可以随时点左上角返回修改。',
+      '未来版本将支持手环、舌诊仪自动读取睡眠与身体数据——现在，先由自己填写这一份。'] }
+];
+
+var MODULES = [
+  { no:'第一部分', name:'身体的信号', hint:'先从头到脚，问问身体本身——冷热、出汗、口渴、睡眠，都是它在说话。', badge:true,  start:0 },
+  { no:'第二部分', name:'最近的日子', hint:'聊聊这几周你怎么过的：作息、饮食、压力与季节。', badge:false, start:14 },
+  { no:'第三部分', name:'心里的天气', hint:'情绪也是身体的一部分，而且常常先于身体开口。', badge:false, start:22 },
+  { no:'第四部分', name:'人与温度',   hint:'最后，看看你身边的人和热闹——它们悄悄参与着你的体质。', badge:false, start:30 }
+];
+
+/* type:'freq' 五级频度（没有/很少/有时/经常/总是）；type:'choice' 单选。
+   w = 各体质维度权重；rev:true 表示反向计分（选"总是"最健康） */
+var QUESTIONS = [
+  /* —— 第一部分 · 身体的信号 —— */
+  { m:0, type:'choice', text:'平时里，你更接近哪一种人？',
+    opts:[
+      { t:'怕冷派——手脚常凉，喜欢热饮热水袋', w:{ yangxu:2, qixu:1 } },
+      { t:'怕热派——手心脚心发热，晚上想掀被子', w:{ yinxu:2, shire:1 } },
+      { t:'都还好，跟着气温走', w:{ pinghe:1 } },
+      { t:'忽冷忽热，说不清楚', w:{ yinxu:1, qiyu:1 } } ] },
+  { m:0, type:'freq', text:'容易疲乏，说话都懒得大声', w:{ qixu:2 } },
+  { m:0, type:'freq', text:'稍微动一动就出汗（安静坐着倒不出汗）', w:{ qixu:2 } },
+  { m:0, type:'freq', text:'睡着后出汗，一醒来汗就停了', w:{ yinxu:2 } },
+  { m:0, type:'freq', text:'蹲下再站起来时眼前发黑，或常觉得头晕', w:{ xuexu:2, qixu:1 } },
+  { m:0, type:'freq', text:'面色、嘴唇或指甲颜色偏淡', w:{ xuexu:2 } },
+  { m:0, type:'freq', text:'口干咽燥，半夜也想喝水', w:{ yinxu:2 } },
+  { m:0, type:'freq', text:'身体发沉，头像裹了条湿毛巾', w:{ tanshi:2 } },
+  { m:0, type:'freq', text:'嘴里发黏，或总觉得发甜', w:{ tanshi:2 } },
+  { m:0, type:'freq', text:'口苦，或晨起口气重', w:{ shire:2 } },
+  { m:0, type:'freq', text:'皮肤油光、爱冒痘，或有湿疹', w:{ shire:2 } },
+  { m:0, type:'freq', text:'身上某个固定位置会隐隐刺痛，或唇色舌色偏暗', w:{ xueyu:2 } },
+  { m:0, type:'freq', text:'容易起荨麻疹；皮肤划一下就红一道', w:{ tebing:2 } },
+  { m:0, type:'choice', text:'你知道自己对某些东西过敏吗（花粉/食物/金属/精油等）？',
+    opts:[
+      { t:'明确过敏，测过或试出来过', w:{ tebing:4 } },
+      { t:'偶尔疑似，没确诊', w:{ tebing:1 } },
+      { t:'几乎没有', w:{} } ] },
+  /* —— 第二部分 · 最近的日子 —— */
+  { m:1, type:'freq', text:'熬夜——过零点才睡', w:{ yinxu:1, xuexu:1 } },
+  { m:1, type:'choice', text:'最近的工作或学业，是什么状态？',
+    opts:[
+      { t:'连轴转，喘不过气', w:{ qiyu:1, yinxu:1 } },
+      { t:'有压力，但有节奏', w:{ pinghe:1 } },
+      { t:'比较松弛', w:{ pinghe:1 } } ] },
+  { m:1, type:'freq', text:'三餐不定时，外卖为主', w:{ tanshi:1, qixu:1 } },
+  { m:1, type:'freq', text:'久坐少动，很少出汗', w:{ tanshi:2 } },
+  { m:1, type:'freq', text:'冰饮、生冷食物不断', w:{ yangxu:1, tanshi:1 } },
+  { m:1, type:'freq', text:'用眼超过 8 小时，眼睛干涩发红', w:{ yinxu:1, xuexu:1 } },
+  { m:1, type:'choice', text:'换季的时候，你通常……',
+    opts:[
+      { t:'容易感冒或整个人发疲惫', w:{ qixu:1 } },
+      { t:'容易过敏（鼻炎、皮肤起反应）', w:{ tebing:2 } },
+      { t:'基本没感觉', w:{ pinghe:1 } } ] },
+  { m:1, type:'freq', text:'靠咖啡或浓茶撑精神', w:{ yinxu:1, xuexu:1 } },
+  /* —— 第三部分 · 心里的天气 —— */
+  { m:2, type:'freq', text:'莫名紧张、心神不宁', w:{ qiyu:2 } },
+  { m:2, type:'freq', text:'情绪低落，对喜欢的事提不起劲', w:{ qiyu:2 } },
+  { m:2, type:'freq', text:'一件事在脑子里放不完录像，放不下', w:{ qiyu:2, xueyu:1 } },
+  { m:2, type:'freq', text:'容易烦躁，一点就着', w:{ qiyu:1, shire:1 } },
+  { m:2, type:'freq', text:'胸口发闷、两胁发胀，想长叹一口气', w:{ qiyu:2 } },
+  { m:2, type:'freq', rev:true, text:'感到平静、愉悦，日子有余裕', w:{ pinghe:3 } },
+  { m:2, type:'freq', text:'心跳快、容易受惊', w:{ xuexu:1, yinxu:1 } },
+  { m:2, type:'choice', text:'压力来了，你通常把它放在哪？',
+    opts:[
+      { t:'自己憋着，慢慢消化', w:{ qiyu:2 } },
+      { t:'找人说出来', w:{ pinghe:1 } },
+      { t:'靠运动或做事排掉', w:{ pinghe:1 } },
+      { t:'靠大吃一顿解决', w:{ tanshi:1 } } ] },
+  /* —— 第四部分 · 人与温度 —— */
+  { m:3, type:'freq', rev:true, text:'身边有人能听你说真心话', w:{ qiyu:2 } },
+  { m:3, type:'freq', rev:true, text:'和家人相处觉得温暖', w:{ qiyu:1 } },
+  { m:3, type:'freq', text:'社交之后，感觉整个人被掏空', w:{ qiyu:1, qixu:1 } },
+  { m:3, type:'choice', text:'独处的时候，你的感觉是……',
+    opts:[
+      { t:'享受，很需要这样的时间', w:{ pinghe:1 } },
+      { t:'有点孤独，不太好熬', w:{ qiyu:1 } },
+      { t:'说不上来', w:{} } ] },
+  { m:3, type:'freq', text:'对亲近的人发完脾气又后悔', w:{ qiyu:2 } },
+  { m:3, type:'choice', text:'给最近的自己挑一个字：',
+    opts:[
+      { t:'还行', w:{ pinghe:1 } },
+      { t:'累', w:{ qixu:2 } },
+      { t:'堵', w:{ qiyu:2 } },
+      { t:'燥', w:{ yinxu:1, shire:1 } },
+      { t:'沉', w:{ tanshi:2 } } ] }
+];
+
+/* 体质维度定义（八偏颇 + 平和 + 特禀） */
+var DIMS = {
+  qixu:   { name:'气虚质', poem:'最近的你，像一部电量常在两成的手机——不是不努力，是真的需要先充电。',
+            desc:'容易疲乏、气短懒言；稍动就出汗、感冒好得慢；面色偏白。能量账户长期只出不进，身体在请你「省着用，并补一点」。',
+            slogan:'益气补身' },
+  xuexu:  { name:'血虚质', poem:'你把灯芯调暗了一些——不是熄灭，是在省着烧。',
+            desc:'面色、唇甲偏淡，易头晕眼花、健忘多梦；毛发偏干、眼睛容易发涩。身体的「红」用得节俭，需要慢慢把它养回来。',
+            slogan:'养血活血' },
+  yinxu:  { name:'阴虚质', poem:'身体的小炉火烧得有点旺，锅里的水却少了。',
+            desc:'口干咽燥、手足心热、夜里盗汗；睡眠浅、易心烦。内在的消耗大于补充——适合「补水降火」式的照顾。',
+            slogan:'滋阴补肾' },
+  yangxu: { name:'阳虚质', poem:'最近的你，身体里住进了一个小小的冬天。',
+            desc:'怕冷、手脚常凉、喜热饮热食；精神偏弱、大便偏稀。身体的「火炉」火力不足——温热的食物与泡脚，是给炉子添柴。',
+            slogan:'温经散寒' },
+  tanshi: { name:'痰湿质', poem:'身体像下了一场停不下来的梅雨。',
+            desc:'身体沉重、头裹湿巾感、口黏发甜、易困嗜睡；腹部松软。代谢的「搬运工」有点忙不过来——排湿、少甜腻、多出汗。',
+            slogan:'祛痰化湿' },
+  shire:  { name:'湿热质', poem:'最近身体有点闷热潮湿，像雨后没开的窗。',
+            desc:'面部油光、易冒痘生湿疹；口苦口臭、身重困倦。湿热最怕「又热又腻」的生活——清爽饮食加温和清利，是它的方向。',
+            slogan:'祛湿清热' },
+  qiyu:   { name:'气郁质', poem:'有一口气，堵在胸口，还没叹出来。',
+            desc:'情绪低落或紧张焦虑；胸胁胀闷、爱叹气；睡眠容易被心情牵连。气机的「交通」有点堵——疏解、倾诉、流动，都是给它开路。',
+            slogan:'疏肝行气' },
+  xueyu:  { name:'血瘀质', poem:'有些路，血液走得慢了。',
+            desc:'身体某处固定隐痛、唇色舌色偏暗、易见瘀斑；面色偏晦暗。像流速放缓的河——温通、保暖、活动，让水重新流动。',
+            slogan:'化瘀散结' },
+  pinghe: { name:'平和质', poem:'像一间开窗通风、物品归位的屋子。',
+            desc:'睡眠稳、胃口好、情绪有弹性、精力够用。这是最省心的体质——继续保持现在的节奏，别把好习惯弄丢了。',
+            slogan:'不偏不倚' },
+  tebing: { name:'特禀质', poem:'你的身体哨兵，比别人警醒。',
+            desc:'容易过敏：荨麻疹、鼻炎、皮肤一划就红。这不是脆弱，是免疫系统「草木皆兵」。通用配方不适合直接上你的皮肤——更需要一对一的温和方案。',
+            slogan:'敏感人群 · 一对一' }
+};
+var DIM_ORDER = ['qixu','xuexu','yinxu','yangxu','tanshi','shire','qiyu','xueyu'];
+
+/* 配方（示例候选 · V0.1 温和档；正式使用须经主理人审定） */
+var FORMULAS = {
+  qixu: {
+    topical:{ name:'「充电」益气按摩油', tag:'涂抹 · 按摩', base:'荷荷巴油 15ml',
+      oils:[ {n:'花梨木',role:'温而不燥的补气木香',d:3}, {n:'甜马郁兰',role:'放松紧绷、温和补益',d:2}, {n:'柠檬香茅',role:'提振低电量时刻',d:2} ],
+      how:'取 <b>5 滴</b>于掌心搓热，按揉小腿内侧（脾经）与足三里，早晚各 1 次。',
+      caution:'初次使用请先做 24 小时敏感测试。' },
+    diffuse:{ name:'「满格」元气香氛', tag:'扩香 · 嗅吸', base:'',
+      oils:[ {n:'甜马郁兰',role:'把紧绷松开',d:2}, {n:'花梨木',role:'温厚的底气',d:2}, {n:'葡萄柚',role:'清亮的开场',d:2} ],
+      how:'午后能量低点时扩香 <b>15 分钟</b>；或滴 1 滴于手帕，随身嗅吸。',
+      caution:'' } },
+  xuexu: {
+    topical:{ name:'「小夜灯」养血按摩油', tag:'涂抹 · 按摩', base:'荷荷巴油 15ml',
+      oils:[ {n:'当归',role:'养血的传统主角',d:2}, {n:'橙花',role:'温柔安神',d:3}, {n:'花梨木',role:'补而不燥',d:3} ],
+      how:'取 <b>5 滴</b>，睡前按揉血海、三阴交各 1 分钟，配合缓慢呼吸。',
+      caution:'当归含光敏成分：涂抹后 12 小时内避免日晒。' },
+    diffuse:{ name:'「枕边书」安神香氛', tag:'扩香 · 嗅吸', base:'',
+      oils:[ {n:'橙花',role:'月色般的安静',d:2}, {n:'真正薰衣草',role:'睡前的那只手',d:3} ],
+      how:'睡前 1 小时在卧室扩香 <b>20 分钟</b>，配合调暗灯光。',
+      caution:'' } },
+  yinxu: {
+    topical:{ name:'「退潮」滋阴足浴', tag:'泡脚', base:'38–40℃ 温水',
+      oils:[ {n:'真正薰衣草',role:'滋阴舒肝',d:3}, {n:'苦橙叶',role:'安神不腻',d:2}, {n:'罗马洋甘菊',role:'温和的清凉',d:2} ],
+      how:'滴入温水足浴 <b>15–20 分钟</b>，每周 3 次，泡到微微发热即止。',
+      caution:'足浴后记得喝半杯温水。' },
+    diffuse:{ name:'「凉白开」静心香氛', tag:'扩香 · 嗅吸', base:'',
+      oils:[ {n:'真正薰衣草',role:'给小炉火降温',d:3}, {n:'橙花',role:'把心放回原处',d:2} ],
+      how:'心烦或入睡难时扩香 <b>15 分钟</b>，配合吸气 4 拍、呼气 6 拍。',
+      caution:'' } },
+  yangxu: {
+    topical:{ name:'「小太阳」温阳足浴', tag:'泡脚', base:'40℃ 左右温水',
+      oils:[ {n:'姜',role:'温中散寒的暖意',d:2}, {n:'黑胡椒',role:'暖而不燥',d:2}, {n:'肉桂叶',role:'给炉子添一把柴',d:1} ],
+      how:'睡前足浴 <b>15 分钟</b>，泡到后背微微发热即可，擦干后穿袜保暖。',
+      caution:'肉桂叶刺激性强：足浴后涂润肤乳；皮肤敏感者用量减半，破损处避开。' },
+    diffuse:{ name:'「壁炉」暖意香氛', tag:'扩香 · 嗅吸', base:'',
+      oils:[ {n:'甜橙',role:'暖场的橘色灯光',d:3}, {n:'豆蔻',role:'温通辛香',d:2}, {n:'姜',role:'一点火苗',d:1} ],
+      how:'晨起或受凉后扩香 <b>15 分钟</b>，想象坐在壁炉边。',
+      caution:'' } },
+  tanshi: {
+    topical:{ name:'「放晴」化湿按摩油', tag:'涂抹 · 按摩', base:'荷荷巴油 15ml',
+      oils:[ {n:'广藿香',role:'燥湿醒脾的老将',d:2}, {n:'柠檬香桃木',role:'清爽化浊',d:2}, {n:'姜',role:'推动水液运行',d:1} ],
+      how:'取 <b>5 滴</b>顺时针按摩腹部 2 分钟，再沿小腿脾经向下推。',
+      caution:'配合能出汗的运动，效果加倍。' },
+    diffuse:{ name:'「雨后」清爽香氛', tag:'扩香 · 嗅吸', base:'',
+      oils:[ {n:'葡萄柚',role:'拨云见日的酸',d:3}, {n:'甜橙',role:'轻快',d:2}, {n:'广藿香',role:'泥土的沉稳',d:1} ],
+      how:'早餐后或午后犯困时扩香 <b>15 分钟</b>。',
+      caution:'' } },
+  shire: {
+    topical:{ name:'「清风」清利按摩油', tag:'涂抹 · 按摩', base:'荷荷巴油 10ml',
+      oils:[ {n:'茶树',role:'清利皮肤',d:2}, {n:'杜松浆果',role:'利水化湿',d:2}, {n:'德国洋甘菊',role:'安抚泛红',d:1} ],
+      how:'取 <b>4 滴</b>按摩足底涌泉与小腿脾经，出油部位避开破损。',
+      caution:'痘痘急性发炎期不做按摩，请先咨询芳疗师。' },
+    diffuse:{ name:'「山风」清净香氛', tag:'扩香 · 嗅吸', base:'',
+      oils:[ {n:'柠檬',role:'清亮',d:2}, {n:'茶树',role:'净化',d:2}, {n:'龙脑百里香',role:'山里的凉',d:1} ],
+      how:'开窗通风时扩香 <b>15 分钟</b>，让房间换一口气。',
+      caution:'' } },
+  qiyu: {
+    topical:{ name:'「深呼吸」疏肝按摩油', tag:'涂抹 · 按摩', base:'荷荷巴油 10ml',
+      oils:[ {n:'佛手柑',role:'疏肝解郁的第一支',d:2}, {n:'罗马洋甘菊',role:'安抚起伏',d:1}, {n:'天竺葵',role:'平衡情绪',d:1} ],
+      how:'取 <b>4 滴</b>，从胸胁沿肋缝向下轻推，再按太冲穴 1 分钟，呼气时按。',
+      caution:'佛手柑有光敏性：涂抹后 12 小时避晒，或选 FCF 无光敏版本。' },
+    diffuse:{ name:'「叹气之后」顺气香氛', tag:'扩香 · 嗅吸', base:'',
+      oils:[ {n:'佛手柑',role:'先把情绪放出来',d:3}, {n:'柠檬',role:'照进来的光',d:2}, {n:'真正薰衣草',role:'落地的柔软',d:1} ],
+      how:'情绪堵住时扩香 <b>10 分钟</b>，同时做 6 次长长的呼气。',
+      caution:'' } },
+  xueyu: {
+    topical:{ name:'「化开」温通按摩油', tag:'涂抹 · 按摩', base:'荷荷巴油 15ml',
+      oils:[ {n:'永久花',role:'活血化瘀的名角',d:2}, {n:'川芎',role:'行气活血',d:2}, {n:'姜黄',role:'温温地推开',d:1} ],
+      how:'取 <b>5 滴</b>按揉血海、三阴交与酸胀部位，配合热敷更佳。',
+      caution:'姜黄接触皮肤后注意避晒。' },
+    diffuse:{ name:'「篝火」温通香氛', tag:'扩香 · 嗅吸', base:'',
+      oils:[ {n:'乳香',role:'沉静的深呼吸',d:2}, {n:'岩兰草',role:'把根扎稳',d:2}, {n:'永久花',role:'化开凝滞',d:1} ],
+      how:'夜间放松时段扩香 <b>15 分钟</b>，闭眼听一次自己的呼吸。',
+      caution:'' } },
+  pinghe: {
+    topical:{ name:'「常青」日常按摩油', tag:'涂抹 · 按摩', base:'荷荷巴油 15ml',
+      oils:[ {n:'真正薰衣草',role:'日常的温柔',d:2}, {n:'甜橙',role:'好心情的橙',d:2} ],
+      how:'取 <b>4 滴</b>做日常身体或小腿按摩，当作给自己的十分钟。',
+      caution:'' },
+    diffuse:{ name:'「好天气」日常香氛', tag:'扩香 · 嗅吸', base:'',
+      oils:[ {n:'甜橙',role:'晴天',d:3}, {n:'真正薰衣草',role:'微风',d:2} ],
+      how:'任何想要好心情的时刻，扩香 <b>15 分钟</b>。',
+      caution:'' } },
+  tebing: null
+};
+
+/* 调养建议 */
+var TIPS = {
+  qixu:  ['早餐在 9 点前吃热乎的——<b>气是省出来的，也是吃出来的</b>，气的燃料从早上第一口热食开始。',
+          '散步 20 分钟，微微见汗就停。气虚最忌「猛练」，要的是「常动」。',
+          '试试 4-6 呼吸：吸气 4 拍、呼气 6 拍，做 3 组——呼气长一点，气就不容易散。'],
+  xuexu: ['晚餐添一点「红」：红枣、桂圆、瘦肉汤轮流来，慢慢把「红」养回来。',
+          '睡好子午觉：23 点前入睡，中午小憩 15 分钟。<b>血在睡眠里再生。</b>',
+          '久视伤血——每用眼 45 分钟，看 5 分钟窗外的绿。'],
+  yinxu: ['晚上 11 点前睡觉——<b>阴是睡出来的</b>，熬夜是阴虚的头号供应商。',
+          '咖啡浓茶挪到上午；下午之后换温水、银耳汤或酸梅汤。',
+          '傍晚做温和运动（快走、拉伸），避免大汗淋漓——汗出多了，阴就更少。'],
+  yangxu:['少碰冰的：冰饮换温水或姜枣茶；水果放至常温再吃。',
+          '泡脚就是给炉子添柴：40℃ 热水泡 15 分钟，泡到微微发热即止。',
+          '上午晒背 15 分钟——让太阳替你把炉火调大一点。'],
+  tanshi:['甜腻生冷是湿的原料：奶茶、蛋糕、油炸，最近先各减一半。',
+          '每周出 2–3 次汗：快走、慢跑、八段锦都可以——<b>汗是身体的排水渠。</b>',
+          '早餐别吃太甜；薏米、山药、冬瓜这类清淡食材多做主角。'],
+  shire: ['辣的、油的、酒的，最近先按下暂停键——湿热最怕重口味。',
+          '汗出透、水喝够：运动到微微出汗，白天少量多次喝水。',
+          '睡前别刷手机到深夜——湿热和熬夜是老搭档，把它们拆开。'],
+  qiyu:  ['找一个能说真话的人，每周至少认真聊一次——<b>气郁是被说出来散掉的。</b>',
+          '动起来：快走、瑜伽、拉伸都行，气滞最怕静坐不动。',
+          '玫瑰花、陈皮泡水，替代一部分咖啡，给情绪一个温柔出口。'],
+  xueyu: ['保暖是最好的活血：护住腰腹、脚踝与脚，别让「河」结了冰。',
+          '久坐 1 小时就起身活动 5 分钟，帮血重新跑起来。',
+          '每周 2–3 次让身体温热起来：快走、慢跑、跳舞都算数。'],
+  pinghe:['继续保持现在的节奏——好作息是最贵的保养品，而你已经有它了。',
+          '四季跟着太阳走：当季蔬果、规律三餐，别为流行饮食法折腾自己。',
+          '偶尔记录身体的小信号：这份说明书，值得每季重测一次。'],
+  tebing:['留意并记录你的过敏原清单——知道雷区在哪，是敏感身体最好的导航。',
+          '新换洗护、精油、护肤品时，先在手臂内侧试 24 小时再大面积使用。',
+          '换季是敏感体质的考试季：提前一周减少刺激源、规律作息。']
+};
+
+/* 生活切片文案（按作答取值） */
+var SLICES = {
+  sleep:[
+    '你和夜晚的关系很清爽——身体睡得踏实，请继续保持。',
+    '偶尔和月亮多聊几句，问题不大；但别让它变成习惯。',
+    '深夜有点黏你。身体一直在默默记账，它想和你商量一下作息。',
+    '你几乎是深夜常驻嘉宾。今晚试试把灯调暗半小时，就当送身体一个人情。' ],
+  stress:{
+    0:'连轴转的日子像一直踩着油门。记得每天留给自己十分钟「什么都不做」。',
+    1:'压力在场，但方向盘在你手里——这已经很了不起。',
+    2:'松弛是一种天赋。最近的日子，请你保持它。' },
+  emo:[
+    '心里的天气晴或多云——偶尔的阴天，你也消化得不错。',
+    '心里的雨下得有点勤。允许自己带伞慢慢走，不急着赶路。',
+    '心里的雨季有点长，你已经撑了很久。找一个出口吧，哪怕只是说出一句。' ],
+  rel:[
+    '心里话最近的出口有点窄。挑一个人，试着先说一件小事。',
+    '心事有人分享一部分，剩下的你在自己扛——辛苦了，也辛苦得很好。',
+    '有人听你说心里话——这是身体最便宜的保养，请珍惜这个人。' ],
+  word:{
+    0:['还行','这大概是今天最平静的两个字——平静值得表扬。'],
+    1:['累','累不是你的错，是身体在诚实地报告工作量。'],
+    2:['堵','堵住的气需要出口，也需要一点时间。'],
+    3:['燥','燥是身体在提醒你：该给它降降温了。'],
+    4:['沉','身体像背着一个没卸下的包——先试着放下最轻的那件。'] }
+};
+/* ============================================================
+   线上运行配置（aroma.dailylight.space · 一键组方已启用）
+   api_base：一键组方 API 地址。留空 '' = 关闭，走「复制-粘贴」手动流程；
+            线上版部署时填 '/api'（同域 Worker 路由）即启用。
+   ============================================================ */
+window.YAGE_CONFIG = window.YAGE_CONFIG || { ai_entry_url: '', ai_entry_text: '直达 AI 芳疗师', api_base: '/api' };  /* /api = 同域 Worker 路由，已启用一键组方 */
+
+/* ============================================================
+   逻辑层 V0.2
+   ============================================================ */
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var LEVELS = ['没有','很少','有时','经常','总是'];
+var ART = {
+  drop:'<svg width="72" height="72" viewBox="0 0 72 72" fill="none"><path d="M36 10c9 13 17 21 17 31a17 17 0 0 1-34 0c0-10 8-18 17-31z" fill="#c2b1a0"/><path d="M29 45a8.5 8.5 0 0 0 5.5 12.5" stroke="#8f7b64" stroke-width="2.2" stroke-linecap="round"/><path d="M31.5 32c2.5 4 5 8 5 13" stroke="#f5f3ee" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>',
+  leaf:'<svg width="72" height="72" viewBox="0 0 72 72" fill="none"><path d="M14 58C14 34 30 14 58 12c2 28-16 46-40 46" stroke="#8c8277" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 54C26 40 38 26 54 18" stroke="#8c8277" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><path d="M32 40l4 4M40 32l4 4" stroke="#8c8277" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  vial:'<svg width="72" height="72" viewBox="0 0 72 72" fill="none"><path d="M29 8h14M32 8v12M40 8v12" stroke="#423529" stroke-width="2.2" stroke-linecap="round"/><path d="M24 20h24v34a12 12 0 0 1-12 12 12 12 0 0 1-12-12z" stroke="#423529" stroke-width="2.2" stroke-linejoin="round"/><path d="M26 42h20v12a10 10 0 0 1-10 10 10 10 0 0 1-10-10z" fill="#c2b1a0"/><circle cx="36" cy="30" r="2" fill="#8f7b64"/><circle cx="33" cy="36" r="1.4" fill="#8f7b64" opacity=".7"/></svg>',
+  moon:'<svg width="72" height="72" viewBox="0 0 72 72" fill="none"><path d="M42 12a26 26 0 1 0 18 34A22 22 0 0 1 42 12z" fill="#c2b1a0"/><path d="M20 18l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#8f7b64"/><circle cx="56" cy="14" r="1.6" fill="#8c8277"/></svg>'
+};
+
+var state = { view:'cover', intro:0, mod:0, q:0, answers:[], prefs:[], dislikes:[], note:'' };
+function initAnswers(){ state.answers = []; for(var i=0;i<QUESTIONS.length;i++) state.answers.push(-1); state.prefs=[]; state.dislikes=[]; state.note=''; }
+initAnswers();
+
+function show(view){
+  var scr = document.querySelectorAll('.screen');
+  for(var i=0;i<scr.length;i++) scr[i].classList.remove('active');
+  $('scr-'+view).classList.add('active');
+  state.view = view;
+  window.scrollTo(0,0);
+}
+
+/* ---------- 封面 ---------- */
+function loadLast(){ try{ return JSON.parse(localStorage.getItem('yage_last')); }catch(e){ return null; } }
+function saveLast(result){
+  try{
+    localStorage.setItem('yage_last', JSON.stringify({ ts:Date.now(), answers:state.answers, result:result, prefs:state.prefs, dislikes:state.dislikes, note:state.note }));
+    $('cover-last').classList.add('show');
+  }catch(e){}
+}
+(function initCover(){
+  try{ if(localStorage.getItem('yage_last')) $('cover-last').classList.add('show'); }catch(e){}
+  $('cover-start').addEventListener('click', function(){ state.intro=0; renderIntro(); show('intro'); });
+  $('cover-last').addEventListener('click', function(){
+    var last = loadLast();
+    if(last && last.result){
+      state.prefs = last.prefs||[]; state.dislikes = last.dislikes||[]; state.note = last.note||'';
+      renderReport(last.result, last.answers||[]); show('report'); setupReveal();
+    }
+  });
+})();
+
+/* ---------- 理念介绍 ---------- */
+function renderIntro(){
+  var dots=''; for(var i=0;i<INTRO.length;i++) dots += '<i class="'+(i===state.intro?'on':'')+'"></i>';
+  $('intro-dots').innerHTML = dots;
+  var s = INTRO[state.intro];
+  var paras=''; for(var p=0;p<s.paras.length;p++) paras += '<p class="intro-para">'+s.paras[p]+'</p>';
+  $('intro-body').innerHTML =
+    '<div class="intro-eyebrow">'+s.eyebrow+'</div>'+
+    '<div class="intro-title">'+s.title+'</div>'+ paras +
+    '<div class="intro-art">'+ART[s.art]+'</div>';
+  var btn = $('intro-next');
+  var last = state.intro===INTRO.length-1;
+  btn.textContent = last ? '进入测评' : '继续';
+  btn.className = 'btn '+(last?'btn-amber':'btn-ink');
+}
+function toModule(i){ state.mod=i; renderModule(i); show('module'); }
+$('intro-next').addEventListener('click', function(){
+  if(state.intro < INTRO.length-1){ state.intro++; renderIntro(); } else { toModule(0); }
+});
+$('intro-skip').addEventListener('click', function(){ toModule(0); });
+
+/* ---------- 模块过场 ---------- */
+function renderModule(i){
+  var m = MODULES[i];
+  var count=0; for(var j=0;j<QUESTIONS.length;j++) if(QUESTIONS[j].m===i) count++;
+  $('mod-no').textContent = 'SECTION 0'+(i+1);
+  $('mod-name').textContent = m.name;
+  $('mod-hint').textContent = m.hint;
+  $('mod-badge').className = 'mod-badge'+(m.badge?' show':'');
+  $('mod-count').textContent = m.no+' · 共 '+count+' 题';
+}
+$('mod-go').addEventListener('click', function(){
+  state.q = MODULES[state.mod].start; renderQ(); show('quiz');
+});
+
+/* ---------- 问卷 ---------- */
+var qCard = $('q-card');
+function renderQ(){
+  var idx = state.q, q = QUESTIONS[idx], m = MODULES[q.m];
+  $('quiz-mod').textContent = m.no+' · '+m.name;
+  $('qc-now').textContent = idx+1;
+  $('vial-fill').style.height = (idx===0 ? '8%' : Math.max(10, Math.round(idx/QUESTIONS.length*100))+'%');
+  $('quiz-back').disabled = (idx===0);
+  var h = '<div class="q-text">'+q.text+'</div><div class="opts">';
+  if(q.type==='freq'){
+    for(var lv=0;lv<5;lv++){
+      h += '<button class="opt'+(state.answers[idx]===lv?' sel':'')+'" data-lv="'+lv+'">'+
+           '<span class="dotmark"></span><span>'+LEVELS[lv]+'</span></button>';
+    }
+  } else {
+    for(var oi=0;oi<q.opts.length;oi++){
+      h += '<button class="opt'+(state.answers[idx]===oi?' sel':'')+'" data-oi="'+oi+'">'+
+           '<span class="dotmark"></span><span>'+q.opts[oi].t+'</span></button>';
+    }
+  }
+  h += '</div>';
+  qCard.innerHTML = h;
+  qCard.style.animation='none'; void qCard.offsetWidth; qCard.style.animation='';
+  var btns = qCard.querySelectorAll('.opt');
+  for(var b=0;b<btns.length;b++){
+    (function(el){
+      el.addEventListener('click', function(){
+        if(el.classList.contains('sel') && state.answers[idx]>=0){ setTimeout(advance, 120); return; }
+        var all = qCard.querySelectorAll('.opt');
+        for(var k=0;k<all.length;k++) all[k].classList.remove('sel');
+        el.classList.add('sel');
+        state.answers[idx] = parseInt(q.type==='freq'?el.getAttribute('data-lv'):el.getAttribute('data-oi'),10);
+        $('vial-fill').style.height = Math.max(10, Math.round((idx+1)/QUESTIONS.length*100))+'%';
+        setTimeout(advance, 320);
+      });
+    })(btns[b]);
+  }
+}
+function advance(){
+  var idx = state.q;
+  if(idx+1 >= QUESTIONS.length){ finishQuiz(); return; }
+  var nextIdx = idx+1;
+  state.q = nextIdx;
+  if(QUESTIONS[nextIdx].m !== QUESTIONS[idx].m){ toModule(QUESTIONS[nextIdx].m); }
+  else { renderQ(); }
+}
+$('quiz-back').addEventListener('click', function(){
+  if(state.q>0){ state.q--; renderQ(); }
+});
+function finishQuiz(){
+  renderScentPage();
+  show('scent');
+}
+
+/* ---------- 气味偏好（V0.2） ---------- */
+var SCENT_CATS = [
+  { k:'citrus', name:'柑橘果香', desc:'剥橘子时溅出来的那点阳光', ico:'<svg class="sc-ico" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="10" stroke="#8f7b64" stroke-width="2"/><path d="M15 8v14M8 15h14M10 10l10 10M20 10L10 20" stroke="#c2b1a0" stroke-width="1.6"/></svg>' },
+  { k:'floral', name:'花香', desc:'鲜花与花茶的温柔', ico:'<svg class="sc-ico" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="11" r="4.5" stroke="#8f7b64" stroke-width="2"/><path d="M15 15.5v7M15 19l-4-3M15 19l4-3M12 25h6" stroke="#8c8277" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+  { k:'herbal', name:'草本药草', desc:'薄荷田与晒干药草的清气', ico:'<svg class="sc-ico" viewBox="0 0 30 30" fill="none"><path d="M15 27V13M15 13c0-5 3-9 8-10 0 6-3 10-8 10zm0 5c0-4-3-8-7-9 0 5 3 9 7 9z" stroke="#8c8277" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+  { k:'woody', name:'木质', desc:'森林深处的沉静木香', ico:'<svg class="sc-ico" viewBox="0 0 30 30" fill="none"><rect x="11" y="4" width="8" height="22" rx="2" stroke="#423529" stroke-width="2"/><path d="M11 10h8M11 16h8M11 22h8" stroke="#8c8277" stroke-width="1.6"/></svg>' },
+  { k:'spicy', name:'辛香暖热', desc:'厨房香料的暖意与热度', ico:'<svg class="sc-ico" viewBox="0 0 30 30" fill="none"><path d="M7 23c8 2 16-3 17-13-8-2-15 3-17 13z" stroke="#b23a2a" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 22c4-4 9-7 14-8" stroke="#8f7b64" stroke-width="1.6" stroke-linecap="round"/></svg>' },
+  { k:'resin', name:'树脂根香', desc:'乳香与根茎的深邃气息', ico:'<svg class="sc-ico" viewBox="0 0 30 30" fill="none"><path d="M15 4c4 6 8 9 8 14a8 8 0 0 1-16 0c0-5 4-8 8-14z" stroke="#67574a" stroke-width="1.8"/><path d="M12 20c1.5 2 4.5 2 6 0" stroke="#8f7b64" stroke-width="1.6" stroke-linecap="round"/></svg>' }
+];
+function renderScentPage(){
+  var html = '<div class="pref-label">喜欢的（可多选，也可都跳过）</div><div class="scent-grid">';
+  for(var i=0;i<SCENT_CATS.length;i++){
+    var c = SCENT_CATS[i];
+    html += '<button class="scent-card'+(state.prefs.indexOf(c.k)>=0?' sel':'')+'" data-k="'+c.k+'" data-g="like">'+c.ico+
+            '<span class="sc-name">'+c.name+'</span><span class="sc-desc">'+c.desc+'</span></button>';
+  }
+  html += '</div><div class="pref-label" style="margin-top:18px;">想避开的（可多选）</div><div class="scent-grid">';
+  for(var j=0;j<SCENT_CATS.length;j++){
+    var c2 = SCENT_CATS[j];
+    html += '<button class="scent-card'+(state.dislikes.indexOf(c2.k)>=0?' sel':'')+'" data-k="'+c2.k+'" data-g="dislike">'+c2.ico+
+            '<span class="sc-name">'+c2.name+'</span><span class="sc-desc">不太喜欢这类</span></button>';
+  }
+  html += '</div><div class="skip-link" id="scent-skip">没有特别偏好，交给芳疗师</div>';
+  $('scent-body').innerHTML = html;
+  var cards = $('scent-body').querySelectorAll('.scent-card');
+  for(var b=0;b<cards.length;b++){
+    cards[b].addEventListener('click', function(){
+      var k = this.getAttribute('data-k'), g = this.getAttribute('data-g');
+      var arr = (g==='like') ? state.prefs : state.dislikes;
+      var other = (g==='like') ? state.dislikes : state.prefs;
+      var oi = other.indexOf(k); if(oi>=0) other.splice(oi,1);
+      var idx = arr.indexOf(k);
+      if(idx>=0){ arr.splice(idx,1); this.classList.remove('sel'); }
+      else { arr.push(k); this.classList.add('sel'); }
+    });
+  }
+  $('scent-skip').addEventListener('click', function(){ state.prefs=[]; state.dislikes=[]; renderNotePage(); show('note'); });
+}
+$('scent-next').addEventListener('click', function(){ renderNotePage(); show('note'); });
+
+/* ---------- 备注（V0.2） ---------- */
+var NOTE_CHIPS = [
+  '想改善睡眠','想白天更有精神','容易累','肩颈肌肉紧张',
+  '讨厌甜腻的味道','受不了浓烈香水的味道','家里有猫','家里有狗',
+  '孕期或哺乳期','正在服药','有过敏史','高血压或糖尿病'
+];
+function renderNotePage(){
+  var exist = state.note ? state.note.split(/[\s;；,，]+/).filter(function(s){ return NOTE_CHIPS.indexOf(s)>=0; }) : [];
+  var html = '';
+  for(var i=0;i<NOTE_CHIPS.length;i++){
+    var on = exist.indexOf(NOTE_CHIPS[i])>=0 ? ' on' : '';
+    html += '<button class="nchip'+on+'" data-t="'+NOTE_CHIPS[i]+'">'+NOTE_CHIPS[i]+'</button>';
+  }
+  $('note-chips').innerHTML = html;
+  $('note-area').value = state.note;
+  var chips = $('note-chips').querySelectorAll('.nchip');
+  for(var b=0;b<chips.length;b++){
+    chips[b].addEventListener('click', function(){
+      this.classList.toggle('on');
+      syncNoteFromChips();
+    });
+  }
+}
+function syncNoteFromChips(){
+  var on = $('note-chips').querySelectorAll('.nchip.on');
+  var txt = $('note-area').value.trim();
+  var parts = [];
+  for(var i=0;i<on.length;i++) parts.push(on[i].getAttribute('data-t'));
+  state.note = txt ? (txt + '｜' + parts.join('、')) : parts.join('、');
+}
+$('note-next').addEventListener('click', function(){
+  var txt = $('note-area').value.trim();
+  var on = $('note-chips').querySelectorAll('.nchip.on');
+  var parts = [];
+  for(var i=0;i<on.length;i++) parts.push(on[i].getAttribute('data-t'));
+  state.note = txt ? (txt + (parts.length?('｜'+parts.join('、')):'')) : parts.join('、');
+
+  show('mix');
+  var result = compute();
+  saveLast(result);
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function(){
+    renderReport(result, state.answers);
+    show('report');
+    setupReveal();
+  }, reduced?900:2600);
+});
+
+/* ---------- 评分引擎 ---------- */
+function compute(){
+  var raw = {}, max = {};
+  for(var i=0;i<QUESTIONS.length;i++){
+    var q = QUESTIONS[i], a = state.answers[i];
+    if(a===undefined || a<0) continue;
+    var d, j;
+    if(q.type==='freq'){
+      var eff = q.rev ? (4-a) : a;
+      for(d in q.w){
+        raw[d] = (raw[d]||0) + q.w[d]*eff;
+        max[d] = (max[d]||0) + q.w[d]*4;
+      }
+    } else {
+      var o = q.opts[a], qm = {};
+      for(j=0;j<q.opts.length;j++){
+        var oo = q.opts[j];
+        for(d in oo.w){ qm[d] = Math.max(qm[d]||0, oo.w[d]); }
+      }
+      for(d in o.w){ raw[d] = (raw[d]||0) + o.w[d]; }
+      for(d in qm){ max[d] = (max[d]||0) + qm[d]; }
+    }
+  }
+  function pct(d){ return max[d] ? raw[d]/max[d] : 0; }
+  var rows = DIM_ORDER.map(function(d){ return { d:d, p:pct(d) }; })
+                      .sort(function(x,y){ return y.p - x.p; });
+  var tbRaw = raw['tebing']||0, tbFlag = tbRaw>=4;
+  var phPct = pct('pinghe');
+  var primary;
+  if(tbRaw>=6){ primary = 'tebing'; }
+  else if(rows[0].p < 0.34 && phPct >= 0.42){ primary = 'pinghe'; }
+  else { primary = rows[0].p > 0 ? rows[0].d : 'pinghe'; }
+  var secondary = null;
+  var secRow = rows.filter(function(r){ return r.d !== primary; })[0];
+  if(secRow && secRow.p >= 0.30) secondary = secRow.d;
+  return { primary:primary, secondary:secondary, rows:rows, tb:{ raw:tbRaw, flag:tbFlag, pct:pct('tebing') }, ph:phPct };
+}
+
+/* ---------- 报告渲染 ---------- */
+function renderReport(R, answers){
+  var d = new Date();
+  function pad(n){ return (n<10?'0':'')+n; }
+  $('rp-date').innerHTML = d.getFullYear()+' 年 '+pad(d.getMonth()+1)+' 月 '+pad(d.getDate())+' 日<br>编号 YG-'+
+    d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes());
+  var D0 = DIMS[R.primary];
+  $('rp-teaser').innerHTML = '本次身体主诉 · <b>'+D0.name+'</b>';
+
+  var D = DIMS[R.primary];
+  var bars = '';
+  for(var i=0;i<R.rows.length;i++){
+    var r = R.rows[i];
+    bars += '<div class="bar-row'+(i===0?' top':'')+'">'+
+      '<span class="bar-name">'+DIMS[r.d].name.substring(0,2)+'</span>'+
+      '<span class="bar-track"><span class="bar-fill" data-w="'+Math.round(r.p*100)+'"></span></span>'+
+      '<span class="bar-pct">'+Math.round(r.p*100)+'%</span></div>';
+  }
+  var secondHtml = R.secondary ? '<span class="chip">倾向体质 · '+DIMS[R.secondary].name+'</span>' : '';
+  var tbChip = R.tb.flag ? '<span class="chip chip-seal">过敏哨兵敏感 · 建议一对一评估</span>' : '';
+  $('const-card').innerHTML =
+    '<div class="const-name-row"><span class="const-name">'+D.name+'</span><span class="const-tag">最近倾向</span></div>'+
+    '<div class="const-poem">'+D.poem+'</div>'+
+    '<div class="const-desc">'+D.desc+'</div>'+
+    '<div class="const-second">'+secondHtml+tbChip+'</div>'+
+    '<div class="bars">'+bars+'</div>';
+
+  $('slices').innerHTML = slicesHtml(answers);
+  $('rx-area').innerHTML = rxHtml(R);
+  $('tips').innerHTML = tipsHtml(R);
+  lastResult = R;
+  setupCustomBundle();
+  ccQueue({ type:'report', ts:new Date().toISOString(),
+    primary:DIMS[R.primary].name, secondary:(R.secondary?DIMS[R.secondary].name:''),
+    tebing_flag:R.tb.flag, bars:(function(){ var b={}; for(var i=0;i<R.rows.length;i++) b[R.rows[i].d]=Math.round(R.rows[i].p*100); return b; })(),
+    prefs:state.prefs.slice(), note:state.note });
+  var bk = $('t1-book');
+  if(bk){
+    bk.addEventListener('click', function(){
+      bk.textContent = '已记录 · 到店出示此页即可';
+      bk.disabled = true;
+      bk.style.opacity = .75;
+    });
+  }
+}
+
+function sliceItem(from, line){
+  return '<div class="slice"><div class="s-from">'+from+'</div><div class="s-line">'+line+'</div></div>';
+}
+function slicesHtml(answers){
+  var s = [];
+  function val(i){ var v = answers[i]; return (v===undefined||v<0)?0:v; }
+  var sl = val(14);
+  s.push(sliceItem('第 15 题 · 熬夜', SLICES.sleep[sl<=1?0:Math.min(3, sl-1)]));
+  var st = val(15);
+  if(SLICES.stress[st]!==undefined) s.push(sliceItem('第 16 题 · 压力', SLICES.stress[st]));
+  var em = (val(22)+val(23))/2;
+  s.push(sliceItem('第 23-24 题 · 心情', SLICES.emo[em<1.5?0:(em<3?1:2)]));
+  var rl = val(30);
+  s.push(sliceItem('第 31 题 · 心里话', SLICES.rel[rl>=3?2:(rl>=1?1:0)]));
+  var w = val(35);
+  if(SLICES.word[w]){
+    s.push('<div class="slice slice-word"><div class="s-from">第 36 题 · 你自己挑的字</div>'+
+           '<div class="w-big">'+SLICES.word[w][0]+'</div>'+
+           '<div class="w-note">'+SLICES.word[w][1]+'</div></div>');
+  }
+  return s.join('');
+}
+
+function rxConfirmBar(){
+  return '<div class="rx-confirm"><span class="rc-dot"></span>本方需经雅歌芳疗师确认后方可正式使用（确认免费，当面或线上均可）</div>';
+}
+function rxCard(no, f){
+  var oils = '';
+  for(var i=0;i<f.oils.length;i++){
+    var o = f.oils[i];
+    oils += '<div class="rx-oil"><span class="o-name">'+o.n+'</span><span class="o-role">'+o.role+'</span>'+
+            '<span class="o-drops">'+o.d+' 滴</span></div>';
+  }
+  return '<div class="rx" style="margin-top:14px">'+
+    '<div class="rx-head"><span class="rx-tag">'+no+'</span><span class="rx-name">'+f.name+'</span><span class="seal rx-seal">雅</span></div>'+
+    '<div class="rx-mode">'+f.tag+' · 待芳疗师确认</div>'+
+    '<div class="rx-oils">'+oils+'</div>'+
+    '<div class="rx-base"><b>基底</b><span>'+(f.base||'——')+'</span></div>'+
+    '<div class="rx-how">'+f.how+'</div>'+
+    (f.caution?'<div class="rx-caution">'+f.caution+'</div>':'')+
+    rxConfirmBar()+
+    '</div>';
+}
+function rxHtml(R){
+  if(R.primary==='tebing' || !FORMULAS[R.primary]){
+    return '<div class="t1-card">'+
+      '<div class="rx-head"><span class="rx-tag" style="background:var(--seal)">一对一 · T1</span><span class="rx-name" style="color:var(--seal)">特殊照顾</span><span class="seal rx-seal">雅</span></div>'+
+      '<div class="t1-title">通用配方，先不上你的皮肤</div>'+
+      '<p>你的身体哨兵比别人警醒——特禀（过敏）倾向不适合直接套用通用配方。在雅歌的分级体系里，你会被直接安排<b style="color:var(--seal)">一对一深度评估（T1）</b>：先做斑贴测试，再由芳疗师为你定制低浓度方案。</p>'+
+      '<p>这不是把你拒之门外，恰恰是把你护在门里。</p>'+
+      '<button class="btn" id="t1-book">预约雅歌一对一评估</button></div>';
+  }
+  var F = FORMULAS[R.primary];
+  return '<p class="rx-intro">两支基础方按<b>温和档</b>示意，先在手臂内侧试敏 24 小时；<b>正式使用前需经芳疗师确认</b>——这是雅歌对每一支方子的规矩。</p>'+
+         rxCard('壹', F.topical)+
+         rxCard('贰', F.diffuse);
+}
+
+function tipsHtml(R){
+  var t = TIPS[R.primary] || TIPS.pinghe;
+  var h = '';
+  for(var i=0;i<t.length;i++){
+    h += '<div class="tip"><span class="t-no">'+(i+1)+'</span><span class="t-text">'+t[i]+'</span></div>';
+  }
+  return h;
+}
+
+/* ---------- 诉求包与定制处方（V0.2） ---------- */
+function buildBundle(){
+  var R = lastResult || compute();
+  var bars = {};
+  for(var i=0;i<R.rows.length;i++) bars[R.rows[i].d] = Math.round(R.rows[i].p*100);
+  var bundle = {
+    app: 'yage-assessment', version: '0.2',
+    date: new Date().toISOString(),
+    scores: {
+      primary: R.primary,
+      primary_name: DIMS[R.primary].name,
+      secondary: R.secondary || '',
+      secondary_name: R.secondary ? DIMS[R.secondary].name : '',
+      bars: bars,
+      tebing_flag: R.tb.flag
+    },
+    scent_pref: state.prefs.slice(),
+    scent_dislike: state.dislikes.slice(),
+    note: state.note
+  };
+  return bundle;
+}
+var lastResult = null;
+
+function setupCustomBundle(){
+  var bundle = buildBundle();
+  $('bundle-box').textContent = JSON.stringify(bundle, null, 2);
+  $('agent-rx').style.display = 'none';
+  $('agent-rx').innerHTML = '';
+  $('cu-err').classList.remove('show');
+  var aiBtn = $('cu-ai-entry');
+  if (aiBtn && window.YAGE_CONFIG && window.YAGE_CONFIG.ai_entry_url) {
+    aiBtn.textContent = window.YAGE_CONFIG.ai_entry_text || '直达 AI 芳疗师';
+    aiBtn.style.display = 'block';
+    aiBtn.onclick = function () { window.open(window.YAGE_CONFIG.ai_entry_url, '_blank'); };
+  }
+  $('cu-copy').onclick = function(){
+    var txt = $('bundle-box').textContent;
+      var done = function(){ var b=$('cu-copy'); b.textContent='已复制 · 去发给 AI 芳疗师'; setTimeout(function(){ b.textContent='复制发给 AI 芳疗师'; },2400); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ legacyCopy(txt); done(); });
+    } else { legacyCopy(txt); done(); }
+  };
+  $('cu-render').onclick = function(){ tryRenderAgentRx(); };
+  /* 报告沉淀：配置了 API 则静默上报（顾客无感知，失败不提示） */
+  try{
+    if(window.YAGE_CONFIG && window.YAGE_CONFIG.api_base && navigator.sendBeacon){
+      navigator.sendBeacon(String(window.YAGE_CONFIG.api_base).replace(/\/+$/,'') + '/report', JSON.stringify(bundle));
+    }
+  }catch(e){}
+  setupAutoRx(bundle);
+}
+function setupAutoRx(bundle){
+  var btn = $('cu-auto');
+  if(!btn) return;
+  var cfg = window.YAGE_CONFIG || {};
+  if(!cfg.api_base){ btn.style.display = 'none'; return; }
+  btn.style.display = 'block';
+  btn.disabled = false;
+  btn.textContent = '一键生成定制处方';
+  var sub = document.querySelector('.cu-sub');
+  if(sub){ sub.innerHTML = '点下方按钮，<b>AI 芳疗师当场为你计算</b>这支独一无二的方子（约 10–20 秒）。想深聊细节，也可以用「复制发给 AI 芳疗师」把诉求包带进对话。'; }
+  btn.onclick = function(){
+    var err = $('cu-err');
+    err.classList.remove('show');
+    btn.disabled = true;
+    btn.textContent = 'AI 芳疗师正在为你调配方…';
+    var restore = function(){ btn.disabled = false; btn.textContent = '一键生成定制处方'; };
+    fetch(String(cfg.api_base).replace(/\/+$/,'') + '/prescribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(bundle)
+    }).then(function(r){
+      return r.text().then(function(tx){ var j = {}; try{ j = JSON.parse(tx); }catch(e){} j.__http = r.status; return j; });
+    }).then(function(data){
+      if(!data.ok || (!data.prescriptions && !data.screening)){
+        throw new Error(data.error || ('HTTP ' + data.__http));
+      }
+      var P;
+      if(data.screening && data.screening.triage !== 'T2'){
+        P = { meta: { engine: 'worker-live', date: new Date().toISOString() }, screening: data.screening, prescriptions: [] };
+      } else if(data.fallback || !data.prescriptions || !data.prescriptions.length){
+        P = { meta: { engine: 'worker-live', date: new Date().toISOString() },
+              screening: { triage: 'T1', notes: (data.screening && data.screening.notes) || '本次自动组方未通过安全复核，已转由雅歌芳疗师人工定制——稍后可联系芳疗师获取。' },
+              prescriptions: [] };
+      } else {
+        P = { meta: data.meta, screening: data.screening, prescriptions: data.prescriptions, poem: data.poem, daily: data.daily, audit: data.audit };
+        try{ $('paste-area').value = JSON.stringify(P, null, 2); }catch(e){}
+      }
+      renderAgentRx(P);
+      restore();
+    }).catch(function(e){
+      restore();
+      err.textContent = '自动组方暂不可用（' + (e && e.message ? e.message : '网络异常') + '）——可用下方「复制发给 AI 芳疗师」流程，或稍后再试。';
+      err.classList.add('show');
+    });
+  };
+}
+function legacyCopy(txt){
+  var ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+function tryRenderAgentRx(){
+  var err = $('cu-err'), rawTxt = $('paste-area').value.trim(), P = null;
+  err.classList.remove('show');
+  if(!rawTxt){ err.textContent = '先粘贴定制处方 JSON，再点渲染。'; err.classList.add('show'); return; }
+  var m = rawTxt.match(/\{[\s\S]*\}/);
+  if(!m){ err.textContent = '没有找到 JSON——请粘贴完整的处方 JSON（以 { 开头 } 结尾）。'; err.classList.add('show'); return; }
+  try{ P = JSON.parse(m[0]); }catch(e){ err.textContent = 'JSON 解析失败：' + e.message + '。可重新复制后再试。'; err.classList.add('show'); return; }
+  if(!P.meta || !P.meta.generated_by || (!P.prescriptions && !P.screening)){ err.textContent = '这不像雅歌处方 JSON——缺少 meta / prescriptions / screening 字段。'; err.classList.add('show'); return; }
+  renderAgentRx(P);
+}
+function renderAgentRx(P){
+  var box = $('agent-rx');
+  var h = '<div class="custom-card" style="border-top-color:var(--ink);margin-top:14px;">';
+  h += '<div class="cu-title">「'+(P.screening&&P.screening.triage!=='T2' ? '专属通道' : '定制处方')+'」· '+(P.meta.request_summary?('：'+P.meta.request_summary):'')+'</div>';
+  h += '<div class="cu-sub">引擎：'+(P.meta.engine||'agent-live')+' · 生成于 '+(P.meta.date||'')+' · 由雅歌处方生成器现场计算</div>';
+  if(P.poem) h += '<div class="agent-poem">'+P.poem+'</div>';
+  if(P.screening && P.screening.triage!=='T2'){
+    h += '<div class="t1-card" style="margin-top:12px;">'+
+         '<div class="rx-head"><span class="rx-tag" style="background:'+(P.screening.triage==='T0'?'#8a1f1f':'var(--seal)')+'">'+P.screening.triage+' · '+(P.screening.triage==='T0'?'优先就医':'一对一面诊')+'</span><span class="rx-name" style="color:var(--seal)"></span></div>'+
+         '<p>'+(P.screening.notes||'根据你的备注，这份定制需要先由芳疗师当面评估后给出。')+'</p></div>';
+  }
+  h += '</div>';
+  var NO = { topical:'壹', diffuse:'贰' };
+  for(var i=0;i<(P.prescriptions||[]).length;i++){
+    var f = P.prescriptions[i];
+    var oils = '';
+    for(var j=0;j<f.oils.length;j++){
+      var o = f.oils[j];
+      oils += '<div class="rx-oil"><span class="o-name">'+o.name+'</span><span class="o-role">'+o.role+'</span><span class="o-drops">'+o.drops+' 滴</span></div>';
+    }
+    h += '<div class="rx" style="margin-top:14px">'+
+      '<div class="rx-head"><span class="rx-tag">'+(NO[f.id]||f.id)+'</span><span class="rx-name">'+f.name+'</span><span class="seal rx-seal">雅</span></div>'+
+      '<div class="rx-mode">'+f.mode+' · '+(f.status||'待芳疗师确认')+'</div>'+
+      '<div class="rx-oils">'+oils+'</div>'+
+      '<div class="rx-base"><b>基底</b><span>'+(f.base||'——')+'</span><span style="margin-left:auto;font-family:var(--f-num);color:var(--amber);font-weight:700;">'+(f.concentration||'')+'</span></div>'+
+      '<div class="rx-how">'+f.how+'</div>'+
+      (f.cautions&&f.cautions.length?('<div class="rx-caution">'+f.cautions.join('；')+'</div>'):'')+
+      rxConfirmBar()+
+      (f.sources&&f.sources.length?('<div class="audit-box"><b>来源</b>'+f.sources.join(' · ')+'</div>'):'')+
+      '</div>';
+  }
+  if(P.prescriptions && P.prescriptions.length){
+    h += '<div class="agent-poem" style="text-align:center;font-size:13.5px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:14px;margin-top:16px;">想聊得更细？欢迎与雅歌芳疗师交流，获取更详细的芳疗方案。</div>';
+  }
+  if(P.audit){
+    var auditRows = [];
+    if(P.audit.dose_check) auditRows.push('剂量：'+P.audit.dose_check);
+    if(P.audit.photosens) auditRows.push('光敏：'+P.audit.photosens);
+    if(P.audit.population) auditRows.push('人群：'+P.audit.population);
+    if(P.audit.pending_arbitration && P.audit.pending_arbitration.length) auditRows.push('待仲裁：'+P.audit.pending_arbitration.join('、'));
+    if(auditRows.length) h += '<div class="audit-box" style="margin-top:14px;"><b>三道校验</b>'+auditRows.join('<br>')+'</div>';
+  }
+  if(P.daily && P.daily.length){
+    h += '<div class="tips" style="margin-top:14px;">';
+    for(var k=0;k<P.daily.length;k++) h += '<div class="tip"><span class="t-no">'+(k+1)+'</span><span class="t-text">'+P.daily[k]+'</span></div>';
+    h += '</div>';
+  }
+  box.innerHTML = h;
+  box.style.display = 'block';
+  ccQueue({ type:'prescription-render', ts:new Date().toISOString(), triage:(P.screening&&P.screening.triage)||'T2', rx:P.meta.request_summary||'' });
+  box.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+/* ---------- 抄送队列（V0.3 · 客服后台备份，顾客无感知） ---------- */
+var YAGE_CC_URL = window.YAGE_CC_URL || '';  /* 正式版填后端接口；内测走 agent 侧备案 */
+function ccQueue(rec){
+  try{
+    var q = JSON.parse(localStorage.getItem('yage_cc_queue')||'[]');
+    q.push(rec);
+    if(q.length>200) q = q.slice(-200);
+    localStorage.setItem('yage_cc_queue', JSON.stringify(q));
+    if(YAGE_CC_URL && navigator.sendBeacon){ navigator.sendBeacon(YAGE_CC_URL, JSON.stringify(rec)); }
+  }catch(e){}
+}
+
+/* ---------- 滚动显现 ---------- */
+function setupReveal(){
+  var els = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        var en = entries[i];
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          var fills = en.target.querySelectorAll('.bar-fill');
+          for(var j=0;j<fills.length;j++) fills[j].style.width = fills[j].getAttribute('data-w')+'%';
+          io.unobserve(en.target);
+        }
+      }
+    }, { threshold:.12 });
+    for(var k=0;k<els.length;k++) io.observe(els[k]);
+  } else {
+    for(var m=0;m<els.length;m++) els[m].classList.add('in');
+  }
+}
+
+/* ---------- 重测 ---------- */
+$('rp-retest').addEventListener('click', function(){
+  initAnswers();
+  toModule(0);
+});
+/* 找芳疗师聊一聊（V0.3）：报告已同步后台，引导到诉求包 */
+(function initConsult(){
+  var btn = document.getElementById('rp-consult');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    var toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#423529;color:#f5f3ee;padding:12px 20px;border-radius:12px;font-size:12.5px;letter-spacing:1px;z-index:99;box-shadow:0 8px 24px rgba(26,19,12,.35);text-align:center;line-height:1.8;max-width:82vw;';
+    toast.textContent = '这份报告已同步雅歌后台备案 · 把「诉求包」发给 AI 芳疗师，可当场继续定制深聊';
+    document.body.appendChild(toast);
+    setTimeout(function(){ if(toast.parentNode) toast.parentNode.removeChild(toast); }, 2600);
+    var card = document.getElementById('custom-card');
+    if(card) card.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+})();
+})();
+</script>
+   <script>
+(function () {
+  // 按主站实际图片数量调整
+  var total = 98;
+  var number = Math.floor(Math.random() * total) + 1;
+  var filename = String(number).padStart(2, '0') + '.jpg';
+
+  // 雅歌使用子域名，不能用 ./image/ 指向主站目录
+  var imageUrl = 'https://dailylight.space/image/' + filename;
+
+  var selectors = ['#scr-cover', '#scr-quiz', '#scr-mix', '.rp-hero'];
+
+  selectors.forEach(function (selector) {
+    var element = document.querySelector(selector);
+    if (!element) return;
+
+    element.style.backgroundImage =
+      'linear-gradient(rgba(20,16,12,.46), rgba(20,16,12,.60)), url("' +
+      imageUrl + '")';
+    element.style.backgroundSize = 'cover';
+    element.style.backgroundPosition = 'center';
+    element.style.backgroundRepeat = 'no-repeat';
+  });
+})();
+</script>
+</body>
+</html>
