@@ -628,16 +628,16 @@ body { background: #1a130c; }
   <section id="scr-cover" class="screen active">
     <div class="cover-brand">
       <span class="seal cover-seal">雅</span>
-       <div class="cover-eyebrow">雅歌芳疗 · 客户测评 V0.2</div>
+       <div class="cover-eyebrow">NATURE & ART · 雅歌</div>
     </div>
     <h1>身体<br>说明书</h1>
-    <div class="cover-sub">中医体质 × 精油芳疗<br>一份写给自己的使用手册</div>
+    <div class="cover-sub">中医体质 × 精油芳疗<br>一份写给自己的身体说明书</div>
     <div class="cover-meta">
       <span class="m">约 8 分钟</span><span class="m">36 道题</span><span class="m">结果仅供生活方式参考</span>
     </div>
-    <button class="btn btn-amber" id="cover-start">开始了解我的身体</button>
+    <button class="btn btn-amber" id="cover-start">从这里，认识自己的身体</button>
     <button id="cover-last">查看上次说明书 →</button>
-    <div class="cover-foot">雅歌芳疗工作室 · aroma.dailylight.space<br>底本《中医芳疗百科》· IFA 英系安全基准 · 结果仅供生活方式参考</div>
+    <div class="cover-foot">雅歌芳疗工作室 · aroma.dailylight.space<br>参考《中医芳疗百科》· 以 IFA 英系标准为安全依据 · 结果仅供生活方式参考</div>
   </section>
 
   <!-- ========== 第二幕 · 理念介绍 ========== -->
@@ -656,7 +656,7 @@ body { background: #1a130c; }
       <div class="mod-no" id="mod-no"></div>
       <div class="mod-name" id="mod-name"></div>
       <div class="mod-hint" id="mod-hint"></div>
-      <div class="mod-badge" id="mod-badge"><b>◆ 联动预留</b><br>未来版本：手环 / 舌诊仪自动读取睡眠、心率与舌象，免填写。<br>当前测试版：先由自己作答。</div>
+      
       <div class="mod-count" id="mod-count"></div>
     </div>
     <div class="mod-go"><button class="btn btn-amber" id="mod-go">开始作答</button></div>
@@ -680,7 +680,7 @@ body { background: #1a130c; }
     <div class="pref-top">
       <div class="pref-eyebrow">JUST FOR YOUR NOSE</div>
       <div class="pref-title">鼻子也有偏好</div>
-      <div class="pref-sub">同样一支油，有人觉得治愈，有人觉得头疼。挑选你<b>喜欢的</b>与<b>想避开的</b>香调——都会写进你的定制处方。</div>
+      <div class="pref-sub">同一种气味，有人喜欢，也有人想避开。选出你<b>喜欢的</b>与<b>想避开的</b>香调，作为定制方案的参考。</div>
     </div>
     <div class="pref-body" id="scent-body"></div>
     <div class="pref-next">
@@ -692,8 +692,8 @@ body { background: #1a130c; }
   <section id="scr-note" class="screen">
     <div class="pref-top">
       <div class="pref-eyebrow">ANYTHING ELSE</div>
-      <div class="pref-title">还有想对我说的吗</div>
-      <div class="pref-sub">随口一句也行——最近最想改善什么、讨厌什么味道、家里有没有毛孩子……这些会让后面的方子更像<b>你的</b>。</div>
+      <div class="pref-title">还有什么想告诉我们吗？</div>
+      <div class="pref-sub">可以写下最近最想改善什么、想照顾的感受、不喜欢的气味、或家里是否有宠物。如果有过敏史、孕哺期或正在服药，也请告诉我们，供<b>定制方案</b>参考。</div>
     </div>
     <div class="pref-body" style="overflow-y:auto;">
       <div class="pref-label">也许你想提到的</div>
@@ -702,7 +702,7 @@ body { background: #1a130c; }
       <textarea class="note-area" id="note-area" placeholder="例如：最近夜里总醒，白天没精神；受不了太甜的味道；家里有一只猫……"></textarea>
     </div>
     <div class="pref-next">
-      <button class="btn btn-ink" id="note-next" style="flex:1">交给雅歌 →</button>
+      <button class="btn btn-ink" id="note-next" style="flex:1">看看我的身体说明书 →</button>
     </div>
   </section>
 
@@ -714,7 +714,7 @@ body { background: #1a130c; }
       <div class="drop"></div>
     </div>
     <div class="mix-title">正在听身体说话……</div>
-    <div class="mix-sub">把 36 个回答，揉成一页说明书</div>
+    <div class="mix-sub">正在“望闻问切”，准备这份身体说明书</div>
   </section>
 
   <!-- ========== 第五幕 · 报告 ========== -->
@@ -730,8 +730,8 @@ body { background: #1a130c; }
       <div class="rv" id="rv-const">
         <div class="sec-head">
           <div class="sec-eyebrow">BODY TYPE · 体质倾向</div>
-          <div class="sec-title">最近的你，是哪种体质</div>
-          <div class="sec-sub">体质没有好坏，只是身体多年形成的「性格」</div>
+          <div class="sec-title">最近，你的体质倾向</div>
+          <div class="sec-sub">这是一份基于回答的观察，不是对你身体的定义</div>
         </div>
         <div class="const-card" id="const-card"></div>
       </div>
@@ -739,7 +739,7 @@ body { background: #1a130c; }
         <div class="sec-head">
           <div class="sec-eyebrow">LIFE · 最近的你</div>
           <div class="sec-title">这几周的你</div>
-          <div class="sec-sub">来自你刚才写下的回答</div>
+          <div class="sec-sub">从刚才的回答里，看看最近的生活</div>
         </div>
         <div class="slices" id="slices"></div>
       </div>
@@ -747,26 +747,26 @@ body { background: #1a130c; }
         <div class="sec-head">
           <div class="sec-eyebrow">BLEND · 两支方子</div>
           <div class="sec-title">给你的两支方子</div>
-          <div class="sec-sub">基础版 · 按体质给出 —— 下方定制版会再算一次属于你的</div>
+          <div class="sec-sub">基础版供参考；定制方案可结合你的回答进一步调整</div>
         </div>
         <div id="rx-area"></div>
       </div>
       <div class="rv" id="rv-custom">
         <div class="sec-head custom-head">
           <div class="sec-eyebrow">CUSTOM · 定制处方</div>
-          <div class="sec-title">一份当场计算的方子</div>
-          <div class="sec-sub">把你的量表结果 · 香调偏好 · 备注，交给雅歌的处方引擎现场计算</div>
+          <div class="sec-title">进一步了解你的定制方案</div>
+          <div class="sec-sub">结合你的测评结果、香调偏好与备注，为定制方案提供参考</div>
         </div>
         <div class="custom-card" id="custom-card">
           <div class="cu-title">如何获得这份定制处方</div>
-          <div class="cu-sub">在雅歌，你是<b>直接和 AI 芳疗师对话</b>的——没有人工中转。把下面的「诉求包」发给它（粘贴进对话），它会当场为你算出下面这支独一无二的方子，再把返回的处方 JSON 粘贴回来即可。</div>
+          <div class="cu-sub">复制下面的「诉求包」，<b>发送给 AI 芳疗师</b>。收到回复后，将其中的处方粘贴回来，即可查看生成的方案。方案正式使用前仍需芳疗师确认。</div>
           <div class="bundle-box" id="bundle-box"></div>
           <div class="cu-actions">
             <button class="btn btn-ink" id="cu-auto" style="display:none;">一键生成定制处方</button>
             <button class="btn btn-amber" id="cu-copy">复制发给 AI 芳疗师</button>
             <button class="btn btn-ink" id="cu-ai-entry" style="display:none;"></button>
             <textarea class="paste-area" id="paste-area" placeholder="把 AI 芳疗师返回的定制处方 JSON 粘贴到这里，然后点下方渲染……"></textarea>
-            <button class="btn btn-ghost" id="cu-render">渲染定制处方</button>
+            <button class="btn btn-ghost" id="cu-render">查看定制处方</button>
             <div class="cu-err" id="cu-err"></div>
           </div>
         </div>
@@ -776,20 +776,20 @@ body { background: #1a130c; }
         <div class="sec-head">
           <div class="sec-eyebrow">DAILY · 小事</div>
           <div class="sec-title">身体喜欢的小事</div>
-          <div class="sec-sub">从明天早上的第一件开始就好</div>
+          <div class="sec-sub">不用一下子改变很多，挑一件适合自己的小事就好</div>
         </div>
         <div class="tips" id="tips"></div>
       </div>
       <div class="rv" id="rv-foot">
         <div class="rp-foot">
           <button class="btn btn-ghost" id="rp-retest">重新测一次</button>
-          <div class="rp-share">长按屏幕截图，把这份说明书留给今天的自己<br>想聊得更细？欢迎与雅歌芳疗师交流，获取更详细的芳疗方案</div>
+          <div class="rp-share">可以截图，把这份说明书留给今天的自己<br>如果想聊得更细，欢迎与雅歌芳疗师交流</div>
           <button class="btn btn-ink" id="rp-consult" style="width:78%;margin:0 auto 6px;">找芳疗师聊一聊</button>
           <div class="safe-box"><b>安全须知</b>
             本报告由《中医芳疗百科》体质框架与雅歌知识库（V5.0·测试版）生成，仅作生活方式参考，<u>不构成医疗诊断或治疗建议</u>。孕期、哺乳期、正在服药或有严重过敏史者，使用精油前请先咨询芳疗师。初次使用任何配方，请在手臂内侧做 24 小时敏感测试；涂抹后 12 小时内注意避晒（柑橘类与当归类精油尤其如此）。出现不适立即停用。
           </div>
           <div class="rp-disclaim">* 本测试为雅歌芳疗工作室内测版本（V0.2）：题库、评分与配方均为示例候选，正式发布前须经主理人（IFA）审定；配方剂量按温和档示意，浓度以芳疗师当面核定为准。</div>
-          <div class="rp-brand">雅歌芳疗工作室 · YAGE AROMATHERAPY · aroma.dailylight.space</div>
+          <div class="rp-brand">雅歌 · NATURE & ART</div>
         </div>
       </div>
     </div>
@@ -804,31 +804,31 @@ var INTRO = [
   { art:'drop', eyebrow:'PAGE 01 · 换个角度看身体',
     title:'身体不是机器，<br>是一封会呼吸的信',
     paras:[
-      '体检常问「哪里坏了」，中医更关心「你是怎样的人」——同样熬夜，有人上火、有人怕冷、有人长痘。因为<b>每个人身体的「性格」不同</b>，中医把它叫作：体质。',
-      '体质没有好坏，只有了解与不了解。了解它，就像拿到自己身体的使用说明书——知道它怕什么、缺什么、喜欢怎样的照顾。'] },
+      '同样是熬夜，有人容易上火，有人觉得疲惫，也有人会长痘。中医会留意这些不同的感受，因为<b>每个人身体的「性格」不同</b>，我们把它叫作：体质。',
+      '体质没有高低之分。了解自己的倾向，就像慢慢读懂一份身体说明书：留意它的感受，找到更适合自己的照顾方式。'] },
   { art:'leaf', eyebrow:'PAGE 02 · 气味是信使',
     title:'气味，是绕过<br>语言的信使',
     paras:[
-      '一滴植物精油，可以经皮肤走进身体，也可以随呼吸直达大脑里管情绪与记忆的地方——这就是为什么<b>闻到某种气味，你会突然安心，或突然想家</b>。',
-      '芳疗不是玄学：它是植物的化学，加上严格的安全剂量。雅歌采用 IFA 英系标准做安全基准——稀释、敏感测试、特殊人群档位，一步都不省。'] },
+      '一滴植物精油，可以经皮肤走进身体，也可以随呼吸直达大脑里管情绪与记忆的地方——这就是为什么<b>闻到某种气味，你会想起一个人，或一段日子；感到安心，或突然想家</b>。每个人对气味的感受不同，喜欢与否，也值得被认真倾听。',
+      '芳疗不只是选择喜欢的气味，也需要留意精油的种类、稀释比例与个人情况。雅歌以 IFA 英系标准作为安全参考，并重视敏感测试和特殊人群的评估。'] },
   { art:'vial', eyebrow:'PAGE 03 · 雅歌的做法',
     title:'中医给方向，<br>IFA 守安全',
     paras:[
-      '中医的回答负责「方向」：你最近偏气虚、偏湿热，还是有点堵？<b>方向对了，照顾才不白费。</b>',
-      'IFA 的规则负责「安全」：多少滴、什么浓度、哪些人要先咨询。方向 × 安全线，是雅歌给每份建议的双保险。',
+      '中医体质是一个观察身体的角度：你最近更容易疲惫、怕冷，还是觉得闷热？<b>从留意这些感受开始，慢慢找到照顾自己的方向。</b>',
+      '精油的种类、浓度和使用方式，都需要结合个人当下情况谨慎考虑。雅歌参考 IFA 英系标准，并请认证芳疗师在正式使用前确认方案。方向 × 安全线，是雅歌给每份建议的双保险。',
       '先说清楚：这份测试<b>不做医疗诊断</b>。它只是一次温柔的自我照看——一本写给自己的使用手册。'] },
   { art:'moon', eyebrow:'PAGE 04 · 怎么答才准',
     title:'凭最近三个月，<br>凭直觉',
     paras:[
-      '不用回想「平时的我」，只凭<b>最近三个月</b>的真实感受；不用纠结，第一感觉往往最准；答错了可以随时点左上角返回修改。',
-      '未来版本将支持手环、舌诊仪自动读取睡眠与身体数据——现在，先由自己填写这一份。'] }
+      '请根据<b>最近三个月</b>的真实感受作答。慢一点也没关系，选最接近自己情况的答案；想修改时，可以点左上角返回。',
+      '这一次，就从你自己的感受出发，慢慢填写。'] }
 ];
 
 var MODULES = [
-  { no:'第一部分', name:'身体的信号', hint:'先从头到脚，问问身体本身——冷热、出汗、口渴、睡眠，都是它在说话。', badge:true,  start:0 },
-  { no:'第二部分', name:'最近的日子', hint:'聊聊这几周你怎么过的：作息、饮食、压力与季节。', badge:false, start:14 },
-  { no:'第三部分', name:'心里的天气', hint:'情绪也是身体的一部分，而且常常先于身体开口。', badge:false, start:22 },
-  { no:'第四部分', name:'人与温度',   hint:'最后，看看你身边的人和热闹——它们悄悄参与着你的体质。', badge:false, start:30 }
+  { no:'第一部分', name:'身体的信号', hint:'先从身体的感受开始：冷热、出汗、口渴和睡眠，都是值得留意的小信号。', start:0 },
+  { no:'第二部分', name:'最近的日子', hint:'再看看最近的日子：作息、饮食、压力，以及换季时的感受。', start:14 },
+  { no:'第三部分', name:'心里的天气', hint:'也留一点时间给心情，因为情绪也是身体的一部分。最近过得怎么样，都可以如实回答。', start:22 },
+  { no:'第四部分', name:'人与温度',   hint:'最后，聊聊你和身边的人，以及独处时的感受。', start:30 }
 ];
 
 /* type:'freq' 五级频度（没有/很少/有时/经常/总是）；type:'choice' 单选。
@@ -910,35 +910,35 @@ var QUESTIONS = [
 
 /* 体质维度定义（八偏颇 + 平和 + 特禀） */
 var DIMS = {
-  qixu:   { name:'气虚质', poem:'最近的你，像一部电量常在两成的手机——不是不努力，是真的需要先充电。',
-            desc:'容易疲乏、气短懒言；稍动就出汗、感冒好得慢；面色偏白。能量账户长期只出不进，身体在请你「省着用，并补一点」。',
+  qixu:   { name:'气虚质', poem:'最近也许更容易觉得累。别担心，或许只是需要多一点休息。',
+            desc:'这种倾向可能伴随容易疲乏、说话气短、稍动就出汗或感冒恢复较慢等感受。能量账户长期只出不进，身体在请你「省着用，并补一点」。',
             slogan:'益气补身' },
-  xuexu:  { name:'血虚质', poem:'你把灯芯调暗了一些——不是熄灭，是在省着烧。',
-            desc:'面色、唇甲偏淡，易头晕眼花、健忘多梦；毛发偏干、眼睛容易发涩。身体的「红」用得节俭，需要慢慢把它养回来。',
+  xuexu:  { name:'血虚质', poem:'你把灯芯好像调暗了一些。先慢下来，也没有关系。',
+            desc:'这种倾向可能伴随面色或唇甲偏淡、易头晕眼花、健忘多梦，以及眼睛或毛发偏干等感受。身体正用得节俭，需要慢慢把它养回来。',
             slogan:'养血活血' },
   yinxu:  { name:'阴虚质', poem:'身体的小炉火烧得有点旺，锅里的水却少了。',
-            desc:'口干咽燥、手足心热、夜里盗汗；睡眠浅、易心烦。内在的消耗大于补充——适合「补水降火」式的照顾。',
+            desc:'这种倾向可能伴随口干、手足心发热、夜间出汗、睡眠浅或心烦。内在的消耗大于补充——适合「补水降火」式的照顾。',
             slogan:'滋阴补肾' },
   yangxu: { name:'阳虚质', poem:'最近的你，身体里住进了一个小小的冬天。',
-            desc:'怕冷、手脚常凉、喜热饮热食；精神偏弱、大便偏稀。身体的「火炉」火力不足——温热的食物与泡脚，是给炉子添柴。',
+            desc:'这种倾向可能伴随怕冷、手脚偏凉、喜欢温热饮食或精神不足。身体的「火炉」火力不足——温热的食物与泡脚，可以给炉子添柴。',
             slogan:'温经散寒' },
   tanshi: { name:'痰湿质', poem:'身体像下了一场停不下来的梅雨。',
-            desc:'身体沉重、头裹湿巾感、口黏发甜、易困嗜睡；腹部松软。代谢的「搬运工」有点忙不过来——排湿、少甜腻、多出汗。',
+            desc:'这种倾向可能伴随身体发沉、头部昏沉、口中发黏或容易困倦。照顾自己不必着急，代谢的「搬运工」有点忙不过来——宜排湿、少甜腻、多出汗。',
             slogan:'祛痰化湿' },
   shire:  { name:'湿热质', poem:'最近身体有点闷热潮湿，像雨后没开的窗。',
-            desc:'面部油光、易冒痘生湿疹；口苦口臭、身重困倦。湿热最怕「又热又腻」的生活——清爽饮食加温和清利，是它的方向。',
+            desc:'这种倾向可能伴随皮肤偏油、容易长痘、口苦或身体困倦。湿热最怕「又热又腻」的生活——清爽饮食加温和清利，是它的方向。',
             slogan:'祛湿清热' },
   qiyu:   { name:'气郁质', poem:'有一口气，堵在胸口，还没叹出来。',
-            desc:'情绪低落或紧张焦虑；胸胁胀闷、爱叹气；睡眠容易被心情牵连。气机的「交通」有点堵——疏解、倾诉、流动，都是给它开路。',
+            desc:'这种倾向可能伴随情绪低落、紧张、爱叹气或睡眠受心情影响。若愿意，可以找信任的人聊聊——疏解、倾诉、流动，都是给它开路。',
             slogan:'疏肝行气' },
-  xueyu:  { name:'血瘀质', poem:'有些路，血液走得慢了。',
-            desc:'身体某处固定隐痛、唇色舌色偏暗、易见瘀斑；面色偏晦暗。像流速放缓的河——温通、保暖、活动，让水重新流动。',
+  xueyu:  { name:'血瘀质', poem:'身体的河流里偶尔堵住了几朵云，让情绪和气血都慢了半拍。',
+            desc:'这种倾向可能伴随固定部位不适、唇色或舌色偏暗等表现。像流速放缓的河——温通、保暖、活动，可以让水重新流动。但若疼痛持续、明显或反复出现，请及时就医。',
             slogan:'化瘀散结' },
   pinghe: { name:'平和质', poem:'像一间开窗通风、物品归位的屋子。',
-            desc:'睡眠稳、胃口好、情绪有弹性、精力够用。这是最省心的体质——继续保持现在的节奏，别把好习惯弄丢了。',
+            desc:'睡得香、胃口好、情绪有弹性、精力也够用。这是最省心的体质——请继续保持现在的节奏，别把好习惯弄丢了。',
             slogan:'不偏不倚' },
-  tebing: { name:'特禀质', poem:'你的身体哨兵，比别人警醒。',
-            desc:'容易过敏：荨麻疹、鼻炎、皮肤一划就红。这不是脆弱，是免疫系统「草木皆兵」。通用配方不适合直接上你的皮肤——更需要一对一的温和方案。',
+  tebing: { name:'特禀质', poem:'对气味和接触的东西，多一份留意，也是一种照顾。',
+            desc:'你的回答提示可能存在敏感或过敏倾向，但不能作为过敏诊断。暂不建议直接使用通用配方；请先由芳疗师进行一对一评估，有过敏问题时也请咨询医生。',
             slogan:'敏感人群 · 一对一' }
 };
 var DIM_ORDER = ['qixu','xuexu','yinxu','yangxu','tanshi','shire','qiyu','xueyu'];
@@ -1031,62 +1031,62 @@ var FORMULAS = {
 
 /* 调养建议 */
 var TIPS = {
-  qixu:  ['早餐在 9 点前吃热乎的——<b>气是省出来的，也是吃出来的</b>，气的燃料从早上第一口热食开始。',
+  qixu:  ['试着给早餐留一点时间。<b>一顿自己吃得舒服的早餐</b>，可以是照顾自己的开始。',
           '散步 20 分钟，微微见汗就停。气虚最忌「猛练」，要的是「常动」。',
-          '试试 4-6 呼吸：吸气 4 拍、呼气 6 拍，做 3 组——呼气长一点，气就不容易散。'],
+          '如果觉得舒服，可以试试慢慢呼吸：吸气 4 拍、呼气 6 拍，做 3 组；感到不适时停下来，恢复自然呼吸。'],
   xuexu: ['晚餐添一点「红」：红枣、桂圆、瘦肉汤轮流来，慢慢把「红」养回来。',
-          '睡好子午觉：23 点前入睡，中午小憩 15 分钟。<b>血在睡眠里再生。</b>',
+          '为休息留一点空间：试着规律入睡，午间也可以小憩一会儿。<b>适合自己的睡眠节奏很重要。</b>',
           '久视伤血——每用眼 45 分钟，看 5 分钟窗外的绿。'],
-  yinxu: ['晚上 11 点前睡觉——<b>阴是睡出来的</b>，熬夜是阴虚的头号供应商。',
+  yinxu: ['试着给夜晚留一点安静的时间，慢慢找到<b>适合自己的睡眠节奏</b>。熬夜可是阴虚的头号供应商。',
           '咖啡浓茶挪到上午；下午之后换温水、银耳汤或酸梅汤。',
-          '傍晚做温和运动（快走、拉伸），避免大汗淋漓——汗出多了，阴就更少。'],
+          '可以选择自己觉得舒适的活动，比如散步或拉伸；留意身体感受，及时休息、补充水分。'],
   yangxu:['少碰冰的：冰饮换温水或姜枣茶；水果放至常温再吃。',
           '泡脚就是给炉子添柴：40℃ 热水泡 15 分钟，泡到微微发热即止。',
           '上午晒背 15 分钟——让太阳替你把炉火调大一点。'],
   tanshi:['甜腻生冷是湿的原料：奶茶、蛋糕、油炸，最近先各减一半。',
-          '每周出 2–3 次汗：快走、慢跑、八段锦都可以——<b>汗是身体的排水渠。</b>',
+          '试着每周安排几次喜欢的活动：快走、慢跑或八段锦都可以。<b>以身体舒适为先，适当微微出汗。</b>',
           '早餐别吃太甜；薏米、山药、冬瓜这类清淡食材多做主角。'],
   shire: ['辣的、油的、酒的，最近先按下暂停键——湿热最怕重口味。',
           '汗出透、水喝够：运动到微微出汗，白天少量多次喝水。',
           '睡前别刷手机到深夜——湿热和熬夜是老搭档，把它们拆开。'],
-  qiyu:  ['找一个能说真话的人，每周至少认真聊一次——<b>气郁是被说出来散掉的。</b>',
+  qiyu:  ['如果愿意，找一个信任的人聊聊近况。<b>气郁是被说出来散掉的，有人听见真的很好。</b>',
           '动起来：快走、瑜伽、拉伸都行，气滞最怕静坐不动。',
           '玫瑰花、陈皮泡水，替代一部分咖啡，给情绪一个温柔出口。'],
   xueyu: ['保暖是最好的活血：护住腰腹、脚踝与脚，别让「河」结了冰。',
           '久坐 1 小时就起身活动 5 分钟，帮血重新跑起来。',
           '每周 2–3 次让身体温热起来：快走、慢跑、跳舞都算数。'],
-  pinghe:['继续保持现在的节奏——好作息是最贵的保养品，而你已经有它了。',
+  pinghe:['如果现在的作息让你觉得舒服，可以继续保持；需要调整的时候，也允许自己慢慢来。',
           '四季跟着太阳走：当季蔬果、规律三餐，别为流行饮食法折腾自己。',
           '偶尔记录身体的小信号：这份说明书，值得每季重测一次。'],
   tebing:['留意并记录你的过敏原清单——知道雷区在哪，是敏感身体最好的导航。',
           '新换洗护、精油、护肤品时，先在手臂内侧试 24 小时再大面积使用。',
-          '换季是敏感体质的考试季：提前一周减少刺激源、规律作息。']
+          '换季时可以多留意自己的感受，尽量避开已知的过敏原。']
 };
 
 /* 生活切片文案（按作答取值） */
 var SLICES = {
   sleep:[
-    '你和夜晚的关系很清爽——身体睡得踏实，请继续保持。',
-    '偶尔和月亮多聊几句，问题不大；但别让它变成习惯。',
+    '你和夜晚的关系很亲密——身体睡得很踏实，请继续保持。',
+    '偶尔和月亮多聊了几句。忙完之后，也记得给自己留一点休息的时间。',
     '深夜有点黏你。身体一直在默默记账，它想和你商量一下作息。',
-    '你几乎是深夜常驻嘉宾。今晚试试把灯调暗半小时，就当送身体一个人情。' ],
+    '最近经常到深夜还没休息。今晚试试把灯调暗半小时，提前一点放下手边的事。' ],
   stress:{
-    0:'连轴转的日子像一直踩着油门。记得每天留给自己十分钟「什么都不做」。',
-    1:'压力在场，但方向盘在你手里——这已经很了不起。',
-    2:'松弛是一种天赋。最近的日子，请你保持它。' },
+    0:'连轴转的日子不容易。如果可以，给自己留一小段空白，不用急着做什么。',
+    1:'最近有压力，也有自己的节奏。忙碌之余，别忘了留意自己是否需要休息。',
+    2:'最近的生活节奏比较松弛。这样的余地，也值得好好享受。' },
   emo:[
     '心里的天气晴或多云——偶尔的阴天，你也消化得不错。',
     '心里的雨下得有点勤。允许自己带伞慢慢走，不急着赶路。',
     '心里的雨季有点长，你已经撑了很久。找一个出口吧，哪怕只是说出一句。' ],
   rel:[
     '心里话最近的出口有点窄。挑一个人，试着先说一件小事。',
-    '心事有人分享一部分，剩下的你在自己扛——辛苦了，也辛苦得很好。',
-    '有人听你说心里话——这是身体最便宜的保养，请珍惜这个人。' ],
+    '有些心事有人听，有些还留在心里。不必急着全部说出来，按自己的节奏就好。',
+    '身边有愿意听你说心里话的人，是一份难得的陪伴。' ],
   word:{
     0:['还行','这大概是今天最平静的两个字——平静值得表扬。'],
     1:['累','累不是你的错，是身体在诚实地报告工作量。'],
-    2:['堵','堵住的气需要出口，也需要一点时间。'],
-    3:['燥','燥是身体在提醒你：该给它降降温了。'],
+    2:['堵','如果心里有些堵，不妨先陪自己待一会儿，再慢慢找出口。'],
+    3:['燥','有些烦躁的时候，先停一停，也许能给自己一点喘息的空间。'],
     4:['沉','身体像背着一个没卸下的包——先试着放下最轻的那件。'] }
 };
 /* ============================================================
@@ -1170,7 +1170,6 @@ function renderModule(i){
   $('mod-no').textContent = 'SECTION 0'+(i+1);
   $('mod-name').textContent = m.name;
   $('mod-hint').textContent = m.hint;
-  $('mod-badge').className = 'mod-badge'+(m.badge?' show':'');
   $('mod-count').textContent = m.no+' · 共 '+count+' 题';
 }
 $('mod-go').addEventListener('click', function(){
@@ -1253,7 +1252,7 @@ function renderScentPage(){
     html += '<button class="scent-card'+(state.dislikes.indexOf(c2.k)>=0?' sel':'')+'" data-k="'+c2.k+'" data-g="dislike">'+c2.ico+
             '<span class="sc-name">'+c2.name+'</span><span class="sc-desc">不太喜欢这类</span></button>';
   }
-  html += '</div><div class="skip-link" id="scent-skip">没有特别偏好，交给芳疗师</div>';
+  html += '</div><div class="skip-link" id="scent-skip">没有特别偏好，先跳过</div>';
   $('scent-body').innerHTML = html;
   var cards = $('scent-body').querySelectorAll('.scent-card');
   for(var b=0;b<cards.length;b++){
@@ -1364,7 +1363,7 @@ function renderReport(R, answers){
   $('rp-date').innerHTML = d.getFullYear()+' 年 '+pad(d.getMonth()+1)+' 月 '+pad(d.getDate())+' 日<br>编号 YG-'+
     d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes());
   var D0 = DIMS[R.primary];
-  $('rp-teaser').innerHTML = '本次身体主诉 · <b>'+D0.name+'</b>';
+  $('rp-teaser').innerHTML = '本次体质倾向 · <b>'+D0.name+'</b>';
 
   var D = DIMS[R.primary];
   var bars = '';
@@ -1376,7 +1375,7 @@ function renderReport(R, answers){
       '<span class="bar-pct">'+Math.round(r.p*100)+'%</span></div>';
   }
   var secondHtml = R.secondary ? '<span class="chip">倾向体质 · '+DIMS[R.secondary].name+'</span>' : '';
-  var tbChip = R.tb.flag ? '<span class="chip chip-seal">过敏哨兵敏感 · 建议一对一评估</span>' : '';
+  var tbChip = R.tb.flag ? '<span class="chip chip-seal">敏感倾向 · 建议一对一评估</span>' : '';
   $('const-card').innerHTML =
     '<div class="const-name-row"><span class="const-name">'+D.name+'</span><span class="const-tag">最近倾向</span></div>'+
     '<div class="const-poem">'+D.poem+'</div>'+
@@ -1450,9 +1449,9 @@ function rxHtml(R){
   if(R.primary==='tebing' || !FORMULAS[R.primary]){
     return '<div class="t1-card">'+
       '<div class="rx-head"><span class="rx-tag" style="background:var(--seal)">一对一 · T1</span><span class="rx-name" style="color:var(--seal)">特殊照顾</span><span class="seal rx-seal">雅</span></div>'+
-      '<div class="t1-title">通用配方，先不上你的皮肤</div>'+
+      '<div class="t1-title">先不急着使用通用配方</div>'+
       '<p>你的身体哨兵比别人警醒——特禀（过敏）倾向不适合直接套用通用配方。在雅歌的分级体系里，你会被直接安排<b style="color:var(--seal)">一对一深度评估（T1）</b>：先做斑贴测试，再由芳疗师为你定制低浓度方案。</p>'+
-      '<p>这不是把你拒之门外，恰恰是把你护在门里。</p>'+
+      '<p>慢一点，是为了先了解你，再决定怎样照顾。</p>'+
       '<button class="btn" id="t1-book">预约雅歌一对一评估</button></div>';
   }
   var F = FORMULAS[R.primary];
@@ -1531,7 +1530,7 @@ function setupAutoRx(bundle){
   btn.disabled = false;
   btn.textContent = '一键生成定制处方';
   var sub = document.querySelector('.cu-sub');
-  if(sub){ sub.innerHTML = '点下方按钮，<b>AI 芳疗师当场为你计算</b>这支独一无二的方子（约 10–20 秒）。想深聊细节，也可以用「复制发给 AI 芳疗师」把诉求包带进对话。'; }
+  if(sub){ sub.innerHTML = '点击下方按钮，<b>由 AI 根据你的回答生成方案</b>。也可以复制「诉求包」，与 AI 芳疗师进一步交流。生成结果仍需经芳疗师确认后再正式使用。'; }
   btn.onclick = function(){
     var err = $('cu-err');
     err.classList.remove('show');
@@ -1553,7 +1552,7 @@ function setupAutoRx(bundle){
         P = { meta: { engine: 'worker-live', date: new Date().toISOString() }, screening: data.screening, prescriptions: [] };
       } else if(data.fallback || !data.prescriptions || !data.prescriptions.length){
         P = { meta: { engine: 'worker-live', date: new Date().toISOString() },
-              screening: { triage: 'T1', notes: (data.screening && data.screening.notes) || '本次自动组方未通过安全复核，已转由雅歌芳疗师人工定制——稍后可联系芳疗师获取。' },
+              screening: { triage: 'T1', notes: (data.screening && data.screening.notes) || '本次自动组方未能通过安全复核。请联系雅歌芳疗师，进一步评估是否适合人工定制。' },
               prescriptions: [] };
       } else {
         P = { meta: data.meta, screening: data.screening, prescriptions: data.prescriptions, poem: data.poem, daily: data.daily, audit: data.audit };
@@ -1588,7 +1587,7 @@ function renderAgentRx(P){
   var box = $('agent-rx');
   var h = '<div class="custom-card" style="border-top-color:var(--ink);margin-top:14px;">';
   h += '<div class="cu-title">「'+(P.screening&&P.screening.triage!=='T2' ? '专属通道' : '定制处方')+'」· '+(P.meta.request_summary?('：'+P.meta.request_summary):'')+'</div>';
-  h += '<div class="cu-sub">引擎：'+(P.meta.engine||'agent-live')+' · 生成于 '+(P.meta.date||'')+' · 由雅歌处方生成器现场计算</div>';
+  h += '<div class="cu-sub">生成方式：'+(P.meta.engine||'agent-live')+' · 生成于 '+(P.meta.date||'')+' · 生成结果待芳疗师确认</div>';
   if(P.poem) h += '<div class="agent-poem">'+P.poem+'</div>';
   if(P.screening && P.screening.triage!=='T2'){
     h += '<div class="t1-card" style="margin-top:12px;">'+
@@ -1682,7 +1681,7 @@ $('rp-retest').addEventListener('click', function(){
   btn.addEventListener('click', function(){
     var toast = document.createElement('div');
     toast.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#423529;color:#f5f3ee;padding:12px 20px;border-radius:12px;font-size:12.5px;letter-spacing:1px;z-index:99;box-shadow:0 8px 24px rgba(26,19,12,.35);text-align:center;line-height:1.8;max-width:82vw;';
-    toast.textContent = '这份报告已同步雅歌后台备案 · 把「诉求包」发给 AI 芳疗师，可当场继续定制深聊';
+    toast.textContent = '如需进一步了解定制方案，欢迎联系雅歌芳疗师。';
     document.body.appendChild(toast);
     setTimeout(function(){ if(toast.parentNode) toast.parentNode.removeChild(toast); }, 2600);
     var card = document.getElementById('custom-card');
