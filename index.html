@@ -687,8 +687,26 @@ body { background: #1a130c; }
 }
 .scent-card .sc-ico{width:36px;height:36px;flex:none;}
 </style>
+<style>
+#resume[hidden],#sync-retry[hidden]{display:none}
+#resume{width:78%;margin:0 auto 12px;background:#fff9ef;color:#50392d}
+#booking{width:min(88vw,360px);max-height:90dvh;margin:auto;padding:24px;border:none;border-radius:22px;background:#fffaf3;color:#473428;text-align:center;overflow:auto}
+#booking::backdrop{background:rgba(30,20,12,.65)}
+#booking h2{font-size:21px;letter-spacing:2px}
+#booking img{display:block;width:100%;height:auto;max-height:43dvh;object-fit:contain;margin:14px auto;border-radius:12px;-webkit-touch-callout:default;user-select:auto}
+#booking p,#sync-status{font-size:14px;line-height:1.75;text-align:center}
+#booking a,#sync-retry{display:inline-block;padding:10px;color:#814731;text-decoration:underline}
+#booking button{width:100%;margin-top:8px}
+</style>
 </head>
 <body>
+<dialog id="booking" aria-labelledby="book-title">
+  <h2 id="book-title">预约雅歌一对一评估</h2>
+  <img loading="lazy" src="./booking.webp" alt="雅歌芳疗师微信二维码" width="1072" height="928">
+  <p>长按识别或保存二维码，用微信扫一扫添加芳疗师。预约时间以微信沟通确认为准。</p>
+  <a href="./booking.webp" target="_blank" rel="noopener">查看原图</a>
+  <button type="button" class="btn btn-ink" id="book-close">返回说明书</button>
+</dialog>
 <div class="stage">
 
   <!-- ========== 第一幕 · 封面 ========== -->
@@ -702,6 +720,7 @@ body { background: #1a130c; }
     <div class="cover-meta">
       <span class="m">约 8 分钟</span><span class="m">36 道题</span><span class="m">结果仅供生活方式参考</span>
     </div>
+    <button hidden class="btn" id="resume"></button>
     <button class="btn btn-amber" id="cover-start">从这里，认识自己的身体</button>
     <button id="cover-last">查看上次说明书 →</button>
     <div class="cover-foot">雅歌芳疗工作室 · aroma.dailylight.space<br>参考《中医芳疗百科》· 以 IFA 英系标准为安全依据 · 结果仅供生活方式参考</div>
@@ -849,7 +868,8 @@ body { background: #1a130c; }
       </div>
       <div class="rv" id="rv-foot">
         <div class="rp-foot">
-          <button class="btn btn-ghost" id="rp-retest">重新测一次</button>
+          <div id="sync-status" role="status"><span id="sync-text"></span><button id="sync-retry" hidden>重试同步</button></div>
+          <button class="btn btn-ghost" id="rp-retest" >重新测一次</button>
           <div class="rp-share">可以截图，把这份说明书留给今天的自己<br>如果想聊得更细，欢迎与雅歌芳疗师交流</div>
           <button class="btn btn-ink" id="rp-consult" style="width:78%;margin:0 auto 6px;">找芳疗师聊一聊</button>
           <div class="safe-box"><b>安全须知</b>
@@ -1186,24 +1206,150 @@ function show(view){
   for(var i=0;i<scr.length;i++) scr[i].classList.remove('active');
   $('scr-'+view).classList.add('active');
   state.view = view;
+  if(view==='scent'||view==='note')checkpoint(view,state.q);
   window.scrollTo(0,0);
 }
 
-/* ---------- 封面 ---------- */
-function loadLast(){ try{ return JSON.parse(localStorage.getItem('yage_last')); }catch(e){ return null; } }
-function saveLast(result){
+// Incomplete answers are separate from the last completed assessment.
+var draftKey = 'yage_draft_v1';
+var advanceTimer;
+function readLocal(key){
+  try {return JSON.parse(localStorage.getItem(key));} catch(e){return null;}
+}
+function forget(key){try{localStorage.removeItem(key);}catch(e){}}
+function persist(key,value){
+  try{localStorage.setItem(key, JSON.stringify(value));return true;}catch(e){return false;}
+}
+function checkpoint(view, q){
+  var note = view==='note';
+  persist(draftKey,{ts:Date.now(),view:view,q:q,answers:state.answers,
+    prefs:state.prefs,dislikes:state.dislikes,
+    text:note?$('note-area').value:'',
+    chips:note?Array.from(document.querySelectorAll('#note-chips .on'),function(c){return c.dataset.t;}):[]});
+}
+function draft(){
+  var d=readLocal(draftKey);
+  if(!d || !Number.isFinite(d.ts) || Date.now()-d.ts>86400000 ||
+    !['quiz','scent','note'].includes(d.view) || !Number.isInteger(d.q) ||
+    d.q<0 || d.q>=QUESTIONS.length || typeof d.text!=='string' ||
+    ![d.answers,d.prefs,d.dislikes,d.chips].every(Array.isArray) ||
+    d.answers.length!==QUESTIONS.length || !d.answers.every(function(a,i){
+      return (a===-1 && d.view==='quiz' && i>=d.q) ||
+        (Number.isInteger(a) && a>=0 && a<(QUESTIONS[i].type==='freq'?5:QUESTIONS[i].opts.length));
+    })){forget(draftKey);return null;}
+  return d;
+}
+function startOver(){
+  if(draft() && !confirm('重新开始会清除未完成的答题进度，确定继续吗？'))return false;
+  forget(draftKey);initAnswers();state.q=0;state.mod=0;return true;
+}
+function setupResume(){
+  var d=draft(), btn=$('resume');
+  if(!d)return;
+  btn.hidden=false;
+  btn.textContent='继续上次测评 · '+(d.view==='quiz'?'第 '+(d.q+1)+' 题':d.view==='note'?'补充说明':'气味偏好');
+  $('cover-start').textContent='重新开始';
+  btn.onclick=function(){
+    var item=draft();
+    if(!item){btn.hidden=true;return;}
+    state.answers=item.answers;state.q=item.q;state.mod=QUESTIONS[item.q].m;
+    state.prefs=item.prefs;state.dislikes=item.dislikes;state.note='';
+    if(item.view==='quiz')renderQ();
+    if(item.view==='scent')renderScentPage();
+    if(item.view==='note'){
+      renderNotePage();$('note-area').value=item.text;
+      document.querySelectorAll('#note-chips .nchip').forEach(function(c){
+        c.classList.toggle('on',item.chips.includes(c.dataset.t));
+      });
+    }
+    show(item.view);
+  };
+}
+$('note-area').addEventListener('input',function(){checkpoint('note',state.q);});
+setupResume();
+
+// The receipt is independent of report rendering. Only a confirmed save clears the outbox.
+var pendingPrefix='yage_outbox_', sending=new Set(), pendingMemory=new Map();
+var activeReceipt=null;
+function receiptStatus(id,message,canRetry){
+  if(id!==activeReceipt)return;
+  $('sync-text').textContent=message;
+  $('sync-retry').hidden=!canRetry;
+}
+function enqueueReport(result,id){
+  lastResult=result;
+  var bundle=buildBundle();
+  bundle.report_id=id;
+  var item={bundle:bundle,attempts:0,created:Date.now()};
+  pendingMemory.set(id,item);
+  persist(pendingPrefix+id,item);
+  sendReport(id);
+}
+async function sendReport(id){
+  var key=pendingPrefix+id, item=readLocal(key)||pendingMemory.get(id);
+  if(!item || sending.has(id))return;
+  var base=(window.YAGE_CONFIG||{}).api_base;
+  if(!base)return;
+  sending.add(id);
+  receiptStatus(id,'正在同步报告…',false);
+  var timer,ctrl=new AbortController();
   try{
-    localStorage.setItem('yage_last', JSON.stringify({ ts:Date.now(), answers:state.answers, result:result, prefs:state.prefs, dislikes:state.dislikes, note:state.note }));
+    timer=setTimeout(function(){ctrl.abort();},12000);
+    var r=await fetch(base.replace(/\/+$/,'')+'/report',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(item.bundle),signal:ctrl.signal,keepalive:true
+    });
+    var data=await r.json();
+    if(!r.ok || !data.ok)throw Error('save');
+    if(data.report_id!==id){
+      // Legacy workers do not return a receipt. Do not replay an ambiguous success.
+      item.unconfirmed=true;persist(key,item);
+      receiptStatus(id,'报告已提交，尚未收到保存回执',false);
+      return;
+    }
+    forget(key);pendingMemory.delete(id);
+    receiptStatus(id,'报告已同步',false);
+  }catch(e){
+    item.attempts++;
+    var stored=persist(key,item);
+    receiptStatus(id,stored?'报告尚未同步，可稍后重试':'暂未保存，请保持页面打开并重试',true);
+    if(item.attempts<3 && navigator.onLine)
+      setTimeout(function(){sendReport(id);},item.attempts*4000);
+  }finally{clearTimeout(timer);sending.delete(id);}
+}
+function flushReports(){
+  var ids=new Set(pendingMemory.keys());
+  try{Object.keys(localStorage).filter(function(k){return k.startsWith(pendingPrefix);})
+    .forEach(function(k){ids.add(k.slice(pendingPrefix.length));});}catch(e){}
+  ids.forEach(function(id){
+    var key=pendingPrefix+id, item=readLocal(key)||pendingMemory.get(id);
+    if(!item || !item.bundle || item.bundle.report_id!==id || Date.now()-item.created>86400000){
+      forget(key);pendingMemory.delete(id);return;
+    }
+    if(!item.unconfirmed)sendReport(id);
+  });
+}
+$('sync-retry').onclick=function(){if(activeReceipt)sendReport(activeReceipt);};
+window.addEventListener('online',flushReports);
+flushReports();
+
+function loadLast(){ try{ return JSON.parse(localStorage.getItem('yage_last')); }catch(e){ return null; } }
+function saveLast(result,id){
+  try{
+    localStorage.setItem('yage_last', JSON.stringify({ ts:Date.now(), report_id:id, answers:state.answers, result:result, prefs:state.prefs, dislikes:state.dislikes, note:state.note }));
     $('cover-last').classList.add('show');
   }catch(e){}
 }
 (function initCover(){
   try{ if(localStorage.getItem('yage_last')) $('cover-last').classList.add('show'); }catch(e){}
-  $('cover-start').addEventListener('click', function(){ state.intro=0; renderIntro(); show('intro'); });
+  $('cover-start').addEventListener('click', function(){ if(!startOver())return; state.intro=0; renderIntro(); show('intro'); });
   $('cover-last').addEventListener('click', function(){
     var last = loadLast();
     if(last && last.result){
       state.prefs = last.prefs||[]; state.dislikes = last.dislikes||[]; state.note = last.note||'';
+      activeReceipt=last.report_id;
+      var pending=readLocal(pendingPrefix+activeReceipt);
+      if(pending)receiptStatus(activeReceipt,pending.unconfirmed?'报告已提交，尚未收到保存回执':'报告尚未同步',!pending.unconfirmed);
       renderReport(last.result, last.answers||[]); show('report'); setupReveal();
     }
   });
@@ -1247,6 +1393,8 @@ $('mod-go').addEventListener('click', function(){
 var qCard = $('q-card');
 function renderQ(){
   var idx = state.q, q = QUESTIONS[idx], m = MODULES[q.m];
+  state.mod=q.m;
+  checkpoint('quiz',idx);
   $('quiz-mod').textContent = m.no+' · '+m.name;
   $('qc-now').textContent = idx+1;
   $('vial-fill').style.height = (idx===0 ? '8%' : Math.max(10, Math.round(idx/QUESTIONS.length*100))+'%');
@@ -1270,13 +1418,15 @@ function renderQ(){
   for(var b=0;b<btns.length;b++){
     (function(el){
       el.addEventListener('click', function(){
-        if(el.classList.contains('sel') && state.answers[idx]>=0){ setTimeout(advance, 120); return; }
+        if(advanceTimer || idx!==state.q)return;
         var all = qCard.querySelectorAll('.opt');
         for(var k=0;k<all.length;k++) all[k].classList.remove('sel');
         el.classList.add('sel');
         state.answers[idx] = parseInt(q.type==='freq'?el.getAttribute('data-lv'):el.getAttribute('data-oi'),10);
         $('vial-fill').style.height = Math.max(10, Math.round((idx+1)/QUESTIONS.length*100))+'%';
-        setTimeout(advance, 320);
+        var end=idx+1===QUESTIONS.length;
+        checkpoint(end?'scent':'quiz',end?idx:idx+1);
+        advanceTimer=setTimeout(function(){advanceTimer=null;advance();},320);
       });
     })(btns[b]);
   }
@@ -1290,6 +1440,7 @@ function advance(){
   else { renderQ(); }
 }
 $('quiz-back').addEventListener('click', function(){
+  clearTimeout(advanceTimer);advanceTimer=null;
   if(state.q>0){ state.q--; renderQ(); }
 });
 function finishQuiz(){
@@ -1331,6 +1482,8 @@ function renderScentPage(){
       var idx = arr.indexOf(k);
       if(idx>=0){ arr.splice(idx,1); this.classList.remove('sel'); }
       else { arr.push(k); this.classList.add('sel'); }
+      if(oi>=0) cards.forEach(function(c){if(c.dataset.k===k && c.dataset.g!==g)c.classList.remove('sel');});
+      checkpoint('scent',state.q);
     });
   }
   $('scent-skip').addEventListener('click', function(){ state.prefs=[]; state.dislikes=[]; renderNotePage(); show('note'); });
@@ -1356,18 +1509,12 @@ function renderNotePage(){
   for(var b=0;b<chips.length;b++){
     chips[b].addEventListener('click', function(){
       this.classList.toggle('on');
-      syncNoteFromChips();
+      checkpoint('note',state.q);
     });
   }
 }
-function syncNoteFromChips(){
-  var on = $('note-chips').querySelectorAll('.nchip.on');
-  var txt = $('note-area').value.trim();
-  var parts = [];
-  for(var i=0;i<on.length;i++) parts.push(on[i].getAttribute('data-t'));
-  state.note = txt ? (txt + '｜' + parts.join('、')) : parts.join('、');
-}
 $('note-next').addEventListener('click', function(){
+  if(state.view!=='note')return;
   var txt = $('note-area').value.trim();
   var on = $('note-chips').querySelectorAll('.nchip.on');
   var parts = [];
@@ -1376,7 +1523,10 @@ $('note-next').addEventListener('click', function(){
 
   show('mix');
   var result = compute();
-  saveLast(result);
+  activeReceipt=Array.from(crypto.getRandomValues(new Uint8Array(16)),function(n){return n.toString(16).padStart(2,'0');}).join('');
+  saveLast(result,activeReceipt);
+  enqueueReport(result,activeReceipt);
+  forget(draftKey);
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   setTimeout(function(){
     renderReport(result, state.answers);
@@ -1455,19 +1605,19 @@ function renderReport(R, answers){
   $('tips').innerHTML = tipsHtml(R);
   lastResult = R;
   setupCustomBundle();
-  ccQueue({ type:'report', ts:new Date().toISOString(),
-    primary:DIMS[R.primary].name, secondary:(R.secondary?DIMS[R.secondary].name:''),
-    tebing_flag:R.tb.flag, bars:(function(){ var b={}; for(var i=0;i<R.rows.length;i++) b[R.rows[i].d]=Math.round(R.rows[i].p*100); return b; })(),
-    prefs:state.prefs.slice(), note:state.note });
-  var bk = $('t1-book');
-  if(bk){
-    bk.addEventListener('click', function(){
-      bk.textContent = '已记录 · 到店出示此页即可';
-      bk.disabled = true;
-      bk.style.opacity = .75;
-    });
-  }
+  var bk=$('t1-book');
+  if(bk)bk.onclick=openBooking;
 }
+function openBooking(){
+  var dialog=$('booking');
+  if(!dialog.showModal){window.open('./booking.webp','_blank','noopener');return;}
+  if(!dialog.open)dialog.showModal();
+}
+$('book-close').onclick=function(){$('booking').close();};
+$('booking').onclick=function(e){if(e.target===this){
+  var r=this.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)this.close();
+}};
 
 function sliceItem(from, line){
   return '<div class="slice"><div class="s-from">'+from+'</div><div class="s-line">'+line+'</div></div>';
@@ -1580,12 +1730,6 @@ function setupCustomBundle(){
     } else { legacyCopy(txt); done(); }
   };
   $('cu-render').onclick = function(){ tryRenderAgentRx(); };
-  /* 报告沉淀：配置了 API 则静默上报（顾客无感知，失败不提示） */
-  try{
-    if(window.YAGE_CONFIG && window.YAGE_CONFIG.api_base && navigator.sendBeacon){
-      navigator.sendBeacon(String(window.YAGE_CONFIG.api_base).replace(/\/+$/,'') + '/report', JSON.stringify(bundle));
-    }
-  }catch(e){}
   setupAutoRx(bundle);
 }
 function setupAutoRx(bundle){
@@ -1738,23 +1882,9 @@ function setupReveal(){
 
 /* ---------- 重测 ---------- */
 $('rp-retest').addEventListener('click', function(){
-  initAnswers();
-  toModule(0);
+  if(startOver())toModule(0);
 });
-/* 找芳疗师聊一聊（V0.3）：报告已同步后台，引导到诉求包 */
-(function initConsult(){
-  var btn = document.getElementById('rp-consult');
-  if(!btn) return;
-  btn.addEventListener('click', function(){
-    var toast = document.createElement('div');
-    toast.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#423529;color:#f5f3ee;padding:12px 20px;border-radius:12px;font-size:12.5px;letter-spacing:1px;z-index:99;box-shadow:0 8px 24px rgba(26,19,12,.35);text-align:center;line-height:1.8;max-width:82vw;';
-    toast.textContent = '如需进一步了解定制方案，欢迎联系雅歌芳疗师。';
-    document.body.appendChild(toast);
-    setTimeout(function(){ if(toast.parentNode) toast.parentNode.removeChild(toast); }, 2600);
-    var card = document.getElementById('custom-card');
-    if(card) card.scrollIntoView({ behavior:'smooth', block:'center' });
-  });
-})();
+$('rp-consult').onclick=openBooking;
 })();
 </script>
    <script>
