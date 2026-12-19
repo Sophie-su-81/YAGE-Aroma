@@ -43,3 +43,12 @@
 
 前端原始提交 [39e6caf8](https://github.com/Sophie-su-81/YAGE-Aroma/commit/39e6caf8c8730aec833fde3f72fecf54da82c6a9)，备份分支 `rollback/2026-12-15-before-update`。
 先在 Cloudflare 的 yage-aroma 部署记录恢复对应静态版本，再将 aromaai 恢复至 66ac32b5。同步在 GitHub 通过反向提交恢复旧 index.html、移除本次新增的 booking.webp 与 README，保留后续其他提交。不要强推或回滚 D1。回滚后检查首页、报告、客服后台和 /api/* 路由。
+
+---
+
+# CIS 1.0 合规改写（2026-12-20）
+
+- 字体：外部旧字体（home.dailylight.space YaGeSerif）替换为 CIS 1.0 自托管 Noto Serif CJK SC（GB2312 三子集 WOFF2）＋ Source Sans 3（Regular/Medium Italic/Semibold），fonts.css 随仓库分发。
+- 颜色：历史色值按 CIS 1.0 语义映射（L1 墨黑/温润纸白/纯白/石墨灰，L2 东方自然色）；文字与背景对比度已按 WCAG 目标审计，无低对比正文。
+- 备份：现生产版封存于 rollback/2026-12-20-before-cis10 分支；本分支为 feature/cis-1.0-compliance，合并 main 即触发 Cloudflare 部署。
+- 验收：本地实测三站字体加载、对比度审计通过；线上验收按 README 顶部流程执行。
