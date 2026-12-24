@@ -162,7 +162,7 @@ function ask(title,body,yes,fn){
  if(yes)modal.querySelector('#ok').onclick=()=>{modal.close();return fn()}
  modal.showModal()
 }
-function privacy(){ask('记录留在哪里？','周刊每周日开启新一期，至周六结束。答题时请回想截至今天的过去七天。本页只做生活观察，不作医疗判断。默认仅在当前页面使用回答，刷新后清除。主动暂存的草稿含全部进度和备注，24 小时后再打开时清除。选择保存后，这个浏览器会以明文分期留存回答与回顾，包括体质题、气味顾虑、备注与信件。共用设备请勿保存。'+(live?'仅在确认同步或 AI 定制后发送所示摘要和备注。信件和回顾留在本机。删除本机记录不会删除云端副本。伙伴访问积分独立记录。':'预览版不上传记录，不关联伙伴账户，随时可以删除。')+'')}
+function privacy(){ask('记录留在哪里？','周刊每周日开启新一期，至周六结束。答题时请回想截至今天的过去七天。本页只做生活观察，不作医疗判断。默认仅在当前页面使用回答，刷新后清除。主动暂存的草稿含全部进度和备注，24 小时后再打开时清除。选择保存后，这个浏览器会以明文分期留存回答与回顾，包括体质题、气味顾虑、备注与信件。共用设备请勿保存。'+(live?'点击「告诉雅歌」时，本段文字会发给智能生成服务（并非人工回应），用于回应；点击「生成本期周刊」时，会发送本期与上期固定题答案、本期故事最多160字及自评分、体质摘要，用于生成解读。请勿在故事中填写姓名、联系方式等身份信息。跳过故事或仅查看记录不会触发相应的智能生成。只有主动确认同步完整周刊才会把该周刊的答卷、故事、回应和报告存入云端数据库；删除本机记录不会删除云端副本。其他芳疗定制及同步按页面确认发送资料。伙伴访问积分独立记录。':'预览版不上传记录，不关联伙伴账户，随时可以删除。')+'')}
 function paint(content,hero=false){
  cancelAdvance()
  main.className=hero?'hero':''
@@ -995,7 +995,7 @@ function eDue(){let b=eBaseline();if(!b)return false;let now=new Date(),at=new D
 function weeklyEntry(){
  if(eDue())return eBegin(false)
  const baseline=eBaseline(),msg=baseline?'建议在 '+date(baseline.date,7)+' 开启第一份正式周刊。':'先完成并保存36题体质档案，七天后开启正式周刊。'
- ask('让一周的生活先发生',msg+' 也可以现在体验完整的新流程（可调用AI，但不收入合订本、不写入报告数据库）。','提前体验周刊',()=>eBegin(true))
+ ask('让一周的生活先发生',msg+' 也可以先体验一次，不会存入合订本。','提前体验周刊',()=>eBegin(true))
 }
 function eBegin(trial=false){
  if(!trial&&!eDue())return weeklyEntry()
@@ -1026,7 +1026,7 @@ function ePrevStory(i){if(ew?.stories[i]?.skipped||!ew?.stories[i]?.text)return 
 function eStory(i){
  if(!ew)return home();if(!ew.stories.length)eSelectStories();ew.stage='story';ew.step=i;eCheckpoint()
  const story=ew.stories[i],prompt=E_PROMPTS[story.id]
- paint(eNav()+'<article class="panel enter"><progress aria-label="周刊答题进度" max="15" value="'+(13+i)+'"></progress><i>Story 0'+(i+1)+'　/　03</i><h2 tabindex="-1">'+prompt.h+'</h2><p>'+prompt.hint+'</p><label>用你自己的话说说<textarea id="eStoryText" maxlength="500" oninput="eStoryText(this.value)">'+esc(story.text)+'</textarea></label><small id="eStoryCount">'+story.text.length+' / 500</small><small>只有点击「请 AI 回应」，这段文字才会发送给 AI 服务；请避免填写姓名、联系方式等身份信息。不会自动写入 D1。</small><div id="eReplyStatus" role="status"></div><div class="actions">'+b('请 AI 回应','eReply()','primary')+b('只记录，不调用 AI','eLocalStory()','link')+b('跳过此题','eSkipStory()','link')+'</div>'+b('← 上一步',i? 'ePrevStory('+(i-1)+')':'eQuestion(11)','link')+'</article>'+foot)
+ paint(eNav()+'<article class="panel enter"><progress aria-label="周刊答题进度" max="15" value="'+(13+i)+'"></progress><i>Story 0'+(i+1)+'　/　03</i><h2 tabindex="-1">'+prompt.h+'</h2><p>'+prompt.hint+'</p><label>用你自己的话说说<textarea id="eStoryText" maxlength="500" oninput="eStoryText(this.value)">'+esc(story.text)+'</textarea></label><small id="eStoryCount">'+story.text.length+' / 500</small><small>点击后，这段文字将用于生成回应。请勿填写姓名、联系方式等个人信息。</small><div id="eReplyStatus" role="status"></div><div class="actions">'+b('告诉雅歌','eReply()','primary')+b('跳过这题','eSkipStory()','link')+'</div>'+b('← 上一步',i? 'ePrevStory('+(i-1)+')':'eQuestion(11)','link')+'</article>'+foot)
 }
 function eStoryText(v){
  if(!ew||ew.stage!=='story')return
@@ -1034,6 +1034,18 @@ function eStoryText(v){
  if(x.text!==t){x.text=t;x.reply='';x.rating=null;x.source='none';x.skipped=false}
  const el=document.querySelector('#eStoryCount');if(el)el.textContent=t.length+' / 500';eCheckpoint()
 }
+function eCloseSentence(value){
+ const parts=String(value||'').trim().match(/[^。！？!?\n]+[。！？!?]*|[。！？!?]+/g)||[]
+ const kept=[]
+ for(const p of parts){
+  const sentence=p.trim()
+  if(!sentence)continue
+  if(/[?？]/.test(sentence)||/(?:吗|么|呢|可好|如何|怎样|是不是|好不好)[。！!…\s”」』]*$/.test(sentence)||/^(?:请|不妨|可以|能不能|愿不愿|是否|有没有|要不要|想不想|你愿意|你能|你可以|你是否|你有没有|你觉得|你想不想|试着告诉|再说说|说说|告诉我|分享一下|聊聊)/.test(sentence))break
+  kept.push(/[。！!…]$/.test(sentence)?sentence:sentence+'。')
+ }
+ return kept.join('')
+}
+function eClosedReply(value){return eCloseSentence(value)||'谢谢你愿意写下这段经历。无论它带给你怎样的感受，都值得被认真对待。'}
 const E_SAFETY=/自杀|轻生|自伤|不想活|结束生命|胸痛|呼吸困难|昏厥|持续发热|严重过敏/
 function eSafetyText(v){return E_SAFETY.test(String(v||''))}
 function eSafetyReply(){return '谢谢你愿意说出这些。如果你现在有明显身体不适或面临安全风险，请优先寻求当地医疗或紧急帮助，也可以联系信任的人。这个部分可以不评分。'}
@@ -1047,22 +1059,22 @@ async function eReply(){
  const r=ew,i=r.step,x=r.stories[i],text=x.text.trim()
  if(!text){document.querySelector('#eReplyStatus').textContent='可以写下一句话，也可以直接跳过。';return}
  if(eSafetyText(text)){x.reply=eSafetyReply();x.source='safety';eRating(i);return}
- if(x.source==='ai'&&x.reply){eRating(i);return}
- if(!live){x.reply='预览站不连接真实 AI。你可以在正式站体验本轮回应。';x.source='local';eRating(i);return}
- ewBusy=true;const status=document.querySelector('#eReplyStatus');status.textContent='AI 正在阅读你的这段记录…'
+ if(x.source==='ai'&&x.reply){x.reply=eClosedReply(x.reply);eRating(i);return}
+ if(!live){x.reply='谢谢你愿意写下这一刻。你的感受值得被认真对待。';x.source='local';eRating(i);return}
+ ewBusy=true;const status=document.querySelector('#eReplyStatus');status.textContent='雅歌正在倾听…'
  try{
   const res=await fetch('/api/journal-reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({schema:E_VERSION,prompt_id:x.id,text}),signal:globalThis.AbortSignal?.timeout?.(25000)})
   const data=await res.json()
   if(ew!==r||ew.stage!=='story'||ew.step!==i||x.text.trim()!==text)return
   if(!res.ok||!data.ok||typeof data.reply!=='string'||!data.reply.trim())throw Error()
-  x.reply=data.reply.slice(0,300);x.source=data.safety?'safety':'ai';x.skipped=false
- }catch{if(ew===r&&ew.step===i){x.reply='这次暂未连接到 AI。你的描述仍被完整保留，可以自行给这段经历评分。';x.source='local'}}
+  x.reply=data.safety?data.reply.slice(0,300):eClosedReply(data.reply.slice(0,300));x.source=data.safety?'safety':data.fallback?'local':'ai';x.skipped=false
+ }catch{if(ew===r&&ew.step===i){x.reply='这次暂时无法回应，但你的故事已经记下来了。';x.source='local'}}
  finally{ewBusy=false}
- if(ew===r&&ew.stage==='story'&&ew.step===i){if(x.text.trim()===text)eRating(i);else{const el=document.querySelector('#eReplyStatus');if(el)el.textContent='你的描述已修改，可以重新请求回应。'}}
+ if(ew===r&&ew.stage==='story'&&ew.step===i){if(x.text.trim()===text)eRating(i);else{const el=document.querySelector('#eReplyStatus');if(el)el.textContent='你的故事已修改，可以再次告诉雅歌。'}}
 }
 function eRating(i){
  if(!ew)return home();ew.stage='rating';ew.step=i;eCheckpoint();const x=ew.stories[i]
- paint(eNav()+'<article class="panel enter"><progress aria-label="周刊答题进度" max="15" value="'+(13+i)+'"></progress><i>Story 0'+(i+1)+'</i><h2 tabindex="-1">'+E_PROMPTS[x.id].h+'</h2>'+(x.text?'<div class="energy-story-text"><small>我写下的</small><p>'+esc(x.text)+'</p></div>':'')+(x.reply?'<div class="energy-response"><small>'+(x.source==='ai'?'AI · 回应':x.source==='safety'?'安全提示':'记录提示')+'</small><p>'+esc(x.reply)+'</p></div>':'')+(x.source==='safety'?'<p>这一段可以不评分。</p>':'<h3>如果给这件事对你这一周的感受评分呢？</h3><div class="energy-scale-label"><small>0 · 很消耗</small><small>5 · 中性</small><small>10 · 很充电</small></div><div class="energy-scores" role="group" aria-label="这件事的自我评分">'+Array.from({length:11},(_,v)=>'<button aria-pressed="'+(x.rating===v)+'" onclick="eRate('+v+')">'+v+'</button>').join('')+'</div><small>只由你自己评分，不进入固定题雷达指数。</small>')+'<div class="actions">'+b('记录并继续','eStoryNext()','primary')+b('不评分，继续','eNoRate()','link')+'</div>'+b('← 修改描述','eStory('+i+')','link')+'</article>'+foot)
+ paint(eNav()+'<article class="panel enter"><progress aria-label="周刊答题进度" max="15" value="'+(13+i)+'"></progress><i>Story 0'+(i+1)+'</i><h2 tabindex="-1">'+E_PROMPTS[x.id].h+'</h2>'+(x.text?'<div class="energy-story-text"><small>我写下的</small><p>'+esc(x.text)+'</p></div>':'')+(x.reply?'<div class="energy-response"><small>'+(x.source==='safety'?'安全提示':'雅歌：')+'</small><p>'+esc(x.source==='safety'||x.source==='local'?x.reply:eClosedReply(x.reply))+'</p></div>':'')+(x.source==='safety'?'<p>这一段可以不评分。</p>':'<h3>这件事给你这一周带来了怎样的感受？</h3><div class="energy-scale-label"><small>0 · 很消耗</small><small>5 · 中性</small><small>10 · 很充电</small></div><div class="energy-scores" role="group" aria-label="这件事的自我评分">'+Array.from({length:11},(_,v)=>'<button aria-pressed="'+(x.rating===v)+'" onclick="eRate('+v+')">'+v+'</button>').join('')+'</div><small>按你自己的感受评分就好。</small>')+'<div class="actions">'+b('记录并继续','eStoryNext()','primary')+b('不评分，继续','eNoRate()','link')+'</div>'+b('← 修改描述','eStory('+i+')','link')+'</article>'+foot)
 }
 function eRate(v){if(!ew||ew.stage!=='rating'||ew.stories[ew.step].source==='safety')return;ew.stories[ew.step].rating=v;eCheckpoint();main.querySelectorAll('.energy-scores button').forEach((x,i)=>x.setAttribute('aria-pressed',i===v))}
 function eNoRate(){if(!ew)return;ew.stories[ew.step].rating=null;eStoryNext()}
@@ -1070,7 +1082,7 @@ function eSkipStory(){if(!ew||ewBusy)return;const i=ew.step;ew.stories[i]={id:ew
 function eStoryNext(){if(!ew)return;eCheckpoint();if(ew.step<2)return eStory(ew.step+1);eReview()}
 function eReview(){
  if(!ew)return;ew.stage='review';ew.step=2;eCheckpoint()
- paint(eNav()+'<article class="panel enter"><i>Review</i><h2 tabindex="-1">这一周，写进你的周刊</h2><p>12道观察题和3段互动已经完成。雷达图由固定题计算，故事评分属于你自己。</p><small>点击生成 AI 解读，将发送本期及上次可比的固定回答、主观评分和本期故事最多160字的摘要，不发送历期私人全文、36题原始答卷或个人身份。不会自动保存。</small><div id="eSummaryStatus" role="status"></div><div class="actions">'+b('生成本期周刊 · AI 解读','eFinish(true)','primary')+b('只生成本地周刊','eFinish(false)','link')+'</div>'+b('← 回到本周故事','ePrevStory(2)','link')+'</article>'+foot)
+ paint(eNav()+'<article class="panel enter"><i>Review</i><h2 tabindex="-1">这一周，写进你的周刊</h2><p>这一周的记录已经完成，为自己留下一份周刊吧。</p><div id="eSummaryStatus" role="status"></div><div class="actions">'+b('生成本期周刊','eFinish(true)','primary')+b('仅查看记录','eFinish(false)','link')+'</div>'+b('← 回到本周故事','ePrevStory(2)','link')+'</article>'+foot)
 }
 function eLocalSummary(r){
  const axes=eAxes(r.answers),prev=ePrev(r),valid=axes.map((v,i)=>({v,i})).filter(x=>x.v!==null).sort((a,b)=>a.v-b.v)
@@ -1082,7 +1094,7 @@ async function eFinish(useAI){
  const urgent=r.stories.some(x=>x.source==='safety'||eSafetyText(x.text))
  if(urgent){r.summary={title:'先照顾此刻的自己',reflection:eSafetyReply(),focus:'可以先暂停评分和定制，寻求合适的专业支持。'};r.summarySource='safety'}
  if(useAI&&live&&!urgent){
-  const status=document.querySelector('#eSummaryStatus');status.textContent='AI 正在整理本期周刊…'
+  const status=document.querySelector('#eSummaryStatus');status.textContent='正在为你整理这一周…'
   try{
    const prev=ePrev(r)
    const res=await fetch('/api/journal-summary',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({schema:E_VERSION,answers:r.answers,previous:prev?.answers||null,stories:r.stories.map(x=>({id:x.id,excerpt:x.text.slice(0,160),rating:x.rating})),baseline:r.baseline?.scores?.primary_name||''}),signal:globalThis.AbortSignal?.timeout?.(30000)})
@@ -1107,7 +1119,7 @@ function eChanges(r,prev){
   const changes=prev?[i*2,i*2+1].filter(k=>eScore(r.answers[k],k)!==null&&eScore(prev.answers[k],k)!==null&&r.answers[k]!==prev.answers[k]).map(k=>'<small>'+E_Q[k].t+'：'+E_LEVELS[prev.answers[k]]+' → '+E_LEVELS[r.answers[k]]+'</small>').join(''):''
   return '<div class="energy-change"><div class="row"><span>'+name+'</span><span class="energy-number">'+(value===null?'未记录':value)+(delta===null?'': ' <small>'+ (delta>0?'+':'')+delta+'</small>')+'</span></div>'+changes+'</div>'
  }).join('')
- return '<h3>'+(prev?'与上次相比':'本期六维记录')+'</h3>'+(prev?'<p>上次：'+esc(issue(prev.date))+' · '+esc(eRange(prev.date).display)+'。下方列出实际变动的题目，不把分数变化当作医学结论或推断原因。</p>':'<p>这是同口径的第一份记录，先建立自己的参照。长期36题是另一时间范围，不拿来计算一周的涨跌。</p>')+rows
+ return '<h3>'+(prev?'与上次相比':'本期六维记录')+'</h3>'+(prev?'<p>上次：'+esc(issue(prev.date))+' · '+esc(eRange(prev.date).display)+'。一起看看这一周有哪些变化。</p>':'<p>这是你的第一期周刊。从下一期开始，就能看见自己的变化。</p>')+rows
 }
 function eTrend(r){
  const list=[r,...ewShelf.filter(x=>editionFor(x.date).sunday<editionFor(r.date).sunday)].slice(0,4).reverse()
@@ -1117,11 +1129,11 @@ function eTrend(r){
 }
 function eReport(){
  const r=ew;if(!r)return home();const axes=eAxes(r.answers),prev=ePrev(r),summary=r.summary||eLocalSummary(r),range=eRange(r.date)
- const source=r.summarySource==='ai'?'AI · 本期解读':r.summarySource==='fallback'?'本地解读 · AI 暂未连接':r.summarySource==='safety'?'安全提示':'本地解读'
- const story=r.stories.filter(x=>!x.skipped&&x.text.trim()).map(x=>'<div class="energy-story-card"><small>'+esc(E_PROMPTS[x.id].h)+'</small><p>'+esc(x.text)+'</p>'+(x.reply?'<div class="energy-response"><small>'+(x.source==='ai'?'AI 回应':x.source==='safety'?'安全提示':'记录提示')+'</small><p>'+esc(x.reply)+'</p></div>':'')+'<small>我的体验分：'+(x.rating===null?'未评分':x.rating+' / 10')+'</small></div>').join('')
+ const source=r.summarySource==='ai'?'雅歌陪你回望这一周':r.summarySource==='fallback'?'本期记录 · 解读暂不可用':r.summarySource==='safety'?'安全提示':'本期回望'
+ const story=r.stories.filter(x=>!x.skipped&&x.text.trim()).map(x=>'<div class="energy-story-card"><small>'+esc(E_PROMPTS[x.id].h)+'</small><p>'+esc(x.text)+'</p>'+(x.reply?'<div class="energy-response"><small>'+(x.source==='safety'?'安全提示':'雅歌：')+'</small><p>'+esc(x.source==='safety'||x.source==='local'?x.reply:eClosedReply(x.reply))+'</p></div>':'')+'<small>我的体验分：'+(x.rating===null?'未评分':x.rating+' / 10')+'</small></div>').join('')
  const isSaved=ewShelf.includes(r)
  const brand=closing().split('<div class="signature">')[1]
- paint('<header class="wrap">'+b('← 回到首页','home()')+'<span>'+date(r.date)+'</span></header><article class="panel enter energy-report"><div class="edition"><em>'+esc(issue(r.date))+'</em><small>'+esc(spanOf(r.date))+(r.trial?' · 体验期':'')+'</small></div><i>Body Journal</i><h2 tabindex="-1">'+esc(summary.title)+'</h2><small>实际观察七天：'+esc(range.display)+'</small><section><span class="kicker">身心能量地图 · 自我观察指数</span>'+ePlot(axes,prev?eAxes(prev.answers):null)+'<div class="energy-legend"><span>━ 本期</span>'+(prev?'<span>┅ 上次同口径记录</span>':'')+'</div><small>固定12题自行计分，不是疾病诊断或身体能量测量。只有同一维度两题都回答才显示指数；事件自评分不混入雷达图。</small>'+eChanges(r,prev)+'</section>'+eTrend(r)+'<section><i>Reflection</i><h3>'+source+'</h3><p>'+esc(summary.reflection)+'</p><h3>接下来的一周</h3><p>'+esc(summary.focus)+'</p></section><section><i>Stories</i><h3>本周故事</h3>'+(story||'<p>这一周，你选择暂不记录故事。固定观测仍然完整。</p>')+'<small>这些分数由你自己给出，AI 不替你评价。</small></section>'+eCatalogSection(r)+'<section><i>Share</i><h3>留下这一份周刊</h3><p>私人报告和分享卡分开，默认不含原始答卷、体质、过敏信息或故事；由你选择分享的内容。</p><div class="actions">'+b('制作分享卡','eShare()','primary')+b('打印或存为 PDF','window.print()','link')+'</div>'+(r.trial?'<small>本期为体验记录，不会收入合订本或同步报告数据库。</small>':'<div class="actions">'+(isSaved?'<span role="status">本期已保存在合订本</span>'+b('删除本期','eDelete()','link'):b('保存本期周刊','eSave()','primary'))+(live?b('同步本期周刊','eSync()','link'):'')+'</div><div id="energySyncResult" role="status"></div>')+b('找芳疗师聊一聊','booking()','link')+'<small>如有持续、严重或加重的不适，请及时咨询医疗专业人员。</small></section><div class="signature">'+brand+'</article>'+foot)
+ paint('<header class="wrap">'+b('← 回到首页','home()')+'<span>'+date(r.date)+'</span></header><article class="panel enter energy-report"><div class="edition"><em>'+esc(issue(r.date))+'</em><small>'+esc(spanOf(r.date))+(r.trial?' · 体验期':'')+'</small></div><i>Body Journal</i><h2 tabindex="-1">'+esc(summary.title)+'</h2><small>实际观察七天：'+esc(range.display)+'</small><section><span class="kicker">身心能量地图 · 自我观察指数</span>'+ePlot(axes,prev?eAxes(prev.answers):null)+'<div class="energy-legend"><span>━ 本期</span>'+(prev?'<span>┅ 上期</span>':'')+'</div><small>记录过去七天的身心感受，仅供自我观察。</small>'+eChanges(r,prev)+'</section>'+eTrend(r)+'<section><i>Reflection</i><h3>'+source+'</h3><p>'+esc(summary.reflection)+'</p><h3>接下来的一周</h3><p>'+esc(summary.focus)+'</p></section><section><i>Stories</i><h3>本周故事</h3>'+(story||'<p>这一周，暂未记录故事。</p>')+'</section>'+eCatalogSection(r)+'<section><i>Share</i><h3>留下这一份周刊</h3><p>分享卡上的内容，由你自己决定。</p><div class="actions">'+b('制作分享卡','eShare()','primary')+b('打印或存为 PDF','window.print()','link')+'</div>'+(r.trial?'<small>体验记录不会存入合订本。</small>':'<div class="actions">'+(isSaved?'<span role="status">本期已保存在合订本</span>'+b('删除本期','eDelete()','link'):b('保存本期周刊','eSave()','primary'))+(live?b('同步本期周刊','eSync()','link'):'')+'</div><div id="energySyncResult" role="status"></div>')+b('找芳疗师聊一聊','booking()','link')+'<small>如有持续、严重或加重的不适，请及时咨询医疗专业人员。</small></section><div class="signature">'+brand+'</article>'+foot)
 }
 function eCatalogSection(r){
  if(!r.baseline)return '<section><i>Constitution</i><h3>体质档案</h3><p>这次体验没有体质档案。后续正式周刊会沿用已保存的36题报告，不会每周重新判定体质。</p></section>'
@@ -1142,7 +1154,7 @@ function eCatalog(){
 function eSave(){
  const r=ew;if(!eValid(r)||r.trial)return
  const same=ewShelf.some(x=>editionFor(x.date).sunday===editionFor(r.date).sunday)
- ask('把这一期收进合订本？','本机将明文保存12题、自述、评分、AI回应与报告。使用这台设备的人也可能看到。'+(same?'本次会替换同一期本机记录。':'')+'你可随时单独删除。','确认保存',()=>{
+ ask('把这一期收进合订本？','本机将保存本期完整记录，使用这台设备的人也可能看到。'+(same?'本次会替换同一期本机记录。':'')+'你可随时单独删除。','确认保存',()=>{
   try{const n=[r,...ewShelf.filter(x=>editionFor(x.date).sunday!==editionFor(r.date).sunday)].sort((a,b)=>b.date-a.date);localStorage.setItem(E_KEY,JSON.stringify(n));ewShelf=n;eReport()}catch{ask('未能保存','本页仍可查看，请检查存储空间。')}
  })
 }
@@ -1150,7 +1162,7 @@ function eDelete(){const r=ew;if(!ewShelf.includes(r))return;ask('删除本期�
 function eSync(){
  const r=ew;if(!live||!eValid(r)||r.trial||!/^[a-f0-9]{32}$/.test(r.id))return
  const range=eRange(r.date),prior=ePrev(r),priorAxes=prior?eAxes(prior.answers):null,body={app:'yage-assessment',version:'2.0',report_kind:'weekly_energy',question_set_version:E_VERSION,report_id:r.id,date:new Date(r.date).toISOString(),edition:issue(r.date),week:spanOf(r.date),week_start:editionFor(r.date).sunday,observation_start:range.start,observation_end:range.end,baseline_id:r.baseline?.id||null,baseline_date:r.baseline?new Date(r.baseline.date).toISOString():null,scores:r.baseline?.scores||null,fixed_answers:r.answers,weekly_axes:eAxes(r.answers),previous_report_id:prior?.id||null,previous_axes:priorAxes,axis_delta:eAxes(r.answers).map((x,i)=>priorAxes&&x!==null&&priorAxes[i]!==null?x-priorAxes[i]:null),stories:r.stories.map(x=>({id:x.id,text:x.text,reply:x.reply,rating:x.rating,source:x.source,skipped:!!x.skipped})),summary:r.summary||eLocalSummary(r),summary_source:r.summarySource||'local'}
- ask('同步完整周刊？','将12题答案、六维指数、你的主观文字、自评分、AI回应及本期摘要发送到 D1。只在你确认后保存；删除本机记录不会删除云端记录。不想发送私人故事，可以只保存本机。','确认同步完整周刊',async()=>{
+ ask('同步完整周刊？','将本期完整记录（含你的故事）保存到云端。删除本机记录不会删除云端副本。不想同步的话，可以只保存在本机。','确认同步完整周刊',async()=>{
   const box=document.querySelector('#energySyncResult');if(!box)return;box.textContent='正在同步…'
   try{const res=await fetch('/api/report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),data=await res.json();if(ew!==r)return;if(!res.ok||!data.ok||data.report_id!==r.id)throw Error();box.textContent='本期周刊已同步。'}catch{if(ew===r)box.textContent='未收到保存回执，请稍后重试。'}
  })
@@ -1158,7 +1170,7 @@ function eSync(){
 function eOpen(i){ew=ewShelf[i];if(ew)eReport()}
 function eArchive(){
  const entries=[...ewShelf.map((r,i)=>({r,i,type:'new'})),...shelf.map((r,i)=>({r,i,type:'old'}))].sort((a,b)=>b.r.date-a.r.date)
- paint('<header class="wrap">'+b('← 首页','home()')+'<span>身心周刊</span></header><article class="panel enter"><i>Archive</i><h2 tabindex="-1">我的合订本</h2><p>每周日开新一期，至周六结束。各期只与同口径的周刊比较。</p>'+entries.map(({r,i,type})=>'<button class="volume" onclick="'+(type==='new'?'eOpen(':'openIssue(')+i+')"><small>'+esc(r.weekly||type==='new'?issue(r.date):'早期记录')+'　/　'+date(r.date)+'</small><span>'+esc(type==='new'?(r.summary?.title||'六维身心周刊'):'早期记录 · '+fields[r.focus][0])+'</span><em>↗</em></button>').join('')+'</article>'+foot)
+ paint('<header class="wrap">'+b('← 首页','home()')+'<span>身心周刊</span></header><article class="panel enter"><i>Archive</i><h2 tabindex="-1">我的合订本</h2><p>每周日开新一期，至周六结束。每一期都留下属于你的生活记录。</p>'+entries.map(({r,i,type})=>'<button class="volume" onclick="'+(type==='new'?'eOpen(':'openIssue(')+i+')"><small>'+esc(r.weekly||type==='new'?issue(r.date):'早期记录')+'　/　'+date(r.date)+'</small><span>'+esc(type==='new'?(r.summary?.title||'六维身心周刊'):'早期记录 · '+fields[r.focus][0])+'</span><em>↗</em></button>').join('')+'</article>'+foot)
 }
 function eShare(){
  if(!ew)return
