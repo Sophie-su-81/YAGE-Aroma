@@ -73,13 +73,25 @@ const scents=['雨后的木头','剥开的柑橘','刚揉过的叶子','轻淡�
 const done=['试过几次','还没试过','后来选了别的事'],changes=['比上次舒服些','和上次差不多','比上次更不舒服','暂时说不清']
 let short=false,step=0,a={},record=null,saved=null
 const b=(label,action,cls='')=>'<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'
+let pendingAnswer
+function cancelAdvance(){
+ if(pendingAnswer!=null)clearTimeout(pendingAnswer)
+ pendingAnswer=null
+}
+function autoAdvance(action){
+ cancelAdvance()
+ if(modal.open)return
+ pendingAnswer=setTimeout(()=>{pendingAnswer=null;if(!modal.open)action()},280)
+}
 function ask(title,body,yes,fn){
+ cancelAdvance()
  modal.innerHTML='<h3 id="dialogTitle">'+title+'</h3><p>'+body+'</p><div class="actions">'+(yes?'<button class="primary" id="ok">'+yes+'</button>':'')+b(yes?'取消':'知道了','modal.close()','link')+'</div>'
  if(yes)modal.querySelector('#ok').onclick=()=>{modal.close();fn()}
  modal.showModal()
 }
 function privacy(){ask('记录留在哪里？','本页只做生活观察，不作医疗判断。默认仅在当前页面使用回答，刷新后清除。主动暂存的草稿含全部进度和备注，24 小时后再打开时清除。选择保存后，这个浏览器会以明文分期留存回答与回顾，包括体质题、气味顾虑、备注与信件。共用设备请勿保存。预览版不上传记录，不关联伙伴账户，随时可以删除。')}
 function paint(content,hero=false){
+ cancelAdvance()
  main.className=hero?'hero':''
  main.innerHTML=content
  main.scrollTop=0
@@ -104,7 +116,7 @@ function question(){if(journal)checkpoint("question");
  const title=journal&&n===13&&sensitive(journal)?'这次先留一段无香的时间，好吗？':early?f[1]:recent?f[2]:['此刻，你最想照顾哪一方面？','想给这一周选一种气味吗？','哪种气味让你想多停留一会儿？','接下来七天，想试试哪件小事？'][n-12]
  const hint=early?'想想过去一年大多数日子。':recent?'回想过去七天，和平时相比。':['按你自己的感受选一项。','如有气味不适、过敏、孕哺、用药、同住婴幼儿或宠物等顾虑，或拿不准，请先不选香。','只记录喜好，不建议用油或剂量。',a[13]===1||journal&&sensitive(journal)?'这次先不选香。使用精油前，请与合适的专业人员确认。':'挑一件容易做到的事，哪天想起来就试试。'][n-12]
  const k=n-min+1,total=(journal||a[13]>0&&n>13?15:16)-min
- paint(nav('back()',!!journal)+'<div class="panel"><progress aria-label="记录进度" value="'+(n===15?total:k)+'" max="'+total+'"></progress><article class="enter"><section><div class="row"><em>'+(early?'01　平时的你':recent?(short?'01　这一周':'02　这一周'):(short?'02　下一周':'03　下一周'))+'</em><small>'+(n<12?f[0]+'　'+(n%6+1)+' / 6':'选择 '+(n===15&&(journal||a[13]>0)?3:n-11))+'</small></div><h2 tabindex="-1">'+title+'</h2><p>'+hint+'</p></section><div class="options" role="group" aria-label="'+title+'">'+choices(n).map((x,j)=>'<button class="option" aria-pressed="'+(a[n]===j)+'" onclick="pick('+j+')">'+x+'</button>').join('')+'</div>'+(journal&&n===15?'<label>写给七天后的自己（选填）<textarea maxlength="220" oninput="journal.letter=this.value;checkpoint(where)">'+esc(journal.letter)+'</textarea></label>':'')+'<div class="row"><small>可以返回修改</small><button class="primary" id="next" onclick="next()" '+(a[n]==null?'disabled':'')+'>'+(n===15?'生成本期周刊':'下一步　→')+'</button></div></article></div>'+foot)
+ paint(nav('back()',!!journal)+'<div class="panel"><progress aria-label="记录进度" value="'+(n===15?total:k)+'" max="'+total+'"></progress><article class="enter"><section><div class="row"><em>'+(early?'01　平时的你':recent?(short?'01　这一周':'02　这一周'):(short?'02　下一周':'03　下一周'))+'</em><small>'+(n<12?f[0]+'　'+(n%6+1)+' / 6':'选择 '+(n===15&&(journal||a[13]>0)?3:n-11))+'</small></div><h2 tabindex="-1">'+title+'</h2><p>'+hint+'</p></section>'+(journal&&n===15?'<label>写给七天后的自己（选填，选好下方小事后自动生成周刊）<textarea maxlength="220" oninput="journal.letter=this.value;checkpoint(where)">'+esc(journal.letter)+'</textarea></label>':'')+'<div class="options" role="group" aria-label="'+title+'">'+choices(n).map((x,j)=>'<button class="option" aria-pressed="'+(a[n]===j)+'" onclick="pick('+j+');autoAdvance(next)">'+x+'</button>').join('')+'</div>'+'<div class="row"><small>选后自动继续，可返回修改</small><button class="primary" id="next" onclick="next()" '+(a[n]==null?'disabled':'')+'>'+(n===15?'生成本期周刊':'下一步　→')+'</button></div></article></div>'+foot)
 }
 function pick(j){
  if(step===12&&a[12]!==j)delete a[15]
@@ -374,7 +386,7 @@ function chapter(i){
 }
 function quiz(i){
  const q=QUESTIONS[i],m=MODULES[q.m];checkpoint('quiz',i)
- frame(i===m.start?'chapter('+q.m+')':'quiz('+(i-1)+')','<progress aria-label="体质题进度" max="36" value="'+(i+1)+'"></progress><section><div class="row"><em>'+m.name+'</em><small>近三个月　·　'+(i+1)+' / 36</small></div><h2 tabindex="-1">'+q.text+'</h2></section><div class="options">'+opt(i).map((o,k)=>'<button class="option" aria-pressed="'+(journal.q[i]===k)+'" onclick="answer('+k+')">'+o+'</button>').join('')+'</div><div class="row"><small>体质观察</small><button class="primary" id="next" onclick="advance()" '+(journal.q[i]==null?'disabled':'')+'>下一题　→</button></div>')
+ frame(i===m.start?'chapter('+q.m+')':'quiz('+(i-1)+')','<progress aria-label="体质题进度" max="36" value="'+(i+1)+'"></progress><section><div class="row"><em>'+m.name+'</em><small>近三个月　·　'+(i+1)+' / 36</small></div><h2 tabindex="-1">'+q.text+'</h2></section><div class="options">'+opt(i).map((o,k)=>'<button class="option" aria-pressed="'+(journal.q[i]===k)+'" onclick="answer('+k+');autoAdvance(advance)">'+o+'</button>').join('')+'</div><div class="row"><small>选后自动继续，可返回修改</small><button class="primary" id="next" onclick="advance()" '+(journal.q[i]==null?'disabled':'')+'>下一题　→</button></div>')
 }
 function answer(k){journal.q[pos]=k;checkpoint(where,pos);main.querySelectorAll('.option').forEach((el,i)=>el.setAttribute('aria-pressed',k===i));document.querySelector('#next').disabled=false}
 function advance(){
@@ -387,17 +399,19 @@ function sensitive(j){return validQ(j.q)&&compute(j.q).tb.raw>0}
 function noScent(){return a[13]!==0||sensitive(journal)}
 function pref(){
  checkpoint('pref')
- frame('step=13;question()','<i>Scent</i><h2 tabindex="-1">哪些气味，让你想多停留一会儿？</h2><p>每种香调都可以标记喜欢或避开，再点一次取消。</p>'+SCENT_CATS.map(({name,desc,k},i)=>'<div class="row family"><div>'+name+'<small>'+desc+'</small></div><div>'+['likes','avoid'].map((s,t)=>'<button class="chip" aria-pressed="'+journal[s].includes(k)+'" onclick="toggleTone('+i+','+t+',this)">'+(t?'避开':'喜欢')+'</button>').join('')+'</div></div>').join('')+'<div class="actions">'+b('下一步　→','note()','primary')+b('清空并跳过','journal.likes=[];journal.avoid=[];note()','link')+'</div>')
+ frame('step=13;question()','<i>Scent</i><h2 tabindex="-1">哪些气味，让你想多停留一会儿？</h2><p>选一项后自动继续。想标记多种香调，可以先勾选多选。</p><label><input type="checkbox" id="many" onchange="cancelAdvance()"> 多选香调，选好后点下一步</label>'+SCENT_CATS.map(({name,desc,k},i)=>'<div class="row family"><div>'+name+'<small>'+desc+'</small></div><div>'+['likes','avoid'].map((s,t)=>'<button class="chip" aria-pressed="'+journal[s].includes(k)+'" onclick="toggleTone('+i+','+t+',this)">'+(t?'避开':'喜欢')+'</button>').join('')+'</div></div>').join('')+'<div class="actions">'+b('下一步　→','note()','primary')+b('清空并跳过','journal.likes=[];journal.avoid=[];note()','link')+'</div>')
 }
 function flip(list,k){let i=list.indexOf(k);if(i<0)list.push(k);else list.splice(i,1)}
 function toggleTone(i,t,el){
  const k=SCENT_CATS[i].k,[s,u]=t?['avoid','likes']:['likes','avoid']
  flip(journal[s],k);journal[u]=journal[u].filter(x=>x!==k)
  el.parentNode.querySelectorAll('button').forEach((btn,n)=>btn.setAttribute('aria-pressed',n===t&&journal[s].includes(k)));checkpoint(where)
+ if(!document.querySelector('#many').checked)autoAdvance(note)
 }
+function toAction(){step=15;question()}
 function note(){
  checkpoint('note')
- frame(noScent()?'step=13;question()':'pref()','<i>A moment</i><h2 tabindex="-1">给自己留一点时间，会在什么时候？</h2>'+(noScent()?'<p>这次保留无香路线。'+(sensitive(journal)?'你曾提及敏感情况，选香前请先与专业人员确认。':'')+'</p>':'')+scenes.map((x,i)=>'<button class="chip scene" aria-pressed="'+(journal.scene===i)+'" onclick="journal.scene='+i+';document.querySelectorAll(\'.scene\').forEach((e,n)=>e.setAttribute(\'aria-pressed\',n==='+i+'));checkpoint(where)">'+x+'</button>').join('')+'<h3>还想说些什么？</h3>'+NOTE_CHIPS.map((x,i)=>'<button class="chip" aria-pressed="'+journal.chips.includes(i)+'" onclick="flip(journal.chips,'+i+');this.setAttribute(\'aria-pressed\',journal.chips.includes('+i+'));checkpoint(where)">'+x+'</button>').join('')+'<label>补充备注（选填）<textarea maxlength="240" placeholder="只写感受，请勿填写姓名和联系方式" oninput="journal.note=this.value;checkpoint(where)">'+esc(journal.note)+'</textarea></label><small>有备注或特殊情况时，气味搭配留给芳疗师确认。</small><div class="actions">'+b('选择一件小事','step=15;question()','primary')+'</div>')
+ frame(noScent()?'step=13;question()':'pref()','<i>A moment</i><h2 tabindex="-1">给自己留一点时间，会在什么时候？</h2>'+(noScent()?'<p>这次保留无香路线。'+(sensitive(journal)?'你曾提及敏感情况，选香前请先与专业人员确认。':'')+'</p>':'')+'<details><summary>补充感受与备注（选填，可多选）</summary>'+NOTE_CHIPS.map((x,i)=>'<button class="chip" aria-pressed="'+journal.chips.includes(i)+'" onclick="flip(journal.chips,'+i+');this.setAttribute(\'aria-pressed\',journal.chips.includes('+i+'));checkpoint(where)">'+x+'</button>').join('')+'<label>补充备注（选填）<textarea maxlength="240" placeholder="只写感受，请勿填写姓名和联系方式" oninput="journal.note=this.value;checkpoint(where)">'+esc(journal.note)+'</textarea></label><small>有备注或特殊情况时，气味搭配留给芳疗师确认。</small></details><p>选好时间后自动继续。</p>'+scenes.map((x,i)=>'<button class="chip scene" aria-pressed="'+(journal.scene===i)+'" onclick="journal.scene='+i+';document.querySelectorAll(\'.scene\').forEach((e,n)=>e.setAttribute(\'aria-pressed\',n==='+i+'));checkpoint(where);autoAdvance(toAction)">'+x+'</button>').join('')+'<div class="actions">'+b('选择一件小事','toAction()','primary')+'</div>')
 }
 function finish(){
  if(journal.auto)clearDraft()
