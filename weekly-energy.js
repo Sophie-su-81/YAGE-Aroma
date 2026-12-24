@@ -42,12 +42,12 @@ function eCheckpoint(){if(!ew?.auto||ew.trial)return;try{localStorage.setItem(E_
 function eClearDraft(){try{localStorage.removeItem(E_DRAFT)}catch{}}
 function eResume(){let r=eDraft();if(!r)return home();ew=r;ewBusy=false;if(r.stage==='fixed')return eQuestion(r.step);if(r.stage==='story')return eStory(r.step);if(r.stage==='rating')return eRating(r.step);eReview()}
 function ePrev(r){return ewShelf.find(x=>x.schema===r.schema&&editionFor(x.date).sunday<editionFor(r.date).sunday)||null}
-function eBaseline(){const b=previous();if(!b||!validQ(b.j?.q))return null;const R=compute(b.j.q);return {date:b.j.carry||b.date,id:validInitial(initialSaved)&&initialSaved.date===(b.j.carry||b.date)?initialSaved.id:null,scores:{primary:R.primary,primary_name:names[R.primary],secondary:R.secondary||'',secondary_name:names[R.secondary]||'',bars:Object.fromEntries(R.rows.concat([{d:'pinghe',p:R.ph},{d:'tebing',p:R.tb.pct}]).map(x=>[x.d,Math.round(x.p*100)])),tebing_flag:R.tb.flag},manual_review:R.tb.raw>0}}
+function eBaseline(){const b=previous();if(!b||!validQ(b.j?.q))return null;const R=compute(b.j.q);return {date:b.j.carry||b.date,id:validInitial(initialSaved)&&initialSaved.date===(b.j.carry||b.date)?initialSaved.id:null,scores:{primary:R.primary,primary_name:names[R.primary],secondary:R.secondary||'',secondary_name:names[R.secondary]||'',bars:Object.fromEntries(R.rows.concat([{d:'pinghe',p:R.ph},{d:'tebing',p:R.tb.pct}]).map(x=>[x.d,Math.round(x.p*100)])),tebing_flag:R.tb.flag},manual_review:R.tb.flag||R.primary==='tebing'||(validInitial(initialSaved)&&initialSaved.date===(b.j.carry||b.date)&&(initialSaved.catalog?.screening?.triage!=='T2'||initialSaved.catalog?.context?.pet))}}
 function eDue(){let b=eBaseline();if(!b)return false;let now=new Date(),at=new Date(b.date);return Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(at.getFullYear(),at.getMonth(),at.getDate()))/864e5)>=7}
 function weeklyEntry(){
  if(eDue())return eBegin(false)
  const baseline=eBaseline(),msg=baseline?'建议在 '+date(baseline.date,7)+' 开启第一份正式周刊。':'先完成并保存36题体质档案，七天后开启正式周刊。'
- ask('让一周的生活先发生',msg+' 也可以先体验一次，不会存入合订本。','提前体验周刊',()=>eBegin(true))
+ ask('让一周的生活先发生',msg+' 可以先体验一次，不会存入合订本。','提前体验周刊',()=>eBegin(true))
 }
 function eBegin(trial=false){
  if(!trial&&!eDue())return weeklyEntry()
@@ -190,14 +190,15 @@ function eReport(){
 function eCatalogSection(r){
  if(!r.baseline)return '<section><i>Constitution</i><h3>体质档案</h3><p>这次体验没有体质档案。后续正式周刊会沿用已保存的36题报告，不会每周重新判定体质。</p></section>'
  const urgent=r.stories.some(x=>x.source==='safety'||eSafetyText(x.text))
- return '<section><i>Constitution</i><h3>长期体质参考 · '+esc(r.baseline.scores.primary_name)+'</h3><small>体质档案日期 '+esc(date(r.baseline.date))+'，周刊不重新诊断体质。</small>'+(urgent||r.baseline.manual_review?'<p>有需要专业评估的信号，本期不自动给出用油方案。</p>':live?'<p>D1 资料按体质档案匹配，雷达与故事不自动推导精油用法。</p>'+b('匹配香材资料','eCatalog()','link')+'<div id="energyCatalogResult" role="status"></div>':'')+'</section>'
+ const profile=validInitial(initialSaved)&&initialSaved.id===r.baseline.id&&initialSaved.preferences_collected===true
+ return '<section><i>Constitution</i><h3>长期体质参考 · '+esc(r.baseline.scores.primary_name)+'</h3><small>体质档案日期 '+esc(date(r.baseline.date))+'，周刊不重新诊断体质。</small>'+(urgent||r.baseline.manual_review?'<p>本期不自动给出用油方案，可与芳疗师交流。</p>':live&&profile?'<p>沿用体质档案和香调偏好，周刊不重新判定体质。</p>'+b('匹配香材资料','eCatalog()','link')+'<div id="energyCatalogResult" role="status"></div>':'')+'</section>'
 }
 function eCatalog(){
- const r=ew;if(!live||!r?.baseline||r.baseline.manual_review||r.stories.some(x=>x.source==='safety'||eSafetyText(x.text)))return
- ask('匹配香材资料？','只发送体质摘要，以现有 D1 油库匹配，仅读取资料、不保存故事、不提供处方。','确认匹配',async()=>{
+ const r=ew;if(!live||!r?.baseline||r.baseline.manual_review||r.stories.some(x=>x.source==='safety'||eSafetyText(x.text))||!validInitial(initialSaved)||initialSaved.id!==r.baseline.id||!initialSaved.preferences_collected)return
+ ask('匹配香材资料？','发送已保存的体质摘要、香调与安全备注，仅读取资料，不发送周刊故事。','确认匹配',async()=>{
   const box=document.querySelector('#energyCatalogResult');if(!box)return;box.textContent='正在匹配…'
   try{
-   const res=await fetch('/api/oil-options',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:'2.0',scores:r.baseline.scores,manual_review:false,scent_pref:[],scent_dislike:[],note:''})});const d=await res.json();if(ew!==r)return;if(!res.ok||!d.ok)throw Error();if(showScreening(box,d))return
+   const res=await fetch('/api/oil-options',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify((()=>{const p=initialBundle(initialSaved);return {version:'2.0',report_kind:'constitution_baseline',preferences_collected:true,scores:p.scores,manual_review:p.manual_review,scent_pref:p.scent_pref,scent_dislike:p.scent_dislike,note:p.note}})())});const d=await res.json();if(ew!==r)return;if(!res.ok||!d.ok)throw Error();if(showScreening(box,d))return
    const items=Array.isArray(d.candidates)?d.candidates.filter(x=>typeof x.name==='string'&&typeof x.no==='string'&&Array.isArray(x.categories)&&x.categories.every(k=>SCENT_CATS.some(y=>y.k===k))):[]
    box.innerHTML=items.length?items.map(x=>'<p>'+esc(x.name)+' <small>油库 '+esc(x.no)+' · '+esc(toneText(x.categories))+'</small></p>').join('')+'<small>仅为资料匹配，须芳疗师确认。</small>':'没有找到适用资料，可与芳疗师交流。'
   }catch{if(ew===r)box.textContent='读取失败，可稍后再试。'}
