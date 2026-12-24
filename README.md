@@ -1,12 +1,12 @@
 # 身心周刊 · 雅歌 2.0 · 生产联调修正
 
-2026-12-24：原前端提交 a1e8117 已由 aromaai Worker 静态资产发布。生产候选版本 4a4f242a-91d7-4dc6-9448-8e8f468897b7，前一版本 c6e16998-1b29-4a44-bd0e-5bebf701a3ed，旧版基线 651ca980-acaf-429b-8327-d9f550332f15。域名仍为 aroma.dailylight.space/* → aromaai；DB → aroma，ASSETS 和三个 secret 绑定继承，不在仓库中保存凭证。
+2026-12-24：原前端提交 a1e8117 已由 aromaai Worker 静态资产发布。生产已验证版本 4a4f242a-91d7-4dc6-9448-8e8f468897b7（100% 流量），前一版本 c6e16998-1b29-4a44-bd0e-5bebf701a3ed，旧版基线 651ca980-acaf-429b-8327-d9f550332f15。域名仍为 aroma.dailylight.space/* → aromaai；DB → aroma，ASSETS 和三个 secret 绑定继承，不在仓库中保存凭证。
 
 - 生产资产清单：index.html、fonts.css、fonts/、booking.webp、og-card.jpg；legacy.html 由 `git show d6d2eae:index.html` 生成，部署为 /legacy。测试脚本、说明和 Worker 片段不公开为静态资产。
 - 使用 worker/report.js 替换旧 handleReport；新加 worker/ai-bridge.js 的 annotateWeeklyOils，并在 handlePrescribe 的 validateRx 后追加其错误。原候选油库、配方安全校验及模型调用逻辑保留。对新版 manual_review === true 在 T0 筛查后走 T1 人工确认，不自动组方。
 - API 根据 D1 候选油库的实际香调返回 scent_categories；前端校验所有类别和用户避开香调，只显示香材名，待芳疗师确认。未确认的油名或香调仍拒绝。保留旧版导入兼容。
 - 修正归档文案为周日至周六，与自然周算法一致。数据仍写入 events.bundle JSON，保留 oils 参考资料与数据库结构。
-- 验收：node test.mjs、node prod-test.mjs、node ai-bridge-test.mjs；线上实际生成每周记录、完整 36 题测评、重复同步、AI 定制；核对 D1 和 Worker 当前版本。回滚使用上述前一 Worker 版本及 rollback/2026-12-24-before-aroma-production-integration，保留 D1。
+- 验收：node test.mjs、node prod-test.mjs、node ai-bridge-test.mjs；线上实际生成每周记录、完整 36 题测评、重复同步、AI 定制；均通过；实际 AI 成功返回两份配置，前端只展示香材名，D1 去重通过。经授权清理 56 条旧内测记录及 4 条验收记录，events 剩 0，oils 保留 150。回滚使用上述前一 Worker 版本及 rollback/2026-12-24-before-aroma-production-integration，保留 D1。
 
 ---
 
