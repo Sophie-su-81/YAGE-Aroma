@@ -1,3 +1,13 @@
+# 身心周刊 · 雅歌 2.0
+
+2026-12-24 · aroma.dailylight.space · main，前一版 d6d2eae，Cloudflare aromaai 651ca980。回退时保留 D1 和本机存档。静态页发布源 index.html，线上 Worker 另行发布，不要将预览构建绑定为生产。
+
+每周日开刊，含元旦的星期为第一期。新版默认本机保存，用户确认后才可同步本期摘要，完整体质记录且无需人工确认时可选择 AI。信件、回顾和原始题目答案不发送。伙伴积分独立处理。旧版可经 /legacy 访问。页脚下调 2px，保留点击范围。
+ 
+aromaai 路由 aroma.dailylight.space/*，DB → aroma.events，报告 JSON 进入 bundle，新增 edition、week、period、focus、scene、recent、action、baseline_date、manual_review。短版 scores 可以为 null。worker/report.js 是替换原 handleReport 的片段，保留原路由、变量、密钥和 AI 服务。按 32 位十六进制 report_id 幂等，历史无编号请求继续接收。无需改表。执行 node test.mjs 和 node prod-test.mjs，后者使用模拟接口。回滚后检查 API 及已保存的旧报告。
+ 
+---
+
 # 雅歌芳疗 · 雅歌伙伴 V1.1
 
 2026-12-19 · [正式站](https://aroma.dailylight.space/) · 生产分支 `main`
