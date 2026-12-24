@@ -13,7 +13,7 @@ assert.deepEqual(eAxes(E_Q.map(q=>q.positive?4:0)),[100,100,100,100,100,100])
 assert.equal(eAxes([-1,0,...Array(10).fill(0)])[0],null)
 assert(!eDue());eBegin(true)
 for(let i=0;i<12;i++){assert.equal(ew.step,i);ePick(i%5);eNext()}
-assert.equal(ew.stories.length,3);assert.equal(ew.stage,'story');assert(node.innerHTML.includes('告诉雅歌'));assert(node.innerHTML.includes('跳过这题'));assert(!node.innerHTML.includes('请 AI 回应'));assert(!node.innerHTML.includes('不调用 AI'));assert.equal(new Set(ew.stories.map(x=>x.id)).size,3)
+assert.equal(ew.stories.length,3);assert.equal(ew.stage,'story');assert(node.innerHTML.includes('告诉雅歌'));assert(node.innerHTML.includes('跳过这题'));assert(!node.innerHTML.includes('请 AI 回应'));assert(!node.innerHTML.includes('不调用 AI'));assert(!node.innerHTML.includes('点击后，这段文字将用于生成回应'));privacy();assert(node.innerHTML.includes('智能生成服务'));assert(node.innerHTML.includes('请勿在故事中填写姓名、联系方式'));node.close();eStory(0);assert.equal(new Set(ew.stories.map(x=>x.id)).size,3)
 eStoryText('今天和朋友散步。');await eReply();assert(ew.stories[0].source==='ai');assert.equal(ew.stories[0].reply,'这个片刻值得你好好记下来。');assert(node.innerHTML.includes('雅歌：'));assert(!node.innerHTML.includes('AI · 回应'));eRate(8);eStoryNext()
 eStoryText('做了一点手作。');eLocalStory();eRate(7);eStoryNext()
 eSkipStory();assert.equal(ew.stage,'review');await eFinish(true);assert.equal(ew.stage,'report')
