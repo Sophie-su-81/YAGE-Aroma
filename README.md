@@ -3,7 +3,7 @@
 通用横图恢复已确认 V3 原件，方图按规范网址一次分配固定值；未经创始人确认的自制专图不作为链接卡片。保留正文、功能、数据库和 API。通用横图 https://home.dailylight.space/media/share-v3.jpg。
 - https://aroma.dailylight.space/ → https://aroma.dailylight.space/share-square-v3.png
 
-身心周刊方形专图 A 温润纸白于 2026-12-24 经创始人确认，直接使用 CIS V1.5 Noto Serif SC 500 字重和 L1 墨黑/温润纸白；预览站同一产品使用同版专图：https://preview.dailylight.space/share-square-v3.png。
+身心周刊方形专图最终确认：温润纸白 #F2EFE8、墨黑 #191919，中文「身心／周刊」错落排列，Noto Serif SC 500 正体；英文 Body Journal 水平居中，Source Sans 3 Medium Italic 500。2026-12-24 创始人确认 B 修改版，替代此前 A 候选。正式和预览使用同一产品专图，通用横图仍为 CIS V3。
 
 网页自带 OG 与 image_src 可供平台读取，不宣称微信真机显示验收。后续发版保持已确认分配，专题专图须预览确认。
 
