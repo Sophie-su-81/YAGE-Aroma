@@ -58,8 +58,9 @@ if(js.includes('function begin(mode)')){
    if(i===18){pause();node.onclick();resume();assert.equal(pos,i)}
    advance()
   }
-  assert(validQ(journal.q));assert.equal(step,0);assert(!sensitive(journal))
-  for(let i=0;i<14;i++){assert.equal(step,i);pick(i===13?safe:0);next();check()}
+  assert(validInitial(initialRecord));assert.equal(initialRecord.q.length,36);assert.equal(record,null);assert(node.innerHTML.includes('你的体质测评报告'));assert(!node.innerHTML.includes('生成本期周刊'))
+  saveInitial();node.onclick();home();begin(2);assert(validQ(journal.q));assert(!sensitive(journal))
+  for(let i=6;i<14;i++){assert.equal(step,i);pick(i===13?safe:0);next();check()}
   assert.equal(where,safe===2?'note':'pref')
   if(safe!==2){journal.avoid=['citrus'];note()}
   check();step=15;question();back();assert.equal(where,'note')

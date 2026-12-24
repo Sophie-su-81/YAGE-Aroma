@@ -9,8 +9,8 @@ const ctx={document:{head:node,querySelector:()=>node,createElement:()=>({})},wi
 runInNewContext(js,ctx)
 await runInNewContext(`(async()=>{
 const generate=(suspected,choice)=>{
- home();begin(0);journal.q=Array.from({length:36},(_,i)=>i===13?(suspected?1:2):i===20?2:0);step=0;question()
- for(let i=0;i<14;i++){pick(i===13?choice:0);next()}
+ home();initialSaved={v:1,kind:'constitution_baseline',q:Array.from({length:36},(_,i)=>i===13?(suspected?1:2):i===20?2:0),date:Date.now(),id:reportId()};begin(2)
+ for(let i=6;i<14;i++){pick(i===13?choice:0);next()}
  if(choice!==2){assert.equal(where,'pref');journal.likes=['woody'];journal.avoid=['citrus'];note()}
  step=15;question();journal.letter='SECRET_LETTER';pick(0);next()
 }
