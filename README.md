@@ -1,3 +1,12 @@
+## 2026-12-24 · CIS 1.5 §7.6 分享图整改
+
+通用横图恢复已确认 V3 原件，方图按规范网址一次分配固定值；未经创始人确认的自制专图不作为链接卡片。保留正文、功能、数据库和 API。通用横图 https://home.dailylight.space/media/share-v3.jpg。
+- https://aroma.dailylight.space/ → https://aroma.dailylight.space/share-square-v3.png
+
+身心周刊方形专图 A 温润纸白于 2026-12-24 经创始人确认，直接使用 CIS V1.5 Noto Serif SC 500 字重和 L1 墨黑/温润纸白；预览站同一产品使用同版专图：https://preview.dailylight.space/share-square-v3.png。
+
+网页自带 OG 与 image_src 可供平台读取，不宣称微信真机显示验收。后续发版保持已确认分配，专题专图须预览确认。
+
 ## 2026-12-24 · 方形分享图 V2
 
 以温润纸白、墨黑和四字刊名重新设计 600×600 小图，适合 32–96 像素缩略显示。方图为首选 Open Graph 图及 image_src；原横版 1200×630 继续作为第二张 OG 图及 Twitter Card。旧方图 URL 保留兼容并更新至 V2 图像。正文、功能、API、D1 不改。
