@@ -75,3 +75,24 @@ if(js.includes('function begin(mode)')){
  `,ctx)
  console.log('Full, quick, carried baseline, privacy, resume and fragrance checks passed')
 }
+
+if(js.includes('function writeShelf')){
+ const ctx={document:{querySelector:()=>node},window:{scrollTo(){}},localStorage:{getItem(){return this.v},setItem(k,v){this.v=v},removeItem(){delete this.v}},assert,node}
+ runInNewContext(js,ctx)
+ runInNewContext(`
+ assert.equal(issue(new Date(2027,0,1)),issue(new Date(2026,11,31)))
+ assert.notEqual(issue(new Date(2027,0,4)),issue(new Date(2027,0,3)))
+ start(false);while(step<15){pick(1);next()};pick(1);next()
+ const item={...record,date:+new Date(2026,11,21)}
+ for(const day of [21,23,28]){
+  record={...item,date:+new Date(2026,11,day)}
+  save();node.onclick()
+ }
+ assert.equal(shelf.length,2)
+ assert.equal(new Date(saved.date).getDate(),28)
+ contents();openIssue(1);assert(node.innerHTML.includes('过去七天'))
+ erase();node.onclick();assert.equal(shelf.length,1)
+ record={...item,weekly:false};report();assert(node.innerHTML.includes('最近两周'))
+ `,ctx)
+ console.log('Weekly numbering, replacement, archive and legacy period passed')
+}
