@@ -152,13 +152,13 @@ function exit(){ask('离开这次记录？','未保存的回答会被清除。',
 function choices(n){
  if(n<6)return [fields[n][3],'时好时坏',fields[n][4],'说不清']
  if(n<12)return [fields[n-6][5],'和平时差不多',fields[n-6][6],'说不清']
- if(n===13&&journal&&sensitive(journal))return ['先和芳疗师确认','我还有其他顾虑','这次保持无香']
+ if(n===13&&journal)return ['记录喜欢与避开的香调','有安全顾虑，仍记录偏好并请芳疗师确认','本期主动不选择香气']
  return [fields.map(f=>f[0]),['想选一种喜欢的气味','有需要确认的情况，先不选香','跳过，保持无香'],scents,fields[a[12]]?.slice(7)][n-12]
 }
 function question(){if(journal)checkpoint("question");
  const n=step,early=n<6,recent=n>=6&&n<12,f=fields[n%6],min=short?6:0
- const title=journal&&n===13&&sensitive(journal)?'这次先留一段无香的时间，好吗？':early?f[1]:recent?f[2]:['此刻，你最想照顾哪一方面？','想给这一周选一种气味吗？','哪种气味让你想多停留一会儿？','接下来七天，想试试哪件小事？'][n-12]
- const hint=early?'想想过去一年大多数日子。':recent?'回想过去七天，和平时相比。':['按你自己的感受选一项。','如有气味不适、过敏、孕哺、用药、同住婴幼儿或宠物等顾虑，或拿不准，请先不选香。','只记录喜好，不建议用油或剂量。',a[13]===1||journal&&sensitive(journal)?'这次先不选香。使用精油前，请与合适的专业人员确认。':'挑一件容易做到的事，哪天想起来就试试。'][n-12]
+ const title=early?f[1]:recent?f[2]:['此刻，你最想照顾哪一方面？','想给这一周选一种气味吗？','哪种气味让你想多停留一会儿？','接下来七天，想试试哪件小事？'][n-12]
+ const hint=early?'想想过去一年大多数日子。':recent?'回想过去七天，和平时相比。':['按你自己的感受选一项。',(journal&&sensitive(journal)?'你的体质答卷中有敏感相关回答。仍可记录喜欢和避开的香调；实际选材需要芳疗师一对一评估。':'如有气味不适、过敏、孕哺、用药、同住婴幼儿或宠物等顾虑，可选择记录偏好并请芳疗师确认。'),'只记录喜好，不建议用油或剂量。',journal&&(a[13]===1||sensitive(journal))?'香调偏好已与安全评估分开记录。使用精油前，请与专业人员确认。':!journal&&a[13]===1?'使用精油前，请与专业人员确认。':'挑一件容易做到的事，哪天想起来就试试。'][n-12]
  const k=n-min+1,total=(journal||a[13]>0&&n>13?15:16)-min
  paint(nav('back()',!!journal)+'<div class="panel"><progress aria-label="记录进度" value="'+(n===15?total:k)+'" max="'+total+'"></progress><article class="enter"><section><div class="row"><em>'+(early?'01　平时的你':recent?(short?'01　这一周':'02　这一周'):(short?'02　下一周':'03　下一周'))+'</em><small>'+(n<12?f[0]+'　'+(n%6+1)+' / 6':'选择 '+(n===15&&(journal||a[13]>0)?3:n-11))+'</small></div><h2 tabindex="-1">'+title+'</h2><p>'+hint+'</p></section>'+(journal&&n===15?'<label>写给七天后的自己（选填，选好下方小事后自动生成周刊）<textarea maxlength="220" oninput="journal.letter=this.value;checkpoint(where)">'+esc(journal.letter)+'</textarea></label>':'')+'<div class="options" role="group" aria-label="'+title+'">'+choices(n).map((x,j)=>'<button class="option" aria-pressed="'+(a[n]===j)+'" onclick="pick('+j+');autoAdvance(next)">'+x+'</button>').join('')+'</div>'+'<div class="row"><small>选后自动继续，可返回修改</small><button class="primary" id="next" onclick="next()" '+(a[n]==null?'disabled':'')+'>'+(n===15?'生成本期周刊':'下一步　→')+'</button></div></article></div>'+foot)
 }
@@ -178,7 +178,7 @@ function date(t,days=0){let d=new Date(t);d.setDate(d.getDate()+days);return d.t
 function report(){
  const r=record,period=r.weekly?'过去七天':'最近两周',f=fields[r.focus],value=i=>choices(i)[r.answers[i]]||'未记录'
  const table='<table><thead><tr><th>观察</th>'+(r.short?'':'<th>过去一年</th>')+'<th>'+period+'与平时比</th></tr></thead><tbody>'+fields.map((x,i)=>'<tr><td>'+x[0]+'</td>'+(r.short?'':'<td>'+value(i)+'</td>')+'<td>'+value(i+6)+'</td></tr>').join('')+'</tbody></table>'
- paint('<header class="wrap">'+b('← 回到首页',stored(r)?'home()':'exit()')+'<span>'+date(r.date)+'</span></header><article class="panel enter"><em>身心周刊</em>'+(r.weekly?imprint(r.date):'<small>早期记录 · 近两周</small>')+'<h2 tabindex="-1">这一周，留心自己的'+f[0]+'。</h2><p>'+(r.short?'':'过去一年，你选了「'+value(r.focus)+'」。')+period+'，和平时相比，你的回答是「'+value(r.focus+6)+'」。</p>'+baseline(r.j)+'<h3>'+period+'的变化</h3>'+table+fragrance(r.j)+'<section><i>Next week</i><h3>'+f[7+r.action]+'</h3><p>'+(r.j?(r.j.letter?'写给七天后的自己<br>'+esc(r.j.letter):'哪天想起来，就从那一天开始。'):r.scent===4?'这一周，给自己留一段无香的时间。':'记下了你喜欢的气味，'+scents[r.scent]+'。这只是偏好记录。')+'</p></section><section><h3>'+date(r.date,7)+'，再回来看看。</h3>'+(r.review?'<p>'+date(r.review.at)+' · '+done[r.review.did]+'。<br>当时的感受是「'+changes[r.review.feel]+'」。</p>':'<p>到时看看自己尝试了什么，感觉如何。也可以提前记一笔。</p>')+b(r.review?'更新回顾':'写一笔回顾','review()','link')+'</section><section><small>仅记录个人感受，不作医疗诊断或疗效评估。如不适持续、加重或影响日常生活，请及时就医。</small><div class="actions">'+(stored(r)?'<span role="status">已保存在此浏览器</span>'+b('删除这一期','erase()','link'):b('保存到本机','save()','primary')+(a[15]!=null?b('修改回答','question()','link'):''))+'</div><small>本机每周保留一期，按周日至周六归档。未保存的修改刷新后消失。</small></section>'+closing()+'</article>'+foot)
+ paint('<header class="wrap">'+b('← 回到首页',stored(r)?'home()':'exit()')+'<span>'+date(r.date)+'</span></header><article class="panel enter"><em>身心周刊</em>'+(r.weekly?imprint(r.date):'<small>早期记录 · 近两周</small>')+'<h2 tabindex="-1">这一周，留心自己的'+f[0]+'。</h2><p>'+(r.short?'':'过去一年，你选了「'+value(r.focus)+'」。')+period+'，和平时相比，你的回答是「'+value(r.focus+6)+'」。</p>'+baseline(r.j)+weeklyReading(r,period)+'<details><summary>查看'+period+'的原始对照记录</summary>'+table+'</details>'+fragrance(r.j)+'<section><i>Next week</i><h3>'+f[7+r.action]+'</h3><p>'+(r.j?(r.j.letter?'写给七天后的自己<br>'+esc(r.j.letter):'哪天想起来，就从那一天开始。'):r.scent===4?'本期未记录香调偏好。':'记下了你喜欢的气味，'+scents[r.scent]+'。这只是偏好记录。')+'</p></section><section><h3>'+date(r.date,7)+'，再回来看看。</h3>'+(r.review?'<p>'+date(r.review.at)+' · '+done[r.review.did]+'。<br>当时的感受是「'+changes[r.review.feel]+'」。</p>':'<p>到时看看自己尝试了什么，感觉如何。也可以提前记一笔。</p>')+b(r.review?'更新回顾':'写一笔回顾','review()','link')+'</section><section><small>仅记录个人感受，不作医疗诊断或疗效评估。如不适持续、加重或影响日常生活，请及时就医。</small><div class="actions">'+(stored(r)?'<span role="status">已保存在此浏览器</span>'+b('删除这一期','erase()','link'):b('保存到本机','save()','primary')+(a[15]!=null?b('修改回答','question()','link'):''))+'</div><small>本机每周保留一期，按周日至周六归档。未保存的修改刷新后消失。</small></section>'+closing()+'</article>'+foot)
 }
 function review(){
  modal.innerHTML='<form><h3 id="dialogTitle">今天的回顾</h3>'+[done,changes].map((items,i)=>'<fieldset style="border:0;padding:0;margin:16px 0"><legend>'+(i?'与记录那天相比，感觉如何？':'那件小事，试过了吗？')+'</legend>'+items.map((x,j)=>'<label style="display:block;padding:8px 0"><input type="radio" required name="r'+i+'" value="'+j+'"> '+x+'</label>').join('')+'</fieldset>').join('')+'<button class="primary">记下这次感受</button>　<button type="button" onclick="modal.close()">取消</button></form>'
@@ -379,7 +379,7 @@ function compute(answers){var state={answers};
 }
 
 /* ---------- 报告渲染 ---------- */
-const names={"qixu":"气虚质","xuexu":"血虚质","yinxu":"阴虚质","yangxu":"阳虚质","tanshi":"痰湿质","shire":"湿热质","qiyu":"气郁质","xueyu":"血瘀质","pinghe":"平和质","tebing":"特禀质"};const blends={"qixu":[["花梨木","甜马郁兰","柠檬香茅"],["甜马郁兰","花梨木","葡萄柚"]],"xuexu":[["当归","橙花","花梨木"],["橙花","真正薰衣草"]],"yinxu":[["真正薰衣草","苦橙叶","罗马洋甘菊"],["真正薰衣草","橙花"]],"yangxu":[["姜","黑胡椒","肉桂叶"],["甜橙","豆蔻","姜"]],"tanshi":[["广藿香","柠檬香桃木","姜"],["葡萄柚","甜橙","广藿香"]],"shire":[["茶树","杜松浆果","德国洋甘菊"],["柠檬","茶树","龙脑百里香"]],"qiyu":[["佛手柑","罗马洋甘菊","天竺葵"],["佛手柑","柠檬","真正薰衣草"]],"xueyu":[["永久花","川芎","姜黄"],["乳香","岩兰草","永久花"]],"pinghe":[["真正薰衣草","甜橙"],["甜橙","真正薰衣草"]]}
+const names={"qixu":"气虚质","xuexu":"血虚质","yinxu":"阴虚质","yangxu":"阳虚质","tanshi":"痰湿质","shire":"湿热质","qiyu":"气郁质","xueyu":"血瘀质","pinghe":"平和质","tebing":"特禀质"}
 const intros=[
  ['Body','身体也有自己的习惯','同样赶了几天工，有人先觉得没力气，有人晚上反而睡不踏实。你会先留意到什么？','中医用「体质」来理解一个人相对稳定的特点。雅歌把它当作观察自己的一个角度。'],
  ['Scent','一阵橘香，带你回到哪里？','也许是冬天的客厅，有人刚剥开一只橘子。也许这个味道太浓，你想去窗边透透气。','芳疗从这样的感受开始。喜欢、想避开，或是今天想留一段无香的时间，都值得记下来。'],
@@ -452,7 +452,7 @@ function advance(){
  if(m!==QUESTIONS[pos].m)chapter(m);else quiz(pos+1)
 }
 function sensitive(j){return validQ(j.q)&&compute(j.q).tb.raw>0}
-function noScent(){return a[13]!==0||sensitive(journal)}
+function noScent(){return journal?a[13]===2:a[13]!==0}
 function pref(){
  checkpoint('pref')
  frame('step=13;question()','<i>Scent</i><h2 tabindex="-1">哪些气味，让你想多停留一会儿？</h2><p>选一项后自动继续。想标记多种香调，可以先勾选多选。</p><label><input type="checkbox" id="many" onchange="cancelAdvance()"> 多选香调，选好后点下一步</label>'+SCENT_CATS.map(({name,desc,k},i)=>'<div class="row family"><div>'+name+'<small>'+desc+'</small></div><div>'+['likes','avoid'].map((s,t)=>'<button class="chip" aria-pressed="'+journal[s].includes(k)+'" onclick="toggleTone('+i+','+t+',this)">'+(t?'避开':'喜欢')+'</button>').join('')+'</div></div>').join('')+'<div class="actions">'+b('下一步　→','note()','primary')+b('清空并跳过','journal.likes=[];journal.avoid=[];note()','link')+'</div>')
@@ -467,7 +467,7 @@ function toggleTone(i,t,el){
 function toAction(){step=15;question()}
 function note(){
  checkpoint('note')
- frame(noScent()?'step=13;question()':'pref()','<i>A moment</i><h2 tabindex="-1">给自己留一点时间，会在什么时候？</h2>'+(noScent()?'<p>这次保留无香路线。'+(sensitive(journal)?'你曾提及敏感情况，选香前请先与专业人员确认。':'')+'</p>':'')+'<details><summary>补充感受与备注（选填，可多选）</summary>'+NOTE_CHIPS.map((x,i)=>'<button class="chip" aria-pressed="'+journal.chips.includes(i)+'" onclick="flip(journal.chips,'+i+');this.setAttribute(\'aria-pressed\',journal.chips.includes('+i+'));checkpoint(where)">'+x+'</button>').join('')+'<label>补充备注（选填）<textarea maxlength="240" placeholder="只写感受，请勿填写姓名和联系方式" oninput="journal.note=this.value;checkpoint(where)">'+esc(journal.note)+'</textarea></label><small>有备注或特殊情况时，气味搭配留给芳疗师确认。</small></details><p>选好时间后自动继续。</p>'+scenes.map((x,i)=>'<button class="chip scene" aria-pressed="'+(journal.scene===i)+'" onclick="journal.scene='+i+';document.querySelectorAll(\'.scene\').forEach((e,n)=>e.setAttribute(\'aria-pressed\',n==='+i+'));checkpoint(where);autoAdvance(toAction)">'+x+'</button>').join('')+'<div class="actions">'+b('选择一件小事','toAction()','primary')+'</div>')
+ frame(noScent()?'step=13;question()':'pref()','<i>A moment</i><h2 tabindex="-1">给自己留一点时间，会在什么时候？</h2>'+(noScent()?'<p>本期你主动选择不记录香调。</p>':'')+((sensitive(journal)||a[13]===1)?'<p>香气偏好与实际使用分开记录，后者由芳疗师进一步确认。</p>':'')+'<details><summary>补充感受与备注（选填，可多选）</summary>'+NOTE_CHIPS.map((x,i)=>'<button class="chip" aria-pressed="'+journal.chips.includes(i)+'" onclick="flip(journal.chips,'+i+');this.setAttribute(\'aria-pressed\',journal.chips.includes('+i+'));checkpoint(where)">'+x+'</button>').join('')+'<label>补充备注（选填）<textarea maxlength="240" placeholder="只写感受，请勿填写姓名和联系方式" oninput="journal.note=this.value;checkpoint(where)">'+esc(journal.note)+'</textarea></label><small>有备注或特殊情况时，气味搭配留给芳疗师确认。</small></details><p>选好时间后自动继续。</p>'+scenes.map((x,i)=>'<button class="chip scene" aria-pressed="'+(journal.scene===i)+'" onclick="journal.scene='+i+';document.querySelectorAll(\'.scene\').forEach((e,n)=>e.setAttribute(\'aria-pressed\',n==='+i+'));checkpoint(where);autoAdvance(toAction)">'+x+'</button>').join('')+'<div class="actions">'+b('选择一件小事','toAction()','primary')+'</div>')
 }
 function reportId(){
  if(!globalThis.crypto?.getRandomValues)return ''
@@ -476,7 +476,7 @@ function reportId(){
 function finish(){
  if(journal.auto)clearDraft()
  journal.auto=false
- record.j={...journal,quiet:noScent(),id:reportId()}
+ record.j={...journal,quiet:noScent(),scent_choice:a[13],review_requested:a[13]===1,id:reportId()}
  if(record.j.quiet){record.j.likes=[];record.j.avoid=[]}
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return report()
  let k=0
@@ -491,17 +491,108 @@ function finish(){
 const families=['葡萄柚 甜橙 佛手柑 柠檬','橙花 真正薰衣草 罗马洋甘菊 天竺葵 永久花 德国洋甘菊','苦橙叶 茶树 甜马郁兰 柠檬香茅 龙脑百里香','花梨木 杜松浆果 柠檬香桃木','姜 姜黄 黑胡椒 肉桂叶 豆蔻','乳香 岩兰草 当归 广藿香 川芎']
 const tone=x=>SCENT_CATS[families.findIndex(s=>s.split(' ').includes(x))]?.k
 const toneText=keys=>SCENT_CATS.filter(c=>keys.includes(c.k)).map(c=>c.name).join('、')||'未指定'
-const needsReview=j=>j.quiet||sensitive(j)||j.note.trim()||j.chips.some(i=>i>=4)
+const safetyReview=j=>!!(j.review_requested||sensitive(j)||j.note.trim()||j.chips.some(i=>i>=4))
+const needsReview=j=>!!(j.quiet||safetyReview(j))
+const canMatch=j=>validQ(j.q)&&!needsReview(j)
+const PROFESSIONAL = {
+  qixu:   { name:'气虚质', poem:'最近也许更容易觉得累。别担心，或许只是需要多一点休息。',
+            desc:'这种倾向可能伴随容易疲乏、说话气短、稍动就出汗或感冒恢复较慢等感受。能量账户长期只出不进，身体在请你「省着用，并补一点」。',
+            slogan:'益气补身' },
+  xuexu:  { name:'血虚质', poem:'你把灯芯好像调暗了一些。先慢下来，也没有关系。',
+            desc:'这种倾向可能伴随面色或唇甲偏淡、易头晕眼花、健忘多梦，以及眼睛或毛发偏干等感受。身体正用得节俭，需要慢慢把它养回来。',
+            slogan:'养血活血' },
+  yinxu:  { name:'阴虚质', poem:'身体的小炉火烧得有点旺，锅里的水却少了。',
+            desc:'这种倾向可能伴随口干、手足心发热、夜间出汗、睡眠浅或心烦。内在的消耗大于补充——适合「补水降火」式的照顾。',
+            slogan:'滋阴补肾' },
+  yangxu: { name:'阳虚质', poem:'最近的你，身体里住进了一个小小的冬天。',
+            desc:'这种倾向可能伴随怕冷、手脚偏凉、喜欢温热饮食或精神不足。身体的「火炉」火力不足——温热的食物与泡脚，可以给炉子添柴。',
+            slogan:'温经散寒' },
+  tanshi: { name:'痰湿质', poem:'身体像下了一场停不下来的梅雨。',
+            desc:'这种倾向可能伴随身体发沉、头部昏沉、口中发黏或容易困倦。照顾自己不必着急，代谢的「搬运工」有点忙不过来——宜排湿、少甜腻、多出汗。',
+            slogan:'祛痰化湿' },
+  shire:  { name:'湿热质', poem:'最近身体有点闷热潮湿，像雨后没开的窗。',
+            desc:'这种倾向可能伴随皮肤偏油、容易长痘、口苦或身体困倦。湿热最怕「又热又腻」的生活——清爽饮食加温和清利，是它的方向。',
+            slogan:'祛湿清热' },
+  qiyu:   { name:'气郁质', poem:'有一口气，堵在胸口，还没叹出来。',
+            desc:'这种倾向可能伴随情绪低落、紧张、爱叹气或睡眠受心情影响。若愿意，可以找信任的人聊聊——疏解、倾诉、流动，都是给它开路。',
+            slogan:'疏肝行气' },
+  xueyu:  { name:'血瘀质', poem:'身体的河流里偶尔堵住了几朵云，让情绪和气血都慢了半拍。',
+            desc:'这种倾向可能伴随固定部位不适、唇色或舌色偏暗等表现。像流速放缓的河——温通、保暖、活动，可以让水重新流动。但若疼痛持续、明显或反复出现，请及时就医。',
+            slogan:'化瘀散结' },
+  pinghe: { name:'平和质', poem:'像一间开窗通风、物品归位的屋子。',
+            desc:'睡得香、胃口好、情绪有弹性、精力也够用。这是最省心的体质——请继续保持现在的节奏，别把好习惯弄丢了。',
+            slogan:'不偏不倚' },
+  tebing: { name:'特禀质', poem:'对气味和接触的东西，多一份留意，也是一种照顾。',
+            desc:'你的回答提示可能存在敏感或过敏倾向，但不能作为过敏诊断。暂不建议直接使用通用配方；请先由芳疗师进行一对一评估，有过敏问题时也请咨询医生。',
+            slogan:'敏感人群 · 一对一' }
+};
+const ORIGINAL_CARE = {
+  qixu:  ['试着给早餐留一点时间。<b>一顿自己吃得舒服的早餐</b>，可以是照顾自己的开始。',
+          '散步 20 分钟，微微见汗就停。气虚最忌「猛练」，要的是「常动」。',
+          '如果觉得舒服，可以试试慢慢呼吸：吸气 4 拍、呼气 6 拍，做 3 组；感到不适时停下来，恢复自然呼吸。'],
+  xuexu: ['晚餐添一点「红」：红枣、桂圆、瘦肉汤轮流来，慢慢把「红」养回来。',
+          '为休息留一点空间：试着规律入睡，午间也可以小憩一会儿。<b>适合自己的睡眠节奏很重要。</b>',
+          '久视伤血——每用眼 45 分钟，看 5 分钟窗外的绿。'],
+  yinxu: ['试着给夜晚留一点安静的时间，慢慢找到<b>适合自己的睡眠节奏</b>。熬夜可是阴虚的头号供应商。',
+          '咖啡浓茶挪到上午；下午之后换温水、银耳汤或酸梅汤。',
+          '可以选择自己觉得舒适的活动，比如散步或拉伸；留意身体感受，及时休息、补充水分。'],
+  yangxu:['少碰冰的：冰饮换温水或姜枣茶；水果放至常温再吃。',
+          '泡脚就是给炉子添柴：40℃ 热水泡 15 分钟，泡到微微发热即止。',
+          '上午晒背 15 分钟——让太阳替你把炉火调大一点。'],
+  tanshi:['甜腻生冷是湿的原料：奶茶、蛋糕、油炸，最近先各减一半。',
+          '试着每周安排几次喜欢的活动：快走、慢跑或八段锦都可以。<b>以身体舒适为先，适当微微出汗。</b>',
+          '早餐别吃太甜；薏米、山药、冬瓜这类清淡食材多做主角。'],
+  shire: ['辣的、油的、酒的，最近先按下暂停键——湿热最怕重口味。',
+          '汗出透、水喝够：运动到微微出汗，白天少量多次喝水。',
+          '睡前别刷手机到深夜——湿热和熬夜是老搭档，把它们拆开。'],
+  qiyu:  ['如果愿意，找一个信任的人聊聊近况。<b>气郁是被说出来散掉的，有人听见真的很好。</b>',
+          '动起来：快走、瑜伽、拉伸都行，气滞最怕静坐不动。',
+          '玫瑰花、陈皮泡水，替代一部分咖啡，给情绪一个温柔出口。'],
+  xueyu: ['保暖是最好的活血：护住腰腹、脚踝与脚，别让「河」结了冰。',
+          '久坐 1 小时就起身活动 5 分钟，帮血重新跑起来。',
+          '每周 2–3 次让身体温热起来：快走、慢跑、跳舞都算数。'],
+  pinghe:['如果现在的作息让你觉得舒服，可以继续保持；需要调整的时候，也允许自己慢慢来。',
+          '四季跟着太阳走：当季蔬果、规律三餐，别为流行饮食法折腾自己。',
+          '偶尔记录身体的小信号：这份说明书，值得每季重测一次。'],
+  tebing:['留意并记录你的过敏原清单——知道雷区在哪，是敏感身体最好的导航。',
+          '新换洗护、精油、护肤品时，先在手臂内侧试 24 小时再大面积使用。',
+          '换季时可以多留意自己的感受，尽量避开已知的过敏原。']
+};
+
+
+const CARE_PICK={qixu:[0,2],xuexu:[1],yinxu:[0,2],yangxu:[0],tanshi:[1],shire:[2],qiyu:[0],xueyu:[1],pinghe:[0,1],tebing:[0,2]}
+function profileCopy(key){
+ const d=PROFESSIONAL[key]
+ if(!d)return ''
+ // Use the original tendency description up to its first sentence; do not revive treatment instructions.
+ let description=d.desc.split('。')[0]+'。'
+ if(key==='tebing')description=d.desc
+ if(key==='pinghe')description='这一倾向通常与睡眠、消化、情绪和精力等感受相对平稳有关。请以自己实际的感受为准。'
+ return '<p><em>'+esc(d.poem)+'</em></p><p>'+esc(description)+'</p>'
+}
+function careCopy(key){
+ return (CARE_PICK[key]||[]).map(i=>'<p>'+ORIGINAL_CARE[key][i]+'</p>').join('')
+}
+function weeklyReading(r,period){
+ const worse=fields.filter((x,i)=>r.answers[i+6]===2).map(x=>x[0])
+ const better=fields.filter((x,i)=>r.answers[i+6]===0).map(x=>x[0])
+ const unknown=fields.filter((x,i)=>r.answers[i+6]===3).map(x=>x[0])
+ let p=worse.length?'与平时相比，'+worse.join('、')+'是这段时间你记录下较不舒服的方面。':'本期没有选择比平时更不舒服的维度。'
+ if(better.length)p+=' 同时，'+better.join('、')+'的感受有所好转。'
+ if(unknown.length)p+=' '+unknown.join('、')+'暂时说不清，也可以继续观察。'
+ return '<section><span class="kicker">本期观察</span><h3>'+period+'，身体在告诉你什么？</h3><p>'+p+'</p><p>你选择关注「'+fields[r.focus][0]+'」。长期体质倾向与这一周的变化是两份不同的记录，不能由一次波动推断新的体质或疾病。</p></section>'
+}
+
 function baseline(j){
- if(!validQ(j?.q))return ''
+ if(!validQ(j?.q))return '<section><span class="kicker">体质档案</span><p>本期只记录近况，尚无完整的体质答卷可供解读。</p>'+b('完成完整体质测评','begin(0)','link')+'</section>'
  const r=compute(j.q),rows=r.rows.concat([{d:'pinghe',p:r.ph},{d:'tebing',p:r.tb.pct}])
  const related=QUESTIONS.map((q,i)=>{let v=j.q[i],w=q.opts?q.opts[v].w:q.w;return {i,n:(w[r.primary]||0)*(q.opts?1:q.rev?4-v:v)}}).filter(x=>x.n>0).sort((x,y)=>y.n-x.n).slice(0,3)
  const line=i=>'<p><small>第 '+(i+1)+' 题　'+QUESTIONS[i].text+'</small>'+opt(i)[j.q[i]]+'</p>'
- return '<section><span class="kicker">体质档案</span><h3>体质倾向　'+names[r.primary]+'</h3>'+(j.carry?'<p>沿用 '+date(j.carry)+' 的答卷，本次未重新计分。</p>':'')+(r.secondary?'<p>同时留意到'+names[r.secondary]+'的倾向。</p>':'')+'<small>按雅歌 36 题体验版整理。条形表示各维度得分占该维度满分的比例，仅供自我观察，不代表患病概率。</small>'+rows.map(x=>'<div class="bar"><span>'+names[x.d]+'</span><progress aria-label="'+names[x.d]+'" max="1" value="'+x.p+'"></progress><span>'+Math.round(x.p*100)+'%</span></div>').join('')+'<details><summary>哪些回答影响了主要倾向？</summary>'+related.map(x=>line(x.i)).join('')+'<small>每道题的权重不同，部分题目反向计分。以上列出贡献较高的回答。</small></details><details><summary>那段日子的作息、心情与关系</summary>'+[14,15,22,23,30,35].map(line).join('')+'</details></section>'
+ return '<section><span class="kicker">体质档案 · 专业解读</span><h3>主要体质倾向　'+names[r.primary]+'</h3>'+profileCopy(r.primary)+(j.carry?'<small>沿用 '+date(j.carry)+' 的答卷，本次未重新计分。</small>':'')+(r.secondary?'<h3>兼有倾向　'+names[r.secondary]+'</h3>'+profileCopy(r.secondary):'')+(sensitive(j)&&r.primary!=='tebing'?'<p>答卷也记录了敏感相关信号，香材选用前请先与芳疗师评估。这不等于过敏诊断。</p>':'')+'<h3>平时怎样照顾自己</h3>'+careCopy(r.primary)+'<small>源自雅歌原有体质解读与生活建议，按 36 题体验版整理，仅供自我观察，不作医学诊断或治疗依据。血虚质为雅歌原体验版的额外观察项。若不适持续、加重或影响日常生活，请及时就医。</small>'+rows.map(x=>'<div class="bar"><span>'+names[x.d]+'</span><progress aria-label="'+names[x.d]+'" max="1" value="'+x.p+'"></progress><span>'+Math.round(x.p*100)+'%</span></div>').join('')+'<small>条形表示各维度得分占其满分的比例，不代表患病概率。</small>'+(related.length?'<details><summary>查看主要倾向的答题依据</summary>'+related.map(x=>line(x.i)).join('')+'<small>每道题的权重不同，部分题目反向计分。</small></details>':'')+'<details><summary>原始答题记录</summary>'+[14,15,22,23,30,35].map(line).join('')+'</details></section>'
 }
 function bundle(){
  const j=record.j,r=validQ(j.q)?compute(j.q):null
- return {app:'yage-assessment',version:'2.0',date:new Date(record.date).toISOString(),scores:r?{primary:r.primary,primary_name:names[r.primary],secondary:r.secondary||'',secondary_name:names[r.secondary]||'',bars:Object.fromEntries(r.rows.map(x=>[x.d,Math.round(x.p*100)])),tebing_flag:r.tb.flag}:null,edition:record.weekly?issue(record.date):null,week:record.weekly?spanOf(record.date):null,period:record.weekly?7:14,action:fields[record.focus][7+record.action],baseline_date:j.carry?date(j.carry):null,scent_pref:j.likes,scent_dislike:j.avoid,note:[...j.chips.map(i=>NOTE_CHIPS[i]),j.note].filter(Boolean).join('，'),scene:scenes[j.scene],focus:fields[record.focus][0],recent:fields.map((f,i)=>f[0]+' · '+choices(i+6)[record.answers[i+6]]),manual_review:!!needsReview(j)}
+ return {app:'yage-assessment',version:'2.0',date:new Date(record.date).toISOString(),scores:r?{primary:r.primary,primary_name:names[r.primary],secondary:r.secondary||'',secondary_name:names[r.secondary]||'',bars:Object.fromEntries(r.rows.concat([{d:'pinghe',p:r.ph},{d:'tebing',p:r.tb.pct}]).map(x=>[x.d,Math.round(x.p*100)])),tebing_flag:r.tb.flag}:null,edition:record.weekly?issue(record.date):null,week:record.weekly?spanOf(record.date):null,period:record.weekly?7:14,action:fields[record.focus][7+record.action],baseline_date:j.carry?date(j.carry):null,scent_pref:j.likes,scent_dislike:j.avoid,note:[...j.chips.map(i=>NOTE_CHIPS[i]),j.note].filter(Boolean).join('，'),scene:scenes[j.scene],focus:fields[record.focus][0],recent:fields.map((f,i)=>f[0]+' · '+choices(i+6)[record.answers[i+6]]),manual_review:!!needsReview(j),scent_choice:typeof j.scent_choice==='number'?j.scent_choice:null,review_requested:!!j.review_requested}
 }
 const live=window.location?.hostname==='aroma.dailylight.space'
 if(live){
@@ -512,35 +603,60 @@ if(live){
 }
 function fragrance(j){
  if(!j)return ''
- let text='<section><span class="kicker">香气手记</span><h3>'+scenes[j.scene]+'，'+(j.quiet?'留一段无香的时间':'你记下的气味')+'</h3>'
- if(!j.quiet)text+='<p>喜欢　'+toneText(j.likes)+'<br>避开　'+toneText(j.avoid)+'</p>'
+ let text='<section><span class="kicker">香气手记</span><h3>'+scenes[j.scene]+' · 气味偏好</h3>'
+ if(j.quiet)text+='<p>'+(j.scent_choice===2?'你主动选择本期暂不记录香调。':'本期未记录香调偏好。')+'</p>'
+ else text+='<p>喜欢　'+toneText(j.likes)+'<br>避开　'+toneText(j.avoid)+'</p>'
  if(j.chips.length||j.note)text+='<p>'+esc(bundle().note)+'</p>'
- if(needsReview(j))text+='<p>这次先放下精油，听一听周围的声音。想了解适合自己的香气时，可以带着这份记录和芳疗师聊聊。</p>'
- else if(validQ(j.q)){
- const pair=blends[compute(j.q).primary]
- text+='<h3>两份调香构想</h3><small>从雅歌原有体质配方中选取香材，按你喜欢的香调优先排列。仅供与芳疗师讨论，实际选材、用量及用法需另行确认。</small>'+pair.map((list,i)=>{
- const oils=list.filter(x=>!j.avoid.includes(tone(x))).sort((x,y)=>Number(j.likes.includes(tone(y)))-Number(j.likes.includes(tone(x))))
- return '<p><em>'+(i?'空间香气':'按摩油香气')+'</em><br>'+(oils.length?oils.join(' · ')+'<small>'+toneText(oils.map(tone))+(oils.length<list.length?'　已去掉你想避开的香调':'')+'</small>':'这一组与你避开的气味重合，暂时留空。')+'</p>'
- }).join('')
- }else text+='<small>本期记下了你的气味偏好。完成体质问卷后，可进一步了解调香构想。</small>'
- return text+'<details><summary>与芳疗师沟通 · 查看诉求包</summary><small>下方含个人回答摘要和备注，不含写给自己的信。复制后请谨慎选择接收人。</small><textarea readonly id="packet">'+esc(JSON.stringify(bundle(),null,2))+'</textarea>'+b('复制诉求包','copyText(document.querySelector(\'#packet\').value)')+(validQ(j.q)&&!needsReview(j)?'<label>粘贴定制回复（JSON）<textarea id="reply" maxlength="20000"></textarea></label>'+b('查看定制方案','readReply()','link'):'')+'</details>'+(live?b('同步报告','sendCloud(false)','link')+(validQ(j.q)&&!needsReview(j)?'　'+b('AI 定制','sendCloud(true)','link'):''):'<small>预览版仅在本页整理，未启用云端同步和自动调香。</small>')+'<div role="status" id="result"></div></section>'
+ if(safetyReview(j))text+='<h3>一对一 · T1 人工评估</h3><p>你的记录中有需要进一步了解的情况。我们保留你选择的香气偏好，但不自动提供通用配方。请由芳疗师先进行一对一评估，有过敏等健康问题时也请咨询医生。</p>'+b('预约雅歌一对一评估','booking()','primary')
+ else if(j.quiet)text+='<p>本期不生成香材方案；你的体质解读与生活记录仍完整保留。</p>'
+ else if(validQ(j.q))text+='<h3>雅歌结构化香材资料</h3><p>基于你的长期体质、本期关注、香调偏好与安全筛查，从现有结构化油库匹配资料。不是通用配方；实际用法、用量和安全性须由芳疗师确认。</p>'+(live?b('匹配香材资料','matchCatalog()','primary')+' <small>仅匹配，不保存本期报告。</small><div id="catalogResult" role="status"></div>':'<small>预览站仅展示本地体质解读。正式站连接香材资料库与 AI 定制。</small>')
+ else text+='<small>本期记下了你的气味偏好。完成体质问卷后，可进一步匹配香材资料。</small>'
+ return text+'<details><summary>与芳疗师沟通 · 查看诉求包</summary><small>下方含个人回答摘要和备注，不含写给自己的信。复制后请谨慎选择接收人。</small><textarea readonly id="packet">'+esc(JSON.stringify(bundle(),null,2))+'</textarea>'+b('复制诉求包','copyText(document.querySelector(\'#packet\').value)')+(canMatch(j)?'<label>粘贴定制回复（JSON）<textarea id="reply" maxlength="20000"></textarea></label>'+b('查看定制方案','readReply()','link'):'')+'</details>'+(live?b('同步报告','sendCloud(false)','link')+(canMatch(j)?'　'+b('生成 AI 定制构想','sendCloud(true)','link'):''):'<small>预览版未启用云端同步和自动调香。</small>')+'<div role="status" id="result"></div></section>'
+}
+function showScreening(box,data){
+ const t=data.screening?.triage
+ if(t==='T0'){box.innerHTML='<p>记录中有需要优先就医的关注信号，暂不提供香材方案。请及时寻求医疗专业人员帮助。</p>';return true}
+ if(t==='T1'){box.innerHTML='<p>本次需芳疗师人工评估，暂不自动生成方案。</p>'+b('预约一对一评估','booking()','link');return true}
+ return false
+}
+function matchCatalog(){
+ if(!live||!record?.j||!canMatch(record.j))return
+ const r=record,body=bundle()
+ // The read-only matching endpoint receives only necessary screening and preference fields.
+ const input={version:body.version,scores:body.scores,manual_review:body.manual_review,scent_pref:body.scent_pref,scent_dislike:body.scent_dislike,note:body.note}
+ ask('在雅歌香材资料库中查找？','将发送体质摘要、香调偏好及安全备注，服务端仅用于本次匹配，不保存报告，也不生成用油处方。','确认匹配',async()=>{
+  const box=document.querySelector('#catalogResult');box.textContent='正在匹配香材资料…'
+  try{
+   const res=await fetch('/api/oil-options',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input),signal:globalThis.AbortSignal?.timeout?.(15000)})
+   const data=await res.json();if(record!==r)return;if(!res.ok||!data.ok)throw Error()
+   if(showScreening(box,data))return
+   if(!Array.isArray(data.candidates)||!data.candidates.length){box.textContent='没有找到符合当前条件的香材资料，可与芳疗师进一步沟通。';return}
+   const rows=data.candidates.filter(o=>typeof o.name==='string'&&typeof o.no==='string'&&Array.isArray(o.categories)&&o.categories.length&&o.categories.every(k=>SCENT_CATS.some(c=>c.k===k)&&!r.j.avoid.includes(k)))
+   if(!rows.length)throw Error()
+   box.innerHTML='<h3>'+esc(data.basis==='scent_only'?'按香调偏好匹配的资料':'按体质及香调匹配的资料')+'</h3>'+rows.map(o=>'<p><em>'+esc(o.name)+'</em><br><small>'+esc(toneText(o.categories))+' · 雅歌油库 '+esc(o.no)+(o.chapter?' · '+esc(o.chapter):'')+'</small></p>').join('')+'<small>以上为匹配到的香材资料条目，不是处方或使用建议。请由芳疗师确认。</small>'
+  }catch{if(record===r)box.textContent='暂未能读取香材资料，请稍后重试。'}
+ })
 }
 function readReply(data){
  const box=document.querySelector('#result')
  try{
  let r=data||JSON.parse(document.querySelector('#reply').value)
+ if(data&&showScreening(box,r))return
  if(r.screening?.triage!=='T2'||r.fallback||needsReview(record.j)||!r.prescriptions?.length)throw Error()
- box.textContent=r.prescriptions.map(p=>{
+ const groups=r.prescriptions.map(p=>{
  if(!p.oils?.length||p.oils.some(o=>{
  const cats=Array.isArray(o.scent_categories)?o.scent_categories:[tone(o.name)]
  return typeof o.name!=='string'||!o.name.trim()||!cats.length||cats.some(k=>!SCENT_CATS.some(c=>c.k===k)||record.j.avoid.includes(k))
  }))throw Error()
- return p.oils.map(o=>o.name).join(' · ')
- }).join(' ／ ')+'。仅展示香材，待芳疗师确认。'
+ const names=p.oils.map(o=>esc(o.name)+(data&&o.catalog_no?' <small>油库 '+esc(o.catalog_no)+'</small>':'')).join(' · ')
+ return '<p><em>'+(p.id==='topical'?'个人调香构想':p.id==='diffuse'?'空间香气构想':'香气构想')+'</em><br>'+names+'</p>'
+ })
+ box.innerHTML='<h3>两份定制香气构想</h3>'+groups.join('')+'<small>仅展示香材，待芳疗师确认。实际选材、用量及用法不在本页提供。</small>'
  }catch{box.textContent='无法确认这份回复的格式或适用性，请交由芳疗师核对。'}
 }
+
 function sendCloud(ai){
- if(!live||!record?.j||ai&&(!validQ(record.j.q)||needsReview(record.j)))return
+ if(!live||!record?.j||ai&&!canMatch(record.j))return
  const r=record
  const id=String(r.j.id||'').replaceAll('-','').toLowerCase()
  if(!/^[a-f0-9]{32}$/.test(id))return ask('无法确认报告编号','请使用新版浏览器重新记录。')

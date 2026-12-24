@@ -47,7 +47,7 @@ if(js.includes('function begin(mode)')){
   for(const hit of node.innerHTML.matchAll(/(?:onclick|oninput)="([^"]+)"/g))new Function(hit[1])
  }
  assert.equal(QUESTIONS.length,36)
- for(const x of Object.values(blends).flat(2))assert(tone(x))
+ assert.equal(Object.keys(PROFESSIONAL).length,10);for(const k of Object.keys(names))assert(profileCopy(k).includes(PROFESSIONAL[k].poem))
  for(let safe=0;safe<3;safe++){
   home();begin(0);for(let i=0;i<4;i++){intro(i);check()}
   chapter(0);quiz(0)
@@ -60,15 +60,15 @@ if(js.includes('function begin(mode)')){
   }
   assert(validQ(journal.q));assert.equal(step,0);assert(!sensitive(journal))
   for(let i=0;i<14;i++){assert.equal(step,i);pick(i===13?safe:0);next();check()}
-  assert.equal(where,safe?'note':'pref')
-  if(!safe){journal.avoid=['citrus'];note()}
+  assert.equal(where,safe===2?'note':'pref')
+  if(safe!==2){journal.avoid=['citrus'];note()}
   check();step=15;question();back();assert.equal(where,'note')
   step=15;question();pick(1);journal.letter='<img src=x>';next();check()
   assert(!node.innerHTML.includes('<img src=x>'));assert(!JSON.stringify(bundle()).includes('src=x'))
-  assert.equal(node.innerHTML.includes('两份调香构想'),!safe)
+  assert.equal(node.innerHTML.includes('雅歌结构化香材资料'),safe===0);assert.equal(node.innerHTML.includes('一对一 · T1 人工评估'),safe===1);assert(node.innerHTML.includes('专业解读'));assert.equal(record.j.quiet,safe===2);assert.equal(record.j.review_requested,safe===1);if(safe===1)assert(record.j.avoid.includes('citrus'))
   assert(node.innerHTML.includes('制作分享卡'));assert(!draft());save();node.onclick()
   home();begin(2);assert(validQ(journal.q));assert(journal.carry)
-  journal.q[13]=0;assert(noScent());home();begin(1)
+  journal.q[13]=0;assert(sensitive(journal));assert(!noScent());home();begin(1)
   for(let i=6;i<=13;i++){pick(1);next()}
   step=15;question();pick(0);next();check();assert(!bundle().scores)
  }
