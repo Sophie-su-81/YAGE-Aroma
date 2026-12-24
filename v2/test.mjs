@@ -80,8 +80,14 @@ if(js.includes('function writeShelf')){
  const ctx={document:{querySelector:()=>node},window:{scrollTo(){}},localStorage:{getItem(){return this.v},setItem(k,v){this.v=v},removeItem(){delete this.v}},assert,node}
  runInNewContext(js,ctx)
  runInNewContext(`
+ assert.equal(issue(new Date(2026,11,24)),"2026 年 · 第 52 期")
+ assert.equal(spanOf(new Date(2026,11,24)),"12 月 20 日 — 12 月 26 日")
+ assert.equal(issue(new Date(2026,11,27)),"2027 年 · 第 01 期")
+ assert.equal(spanOf(new Date(2027,0,1)),"12 月 27 日 — 1 月 2 日")
+ assert.notEqual(issue(new Date(2026,11,26,23,59)),issue(new Date(2026,11,27)))
+ assert.equal(issue(new Date(2026,11,20)),issue(new Date(2026,11,26)))
  assert.equal(issue(new Date(2027,0,1)),issue(new Date(2026,11,31)))
- assert.notEqual(issue(new Date(2027,0,4)),issue(new Date(2027,0,3)))
+ assert.equal(issue(new Date(2027,0,4)),issue(new Date(2027,0,3)))
  start(false);while(step<15){pick(1);next()};pick(1);next()
  const item={...record,date:+new Date(2026,11,21)}
  for(const day of [21,23,28]){
