@@ -160,7 +160,7 @@ function date(t,days=0){let d=new Date(t);d.setDate(d.getDate()+days);return d.t
 function report(){
  const r=record,period=r.weekly?'过去七天':'最近两周',f=fields[r.focus],value=i=>choices(i)[r.answers[i]]||'未记录'
  const table='<table><thead><tr><th>观察</th>'+(r.short?'':'<th>过去一年</th>')+'<th>'+period+'与平时比</th></tr></thead><tbody>'+fields.map((x,i)=>'<tr><td>'+x[0]+'</td>'+(r.short?'':'<td>'+value(i)+'</td>')+'<td>'+value(i+6)+'</td></tr>').join('')+'</tbody></table>'
- paint('<header class="wrap">'+b('← 回到首页',stored(r)?'home()':'exit()')+'<span>'+date(r.date)+'</span></header><article class="panel enter"><em>身心周刊</em>'+(r.weekly?imprint(r.date):'<small>早期记录 · 近两周</small>')+'<h2 tabindex="-1">这一周，留心自己的'+f[0]+'。</h2><p>'+(r.short?'':'过去一年，你选了「'+value(r.focus)+'」。')+period+'，和平时相比，你的回答是「'+value(r.focus+6)+'」。</p>'+baseline(r.j)+'<h3>'+period+'的变化</h3>'+table+fragrance(r.j)+'<section><i>Next week</i><h3>'+f[7+r.action]+'</h3><p>'+(r.j?(r.j.letter?'写给七天后的自己<br>'+esc(r.j.letter):'哪天想起来，就从那一天开始。'):r.scent===4?'这一周，给自己留一段无香的时间。':'记下了你喜欢的气味，'+scents[r.scent]+'。这只是偏好记录。')+'</p></section><section><h3>'+date(r.date,7)+'，再回来看看。</h3>'+(r.review?'<p>'+date(r.review.at)+' · '+done[r.review.did]+'。<br>当时的感受是「'+changes[r.review.feel]+'」。</p>':'<p>到时看看自己尝试了什么，感觉如何。也可以提前记一笔。</p>')+b(r.review?'更新回顾':'写一笔回顾','review()','link')+'</section><section><small>仅记录个人感受，不作医疗诊断或疗效评估。如不适持续、加重或影响日常生活，请及时就医。</small><div class="actions">'+(stored(r)?'<span role="status">已保存在此浏览器</span>'+b('删除这一期','erase()','link'):b('保存到本机','save()','primary')+(a[15]!=null?b('修改回答','question()','link'):''))+'</div><small>本机每周保留一期，按周一至周日归档。未保存的修改刷新后消失。</small></section>'+closing()+'</article>'+foot)
+ paint('<header class="wrap">'+b('← 回到首页',stored(r)?'home()':'exit()')+'<span>'+date(r.date)+'</span></header><article class="panel enter"><em>身心周刊</em>'+(r.weekly?imprint(r.date):'<small>早期记录 · 近两周</small>')+'<h2 tabindex="-1">这一周，留心自己的'+f[0]+'。</h2><p>'+(r.short?'':'过去一年，你选了「'+value(r.focus)+'」。')+period+'，和平时相比，你的回答是「'+value(r.focus+6)+'」。</p>'+baseline(r.j)+'<h3>'+period+'的变化</h3>'+table+fragrance(r.j)+'<section><i>Next week</i><h3>'+f[7+r.action]+'</h3><p>'+(r.j?(r.j.letter?'写给七天后的自己<br>'+esc(r.j.letter):'哪天想起来，就从那一天开始。'):r.scent===4?'这一周，给自己留一段无香的时间。':'记下了你喜欢的气味，'+scents[r.scent]+'。这只是偏好记录。')+'</p></section><section><h3>'+date(r.date,7)+'，再回来看看。</h3>'+(r.review?'<p>'+date(r.review.at)+' · '+done[r.review.did]+'。<br>当时的感受是「'+changes[r.review.feel]+'」。</p>':'<p>到时看看自己尝试了什么，感觉如何。也可以提前记一笔。</p>')+b(r.review?'更新回顾':'写一笔回顾','review()','link')+'</section><section><small>仅记录个人感受，不作医疗诊断或疗效评估。如不适持续、加重或影响日常生活，请及时就医。</small><div class="actions">'+(stored(r)?'<span role="status">已保存在此浏览器</span>'+b('删除这一期','erase()','link'):b('保存到本机','save()','primary')+(a[15]!=null?b('修改回答','question()','link'):''))+'</div><small>本机每周保留一期，按周日至周六归档。未保存的修改刷新后消失。</small></section>'+closing()+'</article>'+foot)
 }
 function review(){
  modal.innerHTML='<form><h3 id="dialogTitle">今天的回顾</h3>'+[done,changes].map((items,i)=>'<fieldset style="border:0;padding:0;margin:16px 0"><legend>'+(i?'与记录那天相比，感觉如何？':'那件小事，试过了吗？')+'</legend>'+items.map((x,j)=>'<label style="display:block;padding:8px 0"><input type="radio" required name="r'+i+'" value="'+j+'"> '+x+'</label>').join('')+'</fieldset>').join('')+'<button class="primary">记下这次感受</button>　<button type="button" onclick="modal.close()">取消</button></form>'
@@ -513,7 +513,10 @@ function readReply(data){
  let r=data||JSON.parse(document.querySelector('#reply').value)
  if(r.screening?.triage!=='T2'||r.fallback||needsReview(record.j)||!r.prescriptions?.length)throw Error()
  box.textContent=r.prescriptions.map(p=>{
- if(!p.oils?.length||p.oils.some(o=>!tone(o.name)||record.j.avoid.includes(tone(o.name))))throw Error()
+ if(!p.oils?.length||p.oils.some(o=>{
+ const cats=Array.isArray(o.scent_categories)?o.scent_categories:[tone(o.name)]
+ return typeof o.name!=='string'||!o.name.trim()||!cats.length||cats.some(k=>!SCENT_CATS.some(c=>c.k===k)||record.j.avoid.includes(k))
+ }))throw Error()
  return p.oils.map(o=>o.name).join(' · ')
  }).join(' ／ ')+'。仅展示香材，待芳疗师确认。'
  }catch{box.textContent='无法确认这份回复的格式或适用性，请交由芳疗师核对。'}
