@@ -130,6 +130,27 @@ a{color:var(--gold);text-underline-offset:5px}label,summary{display:block;margin
 .energy-report section{margin-bottom:18px}
 @media(max-width:480px){.energy-scores{grid-template-columns:repeat(6,1fr);gap:5px}.energy-radar{margin-left:-4%;width:108%;max-width:none}.energy-response{padding:12px}.energy-legend{gap:14px;font-size:12px}.energy-trend svg{max-width:48%}}
 @media print{.energy-radar{max-width:460px}.energy-response,.energy-story-card,.energy-change,.energy-trend{break-inside:avoid}.energy-report section:last-of-type{display:block!important}}
+/* CIS L2: fixed identity colors for constitution, restrained section accents. */
+.initial-report .initial-profile>h2,.initial-report .initial-profile .kicker,.initial-report .initial-profile em,.initial-report .secondary-type{color:var(--type-color)}
+.initial-report .initial-profile .secondary-type em{color:inherit}
+.initial-report .constitution-bar span:first-child,.initial-report .constitution-bar span:last-child{color:var(--type-color)}
+.initial-report .constitution-bar progress{accent-color:var(--type-color)}
+.initial-report .constitution-bar progress::-webkit-progress-value{background:var(--type-color)}
+.initial-report .constitution-bar progress::-moz-progress-bar{background:var(--type-color)}
+.initial-report section:nth-of-type(2)>i,.initial-report .initial-slice small{color:#78A9B8}
+.initial-report section:nth-of-type(3)>i,.initial-report section:nth-of-type(3) p>small{color:#91A98A}
+.initial-report section:nth-of-type(4)>i,.initial-report .initial-blend h3{color:#C59A76}
+.initial-report section:nth-of-type(5)>i{color:#83A9C1}
+.initial-report section:nth-of-type(6)>i,.initial-report .initial-tip small{color:#85B39C}
+.initial-report section:nth-of-type(7)>i{color:#D2B77E}
+.energy-report section:nth-of-type(2)>i{color:#85B39C}
+.energy-report section:nth-of-type(3)>i{color:#C59A76}
+.energy-report section:nth-of-type(4)>i{color:#91A98A}
+.initial-chips{display:grid;gap:8px;margin:18px 0 20px}
+.initial-chip-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.initial-chip-row .chip{margin:0;min-height:44px;padding:5px 12px;line-height:1.55;font-size:15px;max-width:100%}
+@media(max-width:390px){.initial-chip-row{column-gap:6px}.initial-chip-row .chip{padding:5px 8px;font-size:14px}}
+@media print{.initial-report .initial-profile>h2,.initial-report .secondary-type,.initial-report .constitution-bar span:first-child,.initial-report .constitution-bar span:last-child,.initial-report section>i,.initial-report .initial-slice small,.initial-report .initial-tip small,.initial-report .initial-blend h3{color:#191919!important}}
 </style>
 <main></main><footer class="wrap"><span>身心周刊　 /　雅歌出品</span><span class="boundary">生活观察与芳疗体验，不替代医疗诊断或治疗。</span><button onclick="privacy()">隐私说明</button></footer><dialog aria-labelledby="dialogTitle"></dialog>
 <script>
@@ -235,7 +256,7 @@ function imprint(t){
 function covers(){
  const base=previous(),due=eDue()
  const full=b('<small>'+(base?'重新测评':'初次推荐')+' · 36 题</small>完整体质测评','begin(0)','route'+(due?'':' chosen'))
- const weekly=b('<small>每周记录 · 12题＋3故事</small>写下这一周','weeklyEntry()','route'+(due?' chosen':''))
+ const weekly=b('<small>每周记录 · 15题</small>写下这一周','weeklyEntry()','route'+(due?' chosen':''))
  return '<div class="routes">'+full+weekly+'</div>'+(base?'<small>体质档案：'+date(base.j.carry||base.date)+(due?'。本期周刊已开放。':'。建议 '+date(base.j.carry||base.date,7)+' 起记录第一期正式周刊。')+'</small>':'<small>初次完成并保存36题，七天后开始正式周刊；也可提前体验。</small>')
 }
 function previous(){
@@ -855,7 +876,9 @@ const LEGACY_SLICES = {
 
 function validInitial(r){return !!(r?.v===1&&r.kind==='constitution_baseline'&&Number.isFinite(r.date)&&validQ(r.q)&&typeof r.id==='string')}
 // Restore the original two supplementary pages. They do not change the 36 scored questions.
-const INITIAL_CHIPS=[...NOTE_CHIPS,'经常日晒或户外活动','家里有鸟或其他宠物','宠物有呼吸道问题','对香水或精油有过敏反应','有严重过敏史']
+const INITIAL_CHIPS=[...NOTE_CHIPS,'经常日晒或户外活动','家里有鸟或其他宠物','宠物有呼吸道问题','对香水或精油有过敏反应','有严重过敏史','想更苗条']
+// Preserve previously saved numeric chip IDs; presentation order is independent.
+const INITIAL_CHIP_ROWS=[[0,1],[2,3,17],Array.from({length:13},(_,i)=>i+4)]
 function initialPrefs(r){return {likes:Array.isArray(r?.likes)?r.likes.filter(k=>SCENT_CATS.some(x=>x.k===k)):[],avoid:Array.isArray(r?.avoid)?r.avoid.filter(k=>SCENT_CATS.some(x=>x.k===k)):[],chips:Array.isArray(r?.chips)?r.chips.filter(i=>Number.isInteger(i)&&i>=0&&i<INITIAL_CHIPS.length):[],note:typeof r?.note==='string'?r.note.slice(0,500):''}}
 function initialNoteText(r){const x=initialPrefs(r);return [...x.chips.map(i=>INITIAL_CHIPS[i]),x.note.trim()].filter(Boolean).join('，')}
 function initialPref(){
@@ -870,7 +893,7 @@ function initialTone(i,t,el){
 function initialNote(){
  if(!validQ(journal?.q))return
  checkpoint('initialNote')
- frame('initialPref()','<i>Anything else</i><h2 tabindex="-1">还有什么想告诉我们吗？</h2><p>最近最想照顾什么、喜欢或不喜欢的气味，或者家里的宠物，都可以写下来。</p><small>也许你想提到的（可多选）</small><div class="actions">'+INITIAL_CHIPS.map((x,i)=>'<button class="chip" aria-pressed="'+journal.chips.includes(i)+'" onclick="initialChip('+i+',this)">'+x+'</button>').join('')+'</div><label>自由写下（可不填）<textarea maxlength="500" placeholder="例如：最近夜里总醒，白天没精神；受不了太甜的味道；家里有一只猫……" oninput="journal.note=this.value.slice(0,500);checkpoint(\'initialNote\')">'+esc(journal.note)+'</textarea></label><p>你的香调与备注将用于本次香材匹配。</p><div class="actions">'+b('看看我的身体说明书　→','finishInitial()','primary')+'</div>')
+ frame('initialPref()','<i>Anything else</i><h2 tabindex="-1">还有什么想告诉我们吗？</h2><p>最近最想照顾什么、喜欢或不喜欢的气味，或者家里的宠物，都可以写下来。</p><small>也许你想提到的（可多选）</small><div class="initial-chips">'+INITIAL_CHIP_ROWS.map(row=>'<div class="initial-chip-row">'+row.map(i=>'<button class="chip" aria-pressed="'+journal.chips.includes(i)+'" onclick="initialChip('+i+',this)">'+INITIAL_CHIPS[i]+'</button>').join('')+'</div>').join('')+'</div><label>自由写下（可不填）<textarea maxlength="500" placeholder="例如：最近夜里总醒，白天没精神；受不了太甜的味道；家里有一只猫……" oninput="journal.note=this.value.slice(0,500);checkpoint(\'initialNote\')">'+esc(journal.note)+'</textarea></label><p>你的香调与备注将用于本次香材匹配。</p><div class="actions">'+b('看看我的身体说明书　→','finishInitial()','primary')+'</div>')
 }
 function initialChip(i,el){flip(journal.chips,i);el.setAttribute('aria-pressed',journal.chips.includes(i));checkpoint('initialNote')}
 async function finishInitial(){
@@ -978,14 +1001,20 @@ function initialRequest(mode){
   }catch{if(initialRecord===r)box.textContent='未能确认，请稍后再试或与芳疗师沟通。'}
  })
 }
+// Fixed CIS 1.5 L2 identity colors, not a severity scale.
+const CONSTITUTION_COLORS=Object.freeze({
+ qixu:'#D2B77E',xuexu:'#C18B70',yinxu:'#78A9B8',yangxu:'#C59A76',
+ tanshi:'#A6A77C',shire:'#D07868',qiyu:'#91A98A',xueyu:'#B98B79',
+ pinghe:'#85B39C',tebing:'#83A9C1'
+})
 function renderInitialReport(){
  const r=initialRecord;if(!validInitial(r))return home()
  const R=compute(r.q),D=PROFESSIONAL[R.primary]
  const rows=[{d:R.primary,p:R.primary==='tebing'?R.tb.pct:R.primary==='pinghe'?R.ph:R.rows.find(x=>x.d===R.primary)?.p||0},...R.rows.filter(x=>x.d!==R.primary)]
  if(R.primary!=='pinghe')rows.push({d:'pinghe',p:R.ph});if(R.primary!=='tebing')rows.push({d:'tebing',p:R.tb.pct})
- const bars=rows.map(x=>'<div class="bar"><span>'+names[x.d]+'</span><progress aria-label="'+names[x.d]+'" max="1" value="'+x.p+'"></progress><span>'+Math.round(x.p*100)+'%</span></div>').join('')
+ const bars=rows.map(x=>'<div class="bar constitution-bar" data-constitution="'+x.d+'" style="--type-color:'+CONSTITUTION_COLORS[x.d]+'"><span>'+names[x.d]+'</span><progress aria-label="'+names[x.d]+'" max="1" value="'+x.p+'"></progress><span>'+Math.round(x.p*100)+'%</span></div>').join('')
  const brand=closing().split('<div class="signature">')[1]
- paint('<header class="wrap">'+b('← 回到首页','home()')+'<span>'+date(r.date)+'</span></header><article class="panel enter initial-report"><section class="initial-hero"><i>Body Type</i><span class="kicker">亲启 · 只属于你</span><h2 tabindex="-1">你的体质测评报告</h2><small>36 题 · 近三个月的身体感受</small><div class="initial-profile"><span class="kicker">本次主要体质倾向</span><h2>'+D.name+'</h2><p><em>'+esc(D.poem)+'</em></p><p>'+esc(D.desc)+'</p><small>原版传统体质观察；不是医学诊断或治疗依据。</small>'+(R.secondary?'<h3>兼有倾向 · '+names[R.secondary]+'</h3><p><em>'+esc(PROFESSIONAL[R.secondary].poem)+'</em></p><p>'+esc(PROFESSIONAL[R.secondary].desc)+'</p>':'')+'</div><h3>体质维度</h3>'+bars+'<small>各维度分数为原雅歌体验问卷占满分比例，不是患病概率，也不是国家标准量表。血虚质为原体验版额外观察项。</small></section><section><i>Life</i><h3>最近的你</h3><small>来自本次36题的生活切片与解读。</small>'+originalSlices(r.q)+'</section>'+initialProfileSection(r)+'<section><i>Blend</i>'+initialBlendSection(r)+'</section>'+initialCatalogSection(r)+'<section><i>Daily</i><h3>身体喜欢的小事</h3>'+initialCare(R.primary)+'</section><section><i>Next</i><h3>一周后，再来看看</h3><p>这一次只完成长期体质档案。建议在 '+date(r.date,7)+' 再开始一份新的周刊记录，观察这一周的变化。</p><small>只有保存到本机后，下一次才能在这台设备上沿用本次体质答卷。</small><div class="actions">'+(initialSaved===r?'<span role="status">体质档案已保存</span>'+b('删除体质档案','eraseInitial()','link'):b('保存体质档案到本机','saveInitial()','primary'))+(live?b('同步体质档案','initialRequest(\'sync\')','link'):'')+b('修改36题答案','modifyInitial()','link')+'</div><div id="initialSyncResult" role="status"></div><div class="actions">'+b('打印或存为 PDF','window.print()','link')+b('找芳疗师聊一聊','booking()','link')+b('重新测一次','begin(0)','link')+'</div><small>本报告基于雅歌原有体验问卷与配方设计资料，仅供生活观察。实际使用精油前，须根据个体情况另行评估；勿自行按报告调制或使用。出现不适、持续或加重，请及时求医。</small></section><div class="signature">'+brand+'</article>'+foot)
+ paint('<header class="wrap">'+b('← 回到首页','home()')+'<span>'+date(r.date)+'</span></header><article class="panel enter initial-report"><section class="initial-hero"><i>Body Type</i><span class="kicker">亲启 · 只属于你</span><h2 tabindex="-1">你的体质测评报告</h2><small>36 题 · 近三个月的身体感受</small><div class="initial-profile" style="--type-color:'+CONSTITUTION_COLORS[R.primary]+'"><span class="kicker">本次主要体质倾向</span><h2>'+D.name+'</h2><p><em>'+esc(D.poem)+'</em></p><p>'+esc(D.desc)+'</p><small>原版传统体质观察；不是医学诊断或治疗依据。</small>'+(R.secondary?'<h3 class="secondary-type" style="--type-color:'+CONSTITUTION_COLORS[R.secondary]+'">兼有倾向 · '+names[R.secondary]+'</h3><p class="secondary-type" style="--type-color:'+CONSTITUTION_COLORS[R.secondary]+'"><em>'+esc(PROFESSIONAL[R.secondary].poem)+'</em></p><p>'+esc(PROFESSIONAL[R.secondary].desc)+'</p>':'')+'</div><h3>体质维度</h3>'+bars+'<small>各维度分数为原雅歌体验问卷占满分比例，不是患病概率，也不是国家标准量表。血虚质为原体验版额外观察项。</small></section><section><i>Life</i><h3>最近的你</h3><small>来自本次36题的生活切片与解读。</small>'+originalSlices(r.q)+'</section>'+initialProfileSection(r)+'<section><i>Blend</i>'+initialBlendSection(r)+'</section>'+initialCatalogSection(r)+'<section><i>Daily</i><h3>身体喜欢的小事</h3>'+initialCare(R.primary)+'</section><section><i>Next</i><h3>一周后，再来看看</h3><p>这一次只完成长期体质档案。建议在 '+date(r.date,7)+' 再开始一份新的周刊记录，观察这一周的变化。</p><small>只有保存到本机后，下一次才能在这台设备上沿用本次体质答卷。</small><div class="actions">'+(initialSaved===r?'<span role="status">体质档案已保存</span>'+b('删除体质档案','eraseInitial()','link'):b('保存体质档案到本机','saveInitial()','primary'))+(live?b('同步体质档案','initialRequest(\'sync\')','link'):'')+b('修改36题答案','modifyInitial()','link')+'</div><div id="initialSyncResult" role="status"></div><div class="actions">'+b('打印或存为 PDF','window.print()','link')+b('找芳疗师聊一聊','booking()','link')+b('重新测一次','begin(0)','link')+'</div><small>本报告基于雅歌原有体验问卷与配方设计资料，仅供生活观察。实际使用精油前，须根据个体情况另行评估；勿自行按报告调制或使用。出现不适、持续或加重，请及时求医。</small></section><div class="signature">'+brand+'</article>'+foot)
 }
 
 // Body Journal energy-v1. New weekly flow is independent of the initial 36-question baseline and of old weekly issues.
