@@ -1,3 +1,7 @@
+## 2026-12-24 · 分享预览
+
+仅新增 HTML 静态 Open Graph、Twitter Card 和 image_src 元数据；新增同源 1200×630 JPEG 与 600×600 方形 JPEG。正文、功能、数据库和 API 不变。发布后检查 HTML 原始响应和两个图片地址；如需撤销，反向提交本次变更，不强推。
+
 # 身心周刊 · 雅歌 2.0 · 生产联调修正
 
 2026-12-24：原前端提交 a1e8117 已由 aromaai Worker 静态资产发布。生产已验证版本 4a4f242a-91d7-4dc6-9448-8e8f468897b7（100% 流量），前一版本 c6e16998-1b29-4a44-bd0e-5bebf701a3ed，旧版基线 651ca980-acaf-429b-8327-d9f550332f15。域名仍为 aroma.dailylight.space/* → aromaai；DB → aroma，ASSETS 和三个 secret 绑定继承，不在仓库中保存凭证。
