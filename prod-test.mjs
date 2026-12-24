@@ -9,12 +9,12 @@ const ctx={document:{head:node,querySelector:()=>node,createElement:()=>({})},wi
 runInNewContext(js,ctx)
 for(const mode of [1,0]){
  await runInNewContext(`(async()=>{
- home();begin(${mode});if(!short){journal.q=Array.from({length:36},(_,i)=>[13,20].includes(i)?2:0);step=0;question()}
+ home();if(${mode}===0){initialSaved={v:1,kind:'constitution_baseline',q:Array.from({length:36},(_,i)=>[13,20].includes(i)?2:0),date:Date.now(),id:reportId()};begin(2)}else begin(1)
  while(step<13){pick(1);next()}pick(0);next();note();step=15;question();journal.letter='PRIVATE';pick(0);next()
  assert(node.innerHTML.includes('同步报告'))
  sendCloud(false);await node.onclick();assert.equal(node.textContent,'报告已同步')
  sendCloud(false);await node.onclick()
- if(!short){sendCloud(true);await node.onclick()}
+ if(validQ(record.j.q)){sendCloud(true);await node.onclick()}
  })()`,ctx)
 }
 assert.equal(sent.length,5)
