@@ -6,18 +6,18 @@ const js=readFileSync(new URL('./index.html',import.meta.url),'utf8').split('<sc
 const node={querySelector:()=>node,querySelectorAll:()=>[],focus(){},showModal(){},close(){},append(){}}
 const store=new Map(),sent=[]
 let fail=false
-const ctx={setTimeout:()=>1,clearTimeout:()=>{},document:{head:node,querySelector:()=>node,createElement:()=>({})},window:{location:{hostname:'aroma.dailylight.space'},matchMedia:()=>({matches:true})},crypto:webcrypto,localStorage:{setItem:(k,v)=>store.set(k,v),getItem:k=>store.get(k),removeItem:k=>store.delete(k)},assert,node,fetch:async(path,init)=>{const b=JSON.parse(init.body);sent.push([path,b]);if(fail)return {ok:false,json:()=>({ok:false})};if(path==='/api/journal-reply')return {ok:true,json:()=>({ok:true,reply:'这个片刻值得你好好记下来。',usage:{total_tokens:200}})};if(path==='/api/journal-summary')return {ok:true,json:()=>({ok:true,summary:{title:'本周的形状',reflection:'真实的一周记录。',focus:'给自己留一点时间。'}})};if(path==='/api/report')return {ok:true,json:()=>({ok:true,report_id:b.report_id})};return {ok:true,json:()=>({ok:true,screening:{triage:'T2'},candidates:[{no:'001',name:'示例',categories:['woody']}]})}}}
+const ctx={setTimeout:()=>1,clearTimeout:()=>{},document:{head:node,querySelector:()=>node,createElement:()=>({})},window:{location:{hostname:'aroma.dailylight.space'},matchMedia:()=>({matches:true})},crypto:webcrypto,localStorage:{setItem:(k,v)=>store.set(k,v),getItem:k=>store.get(k),removeItem:k=>store.delete(k)},assert,node,fetch:async(path,init)=>{const b=JSON.parse(init.body);sent.push([path,b]);if(fail)return {ok:false,json:()=>({ok:false})};if(path==='/api/journal-reply')return {ok:true,json:()=>({ok:true,reply:'这个片刻值得你好好记下来。你愿意再说说吗？',usage:{total_tokens:200}})};if(path==='/api/journal-summary')return {ok:true,json:()=>({ok:true,summary:{title:'本周的形状',reflection:'真实的一周记录。',focus:'给自己留一点时间。'}})};if(path==='/api/report')return {ok:true,json:()=>({ok:true,report_id:b.report_id})};return {ok:true,json:()=>({ok:true,screening:{triage:'T2'},candidates:[{no:'001',name:'示例',categories:['woody']}]})}}}
 runInNewContext(js,ctx)
 await runInNewContext(`(async()=>{
 assert.deepEqual(eAxes(E_Q.map(q=>q.positive?4:0)),[100,100,100,100,100,100])
 assert.equal(eAxes([-1,0,...Array(10).fill(0)])[0],null)
 assert(!eDue());eBegin(true)
 for(let i=0;i<12;i++){assert.equal(ew.step,i);ePick(i%5);eNext()}
-assert.equal(ew.stories.length,3);assert.equal(ew.stage,'story');assert.equal(new Set(ew.stories.map(x=>x.id)).size,3)
-eStoryText('今天和朋友散步。');await eReply();assert(ew.stories[0].source==='ai');eRate(8);eStoryNext()
+assert.equal(ew.stories.length,3);assert.equal(ew.stage,'story');assert(node.innerHTML.includes('告诉雅歌'));assert(node.innerHTML.includes('跳过这题'));assert(!node.innerHTML.includes('请 AI 回应'));assert(!node.innerHTML.includes('不调用 AI'));assert.equal(new Set(ew.stories.map(x=>x.id)).size,3)
+eStoryText('今天和朋友散步。');await eReply();assert(ew.stories[0].source==='ai');assert.equal(ew.stories[0].reply,'这个片刻值得你好好记下来。');assert(node.innerHTML.includes('雅歌：'));assert(!node.innerHTML.includes('AI · 回应'));eRate(8);eStoryNext()
 eStoryText('做了一点手作。');eLocalStory();eRate(7);eStoryNext()
 eSkipStory();assert.equal(ew.stage,'review');await eFinish(true);assert.equal(ew.stage,'report')
-assert(node.innerHTML.includes('本周的形状'));assert(node.innerHTML.includes('雷达图'));assert(ew.stories[0].rating===8);assert(ew.summarySource==='ai');assert(!node.innerHTML.includes('同步本期周刊'));eSave();eSync();
+assert(node.innerHTML.includes('本周的形状'));assert(node.innerHTML.includes('雷达图'));assert(node.innerHTML.includes('记录过去七天的身心感受，仅供自我观察。'));assert(node.innerHTML.includes('这是你的第一期周刊。'));assert(!node.innerHTML.includes('同口径的第一份记录'));assert(ew.stories[0].rating===8);assert(ew.summarySource==='ai');assert(!node.innerHTML.includes('同步本期周刊'));eSave();eSync();
 initialSaved={v:1,kind:'constitution_baseline',date:Date.now()-8*86400000,q:Array.from({length:36},(_,i)=>[13,20].includes(i)?2:0),id:reportId()}
 assert(eDue());home();eBegin(false)
 for(let i=0;i<12;i++){ePick(i===0?5:1);eNext()}
