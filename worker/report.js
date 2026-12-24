@@ -8,6 +8,8 @@ async function handleReport(request, env) {
     if(data.app!=="yage-assessment")return jsonReply({ok:false},env,400);
     if(data.report_kind==="constitution_baseline"){
       if(data.assessment_questions!==36||data.baseline_revision!=="aroma-36-original"||!Array.isArray(data.baseline_answers)||data.baseline_answers.length!==36||data.baseline_answers.some(x=>!Number.isInteger(x)||x<0||x>4)||!validCatalogBundle(data))return jsonReply({ok:false},env,400);
+    }else if(data.report_kind==="weekly_energy"){
+      if(!journalReportValid(data))return jsonReply({ok:false},env,400);
     }else if(!Array.isArray(data.recent)||data.recent.length!==6)return jsonReply({ok:false},env,400);
   }
   const body=JSON.stringify(data);
