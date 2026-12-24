@@ -1026,7 +1026,7 @@ function ePrevStory(i){if(ew?.stories[i]?.skipped||!ew?.stories[i]?.text)return 
 function eStory(i){
  if(!ew)return home();if(!ew.stories.length)eSelectStories();ew.stage='story';ew.step=i;eCheckpoint()
  const story=ew.stories[i],prompt=E_PROMPTS[story.id]
- paint(eNav()+'<article class="panel enter"><progress aria-label="周刊答题进度" max="15" value="'+(13+i)+'"></progress><i>Story 0'+(i+1)+'　/　03</i><h2 tabindex="-1">'+prompt.h+'</h2><p>'+prompt.hint+'</p><label>用你自己的话说说<textarea id="eStoryText" maxlength="500" oninput="eStoryText(this.value)">'+esc(story.text)+'</textarea></label><small id="eStoryCount">'+story.text.length+' / 500</small><small>点击后，这段文字将用于生成回应。请勿填写姓名、联系方式等个人信息。</small><div id="eReplyStatus" role="status"></div><div class="actions">'+b('告诉雅歌','eReply()','primary')+b('跳过这题','eSkipStory()','link')+'</div>'+b('← 上一步',i? 'ePrevStory('+(i-1)+')':'eQuestion(11)','link')+'</article>'+foot)
+ paint(eNav()+'<article class="panel enter"><progress aria-label="周刊答题进度" max="15" value="'+(13+i)+'"></progress><i>Story 0'+(i+1)+'　/　03</i><h2 tabindex="-1">'+prompt.h+'</h2><p>'+prompt.hint+'</p><label>用你自己的话说说<textarea id="eStoryText" maxlength="500" oninput="eStoryText(this.value)">'+esc(story.text)+'</textarea></label><small id="eStoryCount">'+story.text.length+' / 500</small><div id="eReplyStatus" role="status"></div><div class="actions">'+b('告诉雅歌','eReply()','primary')+b('跳过这题','eSkipStory()','link')+'</div>'+b('← 上一步',i? 'ePrevStory('+(i-1)+')':'eQuestion(11)','link')+'</article>'+foot)
 }
 function eStoryText(v){
  if(!ew||ew.stage!=='story')return
