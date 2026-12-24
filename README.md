@@ -1,3 +1,7 @@
+## 2026-12-24 · 方形分享图 V2
+
+以温润纸白、墨黑和四字刊名重新设计 600×600 小图，适合 32–96 像素缩略显示。方图为首选 Open Graph 图及 image_src；原横版 1200×630 继续作为第二张 OG 图及 Twitter Card。旧方图 URL 保留兼容并更新至 V2 图像。正文、功能、API、D1 不改。
+
 ## 2026-12-24 · 分享预览
 
 生产 aromaai Worker 版本 `533a4e09-87d3-48ee-aca7-639ac3cb6c1a`（100% 流量，上一版本 `4a4f242a-91d7-4dc6-9448-8e8f468897b7`）。新增 `share-preview-v1.jpg` 和 `share-square-v1.jpg` 到原生产完整资产清单；原 Worker 脚本、DB 与秘密绑定保持。预览站 `preview-dailylight` 版本 `1a943d32-b433-424e-98eb-8ce7b79e14f2` 保留原静态资产，仅为首页 HTML 注入分享元数据并提供同源两张图，未接生产后端。后续预览发布应将分享链接改为 preview.dailylight.space 并包含两张图片，正式站继续以 aroma.dailylight.space 为准。
