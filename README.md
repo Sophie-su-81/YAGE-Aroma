@@ -1,5 +1,7 @@
 ## 2026-12-24 · 分享预览
 
+生产 aromaai Worker 版本 `533a4e09-87d3-48ee-aca7-639ac3cb6c1a`（100% 流量，上一版本 `4a4f242a-91d7-4dc6-9448-8e8f468897b7`）。新增 `share-preview-v1.jpg` 和 `share-square-v1.jpg` 到原生产完整资产清单；原 Worker 脚本、DB 与秘密绑定保持。预览站 `preview-dailylight` 版本 `1a943d32-b433-424e-98eb-8ce7b79e14f2` 保留原静态资产，仅为首页 HTML 注入分享元数据并提供同源两张图，未接生产后端。后续预览发布应将分享链接改为 preview.dailylight.space 并包含两张图片，正式站继续以 aroma.dailylight.space 为准。
+
 仅新增 HTML 静态 Open Graph、Twitter Card 和 image_src 元数据；新增同源 1200×630 JPEG 与 600×600 方形 JPEG。正文、功能、数据库和 API 不变。发布后检查 HTML 原始响应和两个图片地址；如需撤销，反向提交本次变更，不强推。
 
 # 身心周刊 · 雅歌 2.0 · 生产联调修正
