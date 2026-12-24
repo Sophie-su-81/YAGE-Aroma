@@ -122,3 +122,11 @@ aromaai 路由 aroma.dailylight.space/*，DB → aroma.events，报告 JSON 进�
 
 前端原始提交 [39e6caf8](https://github.com/Sophie-su-81/YAGE-Aroma/commit/39e6caf8c8730aec833fde3f72fecf54da82c6a9)，备份分支 `rollback/2026-12-15-before-update`。
 先在 Cloudflare 的 yage-aroma 部署记录恢复对应静态版本，再将 aromaai 恢复至 66ac32b5。同步在 GitHub 通过反向提交恢复旧 index.html、移除本次新增的 booking.webp 与 README，保留后续其他提交。不要强推或回滚 D1。回滚后检查首页、报告、客服后台和 /api/* 路由。
+
+## 2026-12-25 · 首次36题芳疗流程修复
+- 首页删除重复提前体验链接；右侧「写下这一周」仍可进入提前体验，无新旧版文案。36题计分不改，末尾恢复「鼻子也有偏好」及「还有什么想告诉我们吗？」独立两页；可多选喜欢/避开香调及原备注标签，增加宠物、日晒等安全标签，保存、恢复、档案报告与同步均保留。
+- 修复错误地用特禀原始分 >0 触发人工评估的首次流程。原身体说明书的特禀阈值 >=4、主特禀 >=6 保持；明确过敏、孕哺、用药等仍按原专业评估门槛处理，不强制无香。保留 T0 优先评估。
+- 首次报告通过既有只读 /api/oil-options 按实际 D1 oils 的体质、香调、备注主诉匹配；沿用原 PHOTOSENS、HIGH_IRRITANT、CAT_RISK，并按资料注意项、日晒及宠物环境保守筛选。个人构想避开潜在光敏项；有宠物不自动提供空间扩香组合。候选显示名称、来源编号、香调及专业确认提示，不提供用量或自行使用方法，不将任何候选称为宠物安全。正式使用须由专业人员评估。明确的风险情况不自动生成配方，保留偏好和诉求。进一步 AI 定制复用已有接口并受同一筛选限制。
+- 首次匹配不写数据库；用户主动同步才发送36题、香调及备注。原 D1 150条资料、事件记录、周刊12题/3故事及所有评分算法不改，原始版本回滚基线：正式 06c10971-68a7-44f1-b103-7454ad2cd33e，预览 7ecf78c2-0f8b-4e2e-b27a-ffe9a0b91d6d。
+- 安全设计参考 ASPCA Animal Poison Control Center《The Essentials of Essential Oils Around Pets》、Poison Control《Essential oils: Poisonous when misused》、IFRA 51st amendment Guidance 的光毒性条目。此处为保守候选筛选，非医学建议；无需迁移 D1。
+- 集成：python worker/apply-initial-v1.py prior.mjs next.mjs；测试 node initial-catalog-test.mjs next.mjs、node initial-test.mjs 及既有回归脚本。
