@@ -1,5 +1,7 @@
 ## 2026-12-24 · CIS 1.5 §7.6 分享图整改
 
+最终正式 Worker `7b677e73-1d45-4c57-ba96-f033b3ed988d`；预览 Worker `8280fb8a-5e48-4791-9e5b-33abb286d3b4`。保持原有全部运行代码、资源及绑定，新增已确认 `share-square-v3.png`，横图为 CIS V3 原件。上一正式/预览版本为 `9ee38d28-dee4-4548-b5b8-deaf1d3f17dd` / `54affe97-9ab3-411e-b593-c2a06267d94a`，仅用于技术回滚。
+
 通用横图恢复已确认 V3 原件，方图按规范网址一次分配固定值；未经创始人确认的自制专图不作为链接卡片。保留正文、功能、数据库和 API。通用横图 https://home.dailylight.space/media/share-v3.jpg。
 - https://aroma.dailylight.space/ → https://aroma.dailylight.space/share-square-v3.png
 
