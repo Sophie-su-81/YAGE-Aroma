@@ -37,3 +37,41 @@ boot()('assert.equal(saved,null)')
 localStorage.setItem=()=>{throw Error('denied')}
 run("save();node.onclick();assert(node.innerHTML.includes('未能保存'))")
 console.log('144 routes + correction, storage and recovery checks passed')
+if(js.includes('function begin(mode)')){
+ const data=new Map()
+ const ctx={document:{querySelector:()=>node},window:{scrollTo(){},matchMedia:()=>({matches:true})},localStorage:{setItem:(k,v)=>data.set(k,v),getItem:k=>data.get(k),removeItem:k=>data.delete(k)},assert,node}
+ runInNewContext(js,ctx)
+ runInNewContext(`
+ function check(){
+  assert(!/undefined|NaN/.test(node.innerHTML))
+  for(const hit of node.innerHTML.matchAll(/(?:onclick|oninput)="([^"]+)"/g))new Function(hit[1])
+ }
+ assert.equal(QUESTIONS.length,36)
+ for(const x of Object.values(blends).flat(2))assert(tone(x))
+ for(let safe=0;safe<3;safe++){
+  home();begin(0);for(let i=0;i<4;i++){intro(i);check()}
+  chapter(0);quiz(0)
+  for(let i=0;i<36;i++){
+   if(where==='chapter')quiz(i)
+   assert.equal(pos,i);check()
+   answer([13,20].includes(i)?2:0)
+   if(i===18){pause();node.onclick();resume();assert.equal(pos,i)}
+   advance()
+  }
+  assert(validQ(journal.q));assert.equal(step,0);assert(!sensitive(journal))
+  for(let i=0;i<14;i++){assert.equal(step,i);pick(i===13?safe:0);next();check()}
+  assert.equal(where,safe?'note':'pref')
+  if(!safe){journal.avoid=['citrus'];note()}
+  check();step=15;question();back();assert.equal(where,'note')
+  step=15;question();pick(1);journal.letter='<img src=x>';next();check()
+  assert(!node.innerHTML.includes('<img src=x>'));assert(!JSON.stringify(bundle()).includes('src=x'))
+  assert.equal(node.innerHTML.includes('两份调香构想'),!safe)
+  assert(node.innerHTML.includes('制作分享卡'));assert(!draft());save();node.onclick()
+  home();begin(2);assert(validQ(journal.q));assert(journal.carry)
+  journal.q[13]=0;assert(noScent());home();begin(1)
+  for(let i=6;i<=13;i++){pick(1);next()}
+  step=15;question();pick(0);next();check();assert(!bundle().scores)
+ }
+ `,ctx)
+ console.log('Full, quick, carried baseline, privacy, resume and fragrance checks passed')
+}
