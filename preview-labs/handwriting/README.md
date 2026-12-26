@@ -1,3 +1,10 @@
+# 雅歌手作 · 中文手写实验室 04
+2026-12-26 · https://preview.dailylight.space/handwriting/
+
+唯一对照为她屿山海，新增十款。保留试笺与长文、字号字距行距、盲选与复制记录，新增独立自定义输入按钮和本页临时草稿。切回预设后再点自定义输入可恢复。刷新清空文案，留选另存 ink4。最多 500 个 UTF-16 码元，缺字明确提示。原文留在本页，所用字样分片按需读取。选字结果不自动改变品牌规范。
+
+先构建前三回，复制第三回 index.html 为同目录 third.html。按顺序执行 python source4.py、python tiles4.py、python fourth.py。品如手写体在排印前关闭原字库提示指令以解决 FreeType 栈溢出。仅发布 public/，不公开 z/ 原字体文件。使用 python test4.py 进行 1366px 和 375px 页面交互测试，需 Playwright 和可执行的 /tmp/chromium。仅更新 preview-handwriting 静态 Worker。上线后运行 python online4.py 检查页面和分片。回退第三回可恢复版本 c11c30c3-3c19-406d-8373-14aa0875b50a。前三回路径分别为 /handwriting/first、/handwriting/second、/handwriting/third。
+
 # 雅歌手作 · 中文手写实验室 03
 2026-12-26 · https://preview.dailylight.space/handwriting/
 
