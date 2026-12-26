@@ -1,3 +1,12 @@
+# 雅歌手作 · 中文手写实验室 03
+2026-12-26 · https://preview.dailylight.space/handwriting/
+
+保留手书体与她屿山海，淘汰龙藏体。增加十款试样，六组预设，短句配图、长文试读、自由输入（500 个 UTF-16 码元）。候选可通过盲选、留选、复制记录比较。上轮记录不变，本轮使用 ink3。试写原文不传给服务端，按需请求对应的 WebP 字样分片。覆盖随原字库变化，缺字用方框和提示标明。选字研究不代表新增 CIS 字体或印刷授权。
+
+按第二回流程准备 public/handwriting，复制第二回 index.html 为 second.html。安装 requests、Pillow 和 fonttools，依次执行 python source3.py、python tiles.py、python third.py。原始字体不发布。node check3.cjs 执行模拟交互测试，python online3.py 验证三个页面和各款的前两片字样。发布保持原有 preview-handwriting 独立静态 Worker，全部 public/ 资源以对应 MIME 通过 API 上传。其他项目不变。
+
+回滚至第二回可切换 Worker 版本 3c69ef99-fff2-4d65-b945-223797dc8ffa。第一回 /handwriting/first 和第二回 /handwriting/second 可独立查看。
+
 # 雅歌手作 · 中文手写实验室 02
 2026-12-26 · https://preview.dailylight.space/handwriting/
 
