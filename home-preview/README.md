@@ -1,3 +1,13 @@
+# 2027-01-02 · 雅歌主页对比预览
+
+[精简版](https://preview.dailylight.space/home-light/) · [原版](https://preview.dailylight.space/home/)
+
+精简版标记 yage-home-20270102-r6。沿用原版样式和资源。关于雅歌保留两个原有折叠标题，调香、音乐、手作、相聚、人生博物馆和自由人的联合体新增原生 details，默认收起。音乐与手作的次要入口随详情展开。只在预览分支增加 dist/home-light/index.html，不替换原版。撤销时移除该目录并恢复本说明，基线 ee2a928419ca348aa1782a123ba3ddb6252ee197。
+
+检查折叠前后的阅读顺序、收起时正文长度、原始故事、联系按钮和外部链接。已检查 HTML 结构和脚本语法，未做手机真机和跨设备字体验收。
+
+---
+
 # 雅歌主页预览 · 2027-01-01
 
 [打开预览](https://preview.dailylight.space/home/) · [直接看关于雅歌](https://preview.dailylight.space/home/#about)
