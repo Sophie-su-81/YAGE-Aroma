@@ -1,3 +1,13 @@
+# 2027-01-02 · 精简版排版调整
+
+[精简版](https://preview.dailylight.space/home-light/) 当前标记 yage-home-20270102-r7。完整原版和正式站未改动。
+
+取消展开段落 31em 限制，统一七个原生折叠按钮和工作坊按钮。强调关于雅歌的引言，人物首段改为白色。植绪平衡卡文字略低于左图，收起不占位。手作两个链接常显。相聚改为星期三晚上并删除长桌展开项，人生博物馆计划的提问移入正文。
+
+检查通过的项目包括折叠数量、默认可见链接、文案与脚本语法。手机真机与字体回退未验收。回滚本次修改可恢复 73d6e13ea79b0d7a2c04f5e22d6b2794994a53c3 版本的 dist/home-light/index.html。
+
+---
+
 # 2027-01-02 · 雅歌主页对比预览
 
 [精简版](https://preview.dailylight.space/home-light/) · [原版](https://preview.dailylight.space/home/)

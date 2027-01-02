@@ -194,21 +194,52 @@ body{--ui:"Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif;font-fami
 /* V2.6.5: approved 120px horizontal signature, 20px closer to the final line. */
 #manifesto .colophon-logo{width:120px;max-width:calc(100% - 48px);margin-top:-.8px;line-height:0;text-indent:0}
 #manifesto .colophon-logo svg{display:block;width:100%;height:auto}
-</style><link rel="stylesheet" href="https://home.dailylight.space/fonts/cis-20261230/cis.css"><meta name="preview-version" content="yage-home-20270102-r6"><style>
+</style><link rel="stylesheet" href="https://home.dailylight.space/fonts/cis-20261230/cis.css"><meta name="preview-version" content="yage-home-20270102-r7"><style>
 .read-on{margin:0 0 12px;text-align:left}
 .read-on>summary{display:flex;align-items:center;gap:12px;width:fit-content;min-height:44px;cursor:pointer;list-style:none;color:var(--sand);font-size:15px;letter-spacing:.035em}
 .read-on>summary::-webkit-details-marker{display:none}
 .read-on>summary:after{content:"＋"}
 .read-on[open]>summary:after{content:"−"}
-.read-on:not([open])>summary span+span,.read-on[open]>summary span:first-child{display:none}
+
 .read-on[open]>summary{margin-bottom:12px}
 .read-on>summary:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 #manifesto .read-on{margin:0 auto 32px}
 #manifesto .read-on>summary{margin-inline:auto}
-#manifesto .read-on[open]{max-width:680px}
+
 #manifesto .read-on .close p{font-size:1.15em;line-height:1.8}
 #manifesto .read-on p{text-align:left}
 #manifesto .movement>.open+p{max-width:32em;margin:0 auto .6em}
+/* 预览 07 · 沿用原有阅读栏宽度和按钮色 */
+:is(#about,.feature) article details p{width:100%;max-width:none;box-sizing:border-box;overflow-wrap:anywhere}
+#about .about-lead strong{padding:0;font-weight:700!important;text-decoration:underline;text-decoration-thickness:.075em;text-underline-offset:.24em;text-decoration-skip-ink:auto}
+#about article>.about-lead{line-height:1.95;margin-bottom:4px}
+#about details:first-of-type>p:first-of-type{color:#fff}
+#about details>summary,.read-on>summary,#cardToggle{
+ display:inline-flex;align-items:center;justify-content:space-between;gap:16px;vertical-align:middle;
+ width:fit-content;max-width:100%;min-height:44px;box-sizing:border-box;
+ border-radius:99px;border:1px solid #d2b77e94;padding:9px 18px;
+ color:#ebd6ad;background:#d2b77e12;font-size:15px;line-height:1.55;letter-spacing:.035em;
+ cursor:pointer;list-style:none;transition:background .2s,color .2s,border-color .2s
+}
+#about details>summary::after,.read-on>summary::after,#cardToggle::after{content:"＋";margin:0;line-height:1;flex:none;font-size:18px}
+#cardToggle::before{display:none}
+#about details[open]>summary,.read-on[open]>summary,#cardToggle[aria-expanded=true]{background:#d2b77e;color:#191919;border-color:#d2b77e}
+#about details[open]>summary::after,.read-on[open]>summary::after,#cardToggle[aria-expanded=true]::after{content:"−"}
+#about details[open]>summary,.read-on[open]>summary{margin-bottom:16px}
+#about summary:focus-visible,.read-on>summary:focus-visible,#cardToggle:focus-visible{outline:2px solid #f2efe8;outline-offset:4px}
+@media(hover:hover){#about details:not([open])>summary:hover,.read-on:not([open])>summary:hover,#cardToggle[aria-expanded=false]:hover{background:#d2b77e28;border-color:#d2b77e}}
+#manifesto .read-on>summary{display:flex}
+#manifesto .read-on[open]{max-width:100%}
+#cards[inert]{display:none}
+#cards:not([inert]){display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);column-gap:clamp(12px,1.4vw,22px);grid-template-rows:auto 1fr;align-items:start;margin-top:18px}
+#cards>img{float:none;width:100%;grid-row:1/3;grid-column:1;margin:0}
+#cards>p{grid-column:2;margin:0;padding-top:clamp(6px,.65vw,12px);max-width:none}
+#cards>button{grid-column:2;justify-self:start;margin-top:12px;text-align:left}
+#objects .object-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+#objects .object-links a.direct{margin:0;gap:9px;white-space:nowrap}
+#retreat h2{font-size:clamp(27px,3.6vw,4rem)}
+@media(max-width:740px){#retreat h2{font-size:clamp(24px,8.5vw,32px)}#objects .object-links{column-gap:14px}}
+@media(min-width:741px) and (max-width:980px){#retreat h2{font-size:clamp(26px,3.55vw,32px)}}
 </style></head>
 <body>
 <header><div class="identity"><a class="logo" href="#home" aria-label="雅歌首页"><span class="logo-svg"><svg xmlns="http://www.w3.org/2000/svg" width="1851" height="1300" viewBox="0 0 1851 1300">
@@ -249,8 +280,8 @@ body{--ui:"Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif;font-fami
 <article><div class="over"><span>关于雅歌</span><span aria-hidden="true">/</span><span lang="en">The founders</span></div>
 <h2>这个时代，人应该怎样度过他的一生？</h2>
 
-<p>我们想把一天里最好的那几个钟头，留给自己喜欢的事，也留给彼此。</p>
-<details><summary>认识他们两个人</summary><p>雅歌由一对夫妻共同发起。<span class="her">她爱调香，也爱做些自然手作。</span><span class="him">他喜欢写歌，做网站，更喜欢把人聚在一起。</span>起初，这些事大都得等到下班以后，才有工夫做上一会儿。</p><h3 class="her">她｜产品设计、调香与自然手作</h3><p>她是一名产品设计师，也从事芳疗与调香。她把植物的形态留在蜡牌上，把石头做成可以随身佩戴的吊坠，也带领参与者从自己喜欢的气味出发，亲手调出一款香。对她来说，设计始于手对材料的感受，也关乎一件物品怎样进入一个人的日常。</p><h3 class="him">他｜音乐、数字创作与社群</h3><p>他以「音画师<span lang="en">ArtSound</span>」分享音乐，也创作定制歌曲、搭建「每日亮光」等数字项目。在北辰青年的六年里，他和伙伴们一起走过九期 YESGO 行动。临到告别，他把许多人写进了同一首歌里，歌名叫《原来我们彼此需要》。</p><p>他们的创作有时会在一件小物上交会：一枚手作石头吊坠，轻碰手机，就能打开一个网页。也正是这个想法，让他们开始构想「人生博物馆」：用一件可以握在手里的物品，打开一座属于一个人的小小展厅，留下那些只有这个人能讲述的故事。</p></details>
+<p class="about-lead"><strong>我们想把一天里最好的那几个钟头，留给自己喜欢的事，也留给彼此。</strong></p>
+<details><summary>认识他们两个人</summary><p>雅歌由一对夫妻共同发起。她爱调香，也爱做些自然手作。他喜欢写歌，做网站，更喜欢把人聚在一起。起初，这些事大都得等到下班以后，才有工夫做上一会儿。</p><h3 class="her">她｜产品设计、调香与自然手作</h3><p>她是一名产品设计师，也从事芳疗与调香。她把植物的形态留在蜡牌上，把石头做成可以随身佩戴的吊坠，也带领参与者从自己喜欢的气味出发，亲手调出一款香。对她来说，设计始于手对材料的感受，也关乎一件物品怎样进入一个人的日常。</p><h3 class="him">他｜音乐、数字创作与社群</h3><p>他以「音画师<span lang="en">ArtSound</span>」分享音乐，也创作定制歌曲、搭建「每日亮光」等数字项目。在北辰青年的六年里，他和伙伴们一起走过九期 YESGO 行动。临到告别，他把许多人写进了同一首歌里，歌名叫《原来我们彼此需要》。</p><p>他们的创作有时会在一件小物上交会：一枚手作石头吊坠，轻碰手机，就能打开一个网页。也正是这个想法，让他们开始构想「人生博物馆」：用一件可以握在手里的物品，打开一座属于一个人的小小展厅，留下那些只有这个人能讲述的故事。</p></details>
 <details><summary>失业了也解放了</summary>
 <p>2026年开始，他的主业业务越来越少，直到有一天，他终于没业务了--失业了。但有趣的是他倒比上班的时候还要忙。失业后的他好像跳过了因为没有工作而感到恐惧和羞耻，却似终于解放了一般，高产写歌，做网站，后来又为一本掌心大的布书，研究起了磁铁。。。。。。</p>
 <p>人肯把那么多心思花在这样一件小事上，想想真是有趣。要是由得自己，一辈子究竟会喜欢上多少件事，又会成为一个怎样的人？</p>
@@ -263,31 +294,31 @@ body{--ui:"Noto Serif CJK SC","Noto Serif SC","Songti SC",SimSun,serif;font-fami
 <section id="scent" class="feature"><img loading="lazy" src="https://home.dailylight.space/media/web-26/scent-r6-d.webp" srcset="https://home.dailylight.space/media/web-26/scent-r6-d-sm.webp 800w, https://home.dailylight.space/media/web-26/scent-r6-d.webp 1440w" sizes="(max-width: 740px) 92vw, (max-width: 1500px) 42vw, 720px" decoding="async" alt="一滴精油悬在玻璃滴管尖端，下方是一张试香纸（AI 意象图）"><article>
 <div class="over"><span>她的热爱</span><span aria-hidden="true">/</span><span lang="en">SCENT</span></div><h2>给自己调一瓶香</h2>
 <p>同一张试香纸，你闻到刚削过的铅笔，身边的人却想起了外婆家的木柜。</p>
-<details class="read-on"><summary><span>了解更多 · 一起调香</span><span>收起</span></summary><p>从你想留下的那一缕气味开始，跟她一起调。添一滴，等一等，再闻一次。也可以把这段记忆讲给她听，委托她为你调一款香。</p></details>
+<details class="read-on"><summary><span>了解更多 · 一起调香</span></summary><p>从你想留下的那一缕气味开始，跟她一起调。添一滴，等一等，再闻一次。也可以把这段记忆讲给她听，委托她为你调一款香。</p></details>
 <a class="direct" href="https://aroma.dailylight.space/">进入中医体质·芳疗测评 <b>↗</b></a>
 <div class="workshop"><button id="cardToggle" aria-expanded="false" aria-controls="cards">植绪平衡卡工作坊</button><div id="cards" inert><img loading="lazy" src="https://home.dailylight.space/media/cards.webp" alt="阳光下的植绪平衡卡"><p>几个人坐在一起，抽一张卡，闻几种香。想起什么，就聊一点；一时没想到，也可以只闻一闻。</p><button data-contact>预约工作坊 ↗</button></div></div></article></section>
 <section id="music" class="feature flip"><img loading="lazy" src="https://home.dailylight.space/media/web-26/song-r5-b.webp" srcset="https://home.dailylight.space/media/web-26/song-r5-b-sm.webp 800w, https://home.dailylight.space/media/web-26/song-r5-b.webp 1440w" sizes="(max-width: 740px) 92vw, (max-width: 1500px) 42vw, 720px" decoding="async" alt="暮色中的木质收音机（AI 意象图）"><article>
 <div class="over"><span>他的热爱</span><span aria-hidden="true">/</span><span lang="en">MUSIC</span></div><h2>写一首歌，<br>给想念的人。</h2><p>如果要为一个人写歌，你最先想起的是哪件小事？也许是他每次挂电话之前，都会说的那句话。</p>
-<a class="direct" href="https://journal.dailylight.space/">创作手记 · 听两首歌 <b>↗</b></a><details class="read-on"><summary><span>了解更多 · 听歌与定制</span><span>收起</span></summary><p>你可以带着这句话，和他一起写歌词，或委托他定制一首歌。他会用 <span lang="en">AI</span> 辅助试作旋律。</p><p>他以<strong>音画师<span lang="en">ArtSound</span></strong>的名字，在网易云音乐和微信视频号分享原创中文赞美诗与灵修轻音乐。</p>
+<a class="direct" href="https://journal.dailylight.space/">创作手记 · 听两首歌 <b>↗</b></a><details class="read-on"><summary><span>了解更多 · 听歌与定制</span></summary><p>你可以带着这句话，和他一起写歌词，或委托他定制一首歌。他会用 <span lang="en">AI</span> 辅助试作旋律。</p><p>他以<strong>音画师<span lang="en">ArtSound</span></strong>的名字，在网易云音乐和微信视频号分享原创中文赞美诗与灵修轻音乐。</p>
 <div class="music-links"><a class="direct" href="https://music.163.com/#/artist?id=131054003" target="_blank" rel="noopener noreferrer">网易云音乐 <b>↗</b></a><button class="direct" id="channels" aria-haspopup="dialog" aria-controls="finder">微信视频号 <b>＋</b></button> <button class="direct" data-contact>定制歌曲 <b>↗</b></button></div></details></article></section>
 <section id="objects" class="feature"><div class="gallery"><img id="object" loading="lazy" src="https://home.dailylight.space/media/stone.webp" alt="植物压印吊坠"><div><button aria-pressed="true" data-pic="stone">吊坠</button><button aria-pressed="false" data-pic="wax">蜡牌</button><button aria-pressed="false" data-pic="nfc">物件Tag</button></div></div>
 <article><div class="over"><span>自然手作</span><span aria-hidden="true">/</span><span lang="en">ONE WORLD INSIDE</span></div><h2>一枚小小的石头</h2>
-<p>指腹沿着叶脉摸过去，摸到的却是石头。</p><button class="direct" data-contact>选购手作 <b>↗</b></button><details class="read-on"><summary><span>了解更多 · 手作与用法</span><span>收起</span></summary><p>有些石头吊坠上，留着一片植物的轮廓。蜡牌把一段香气封进蜡里，可以拿在手里慢慢闻。</p><p>部分吊坠还能用支持 <span lang="en">NFC</span> 的手机轻碰一下，打开「每日亮光」。</p>
-<a class="direct" href="#light">体验每日亮光 <b>↓</b></a><a class="direct" href="https://layout-studio.dailylight.space/">手作排版工作台 <b>↗</b></a></details></article></section>
+<p>指腹沿着叶脉摸过去，摸到的却是石头。</p><button class="direct" data-contact>选购手作 <b>↗</b></button><details class="read-on"><summary><span>了解更多 · 手作与用法</span></summary><p>有些石头吊坠上，留着一片植物的轮廓。蜡牌把一段香气封进蜡里，可以拿在手里慢慢闻。</p><p>部分吊坠还能用支持 <span lang="en">NFC</span> 的手机轻碰一下，打开「每日亮光」。</p>
+</details><div class="object-links"><a class="direct" href="#light">体验每日亮光 <b>↓</b></a><a class="direct" href="https://layout-studio.dailylight.space/">手作排版工作台 <b>↗</b></a></div></article></section>
 <section id="light" class="center"><div class="over"><span>每日亮光</span><span aria-hidden="true">/</span><span lang="en">DAILY LIGHT</span></div>
 <h2 id="verse" aria-live="polite">爱情，众水不能熄灭。</h2><p id="ritual">如果今天想起一个人，就给对方发一句：刚刚想起你。</p>
 <div class="actions"><button id="draw" class="pill">再读一句 <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11a8 8 0 1 0-1 5M20 4v7h-7"/></svg></button><a class="direct" href="https://dailylight.space/">打开每日亮光 <b>↗</b></a></div></section>
-<section id="retreat" class="feature"><img loading="lazy" src="https://home.dailylight.space/media/web-26/gathering-05m2-b.webp" srcset="https://home.dailylight.space/media/web-26/gathering-05m2-b-sm.webp 800w, https://home.dailylight.space/media/web-26/gathering-05m2-b.webp 1440w" sizes="(max-width: 740px) 92vw, (max-width: 1500px) 42vw, 720px" decoding="async" alt="暖杏色的墙上，三个身影相聚，两只手之间留着一线阳光（AI 意象图）"><article><div class="over"><span>相聚</span><span aria-hidden="true">/</span><span lang="en">GATHERING</span></div><h2>下次见，<br>约在星期三吧。</h2>
-<p>树下摆一张长桌。你说只来坐一会儿，等你起身，树荫已经挪到了桌子那头。</p><details class="read-on"><summary><span>了解更多 · 树下的长桌</span><span>收起</span></summary><p>午饭过后，碗筷一收，半张桌子留给调香的瓶瓶罐罐，半张铺开来裁布。吉他倒不占地方，抱在怀里就好。</p></details><button class="direct" data-contact>一起安排一次旅修 <b>↗</b></button></article></section>
+<section id="retreat" class="feature"><img loading="lazy" src="https://home.dailylight.space/media/web-26/gathering-05m2-b.webp" srcset="https://home.dailylight.space/media/web-26/gathering-05m2-b-sm.webp 800w, https://home.dailylight.space/media/web-26/gathering-05m2-b.webp 1440w" sizes="(max-width: 740px) 92vw, (max-width: 1500px) 42vw, 720px" decoding="async" alt="暖杏色的墙上，三个身影相聚，两只手之间留着一线阳光（AI 意象图）"><article><div class="over"><span>相聚</span><span aria-hidden="true">/</span><span lang="en">GATHERING</span></div><h2>下次见面，<br>定在星期三晚上吧。</h2>
+<p>树下摆一张长桌。你说只来坐一会儿，等你起身，树荫已经挪到了桌子那头。</p><button class="direct" data-contact>一起安排一次旅修 <b>↗</b></button></article></section>
 <section id="museum" class="feature flip"><img loading="lazy" src="https://home.dailylight.space/media/web-26/memory-r6-c.webp" srcset="https://home.dailylight.space/media/web-26/memory-r6-c-sm.webp 800w, https://home.dailylight.space/media/web-26/memory-r6-c.webp 1440w" sizes="(max-width: 740px) 92vw, (max-width: 1500px) 42vw, 720px" decoding="async" alt="相册里一张微微失焦的老照片，海边一大一小两个背影（AI 意象图）"><article>
-<div class="over"><span>叙事</span><span aria-hidden="true">/</span><span lang="en">A MUSEUM OF YOUR LIFE</span></div><h2>第一件展品，<br>你会选什么？</h2>
-<p>一张照片，一封信，或是一段只有你能讲的往事。</p><details class="read-on"><summary><span>了解更多 · 一起建馆</span><span>收起</span></summary><p>我们正在寻找共创者。带来一张照片、一封信，或一段亲口讲述的往事。我们一起把它做成一座个人展厅，再做一件能打开它的手作。</p></details>
+<div class="over"><span>叙事</span><span aria-hidden="true">/</span><span lang="en">A MUSEUM OF YOUR LIFE</span></div><h2>人生博物馆计划</h2>
+<p>第一件展品，你会选什么？<br>一张照片，一封信，或是一段只有你能讲的往事。</p><details class="read-on"><summary><span>了解更多 · 一起建馆</span></summary><p>我们正在寻找共创者。带来一张照片、一封信，或一段亲口讲述的往事。我们一起把它做成一座个人展厅，再做一件能打开它的手作。</p></details>
 <button class="direct" data-contact>聊聊我的故事 <b>↗</b></button></article></section><section id="manifesto" class="manifesto"><div class="over"><span>关于我们</span><span aria-hidden="true">/</span><span lang="en">WE NEED WE.</span></div>
 <h2 class="chapter-title">自由人的联合体</h2>
 <img class="manifesto-art" loading="lazy" src="https://home.dailylight.space/media/web-26/manifesto-r4.webp" srcset="https://home.dailylight.space/media/web-26/manifesto-r4-sm.webp 800w, https://home.dailylight.space/media/web-26/manifesto-r4.webp 2200w" sizes="100vw" decoding="async" alt="深蓝水面上，两道相向的弧形波纹之间留着一线静水（AI 意象图）">
 <div class="movement"><p class="open"><span>各自做着喜欢的事，</span><span>做到一半，想起了彼此。</span></p>
 <p>你带来一首还没写完的歌，恰好有人愿意唱和声。我们想和这样的朋友，把各自喜欢的事一起做下去。</p>
-<details class="read-on"><summary><span>了解更多 · 我们想过的生活</span><span>收起</span></summary><p>我们喜欢问朋友，最近在忙些什么。</p>
+<details class="read-on"><summary><span>了解更多 · 我们想过的生活</span></summary><p>我们喜欢问朋友，最近在忙些什么。</p>
 <p>说完了工作，有时他会拿出手机，往前翻了好一阵，找出一张照片给我们看。接下来这半个钟头，才知道他近来真正着迷的是什么。</p>
 <p>我们想认识的自由人，兴许就坐在对面。他可以有一份喜欢的职业，也可以靠自己的创作过得很好。至于这一生，愿意把多少时光花在哪些人、哪些事上，他有自己的主意。</p>
 <p>有人带着一门手艺来，教会了满桌子的人。也愿好作品有好收入，让各自的创作都能长久。</p>
